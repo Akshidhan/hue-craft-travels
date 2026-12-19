@@ -1,0 +1,106 @@
+import type { Metadata } from "next";
+import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { MapPin } from "lucide-react";
+import { SiteShell } from "@/components/layout/SiteShell";
+import { ToursCatalogView } from "@/components/tours/ToursCatalogView";
+import {
+  SRI_LANKA_DESTINATIONS,
+  SRI_LANKA_INBOUND_CATEGORIES,
+} from "@/data/tours";
+import { fetchTours } from "@/lib/data/catalog";
+import { getQueryClient } from "@/lib/get-query-client";
+import { queryKeys } from "@/lib/query-keys";
+
+export const metadata: Metadata = {
+  title: "Sri Lanka Inbound Tourism Packages",
+  description:
+    "Explore Sri Lanka with local experts — Cultural, Wildlife, Adventure, Beach, Honeymoon, Luxury, Village, Food, Tea Plantation, Wellness, Photography & Family tours.",
+};
+
+export const revalidate = 60;
+
+export default async function SriLankaToursPage() {
+  const queryClient = getQueryClient();
+  await queryClient.prefetchQuery({
+    queryKey: queryKeys.tours.list({ tourType: "inbound" }),
+    queryFn: () => fetchTours({ tourType: "inbound" }),
+  });
+
+  return (
+    <SiteShell>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
+        <img
+          src="/images/hero-sri-lanka.jpg"
+          alt="Sigiriya and Sri Lanka inbound tourism"
+          className="absolute inset-0 h-full w-full object-cover opacity-35"
+        />
+        <div className="section-container relative z-10 max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]">
+            Sri Lanka Inbound Department
+          </p>
+          <h1 className="mt-3 font-display text-4xl font-semibold sm:text-5xl lg:text-6xl">
+            Curated Sri Lanka Tours for International Visitors
+          </h1>
+          <p className="mt-4 text-sm leading-relaxed text-[#FAF7F2]/85 sm:text-base">
+            From ancient UNESCO kingdoms and leopard safaris to Ceylon tea
+            bungalows, Ayurvedic sanctuaries, and palm-fringed coasts — crafted
+            with private chauffeur-guides and handpicked stays.
+          </p>
+        </div>
+      </section>
+
+      <HydrationBoundary state={dehydrate(queryClient)}>
+        <ToursCatalogView
+          tourType="inbound"
+          filterMode="category"
+          filterOptions={SRI_LANKA_INBOUND_CATEGORIES}
+          enquiryType="tour_inbound"
+          defaultCurrency="USD"
+          customCtaTitle="Design Your Personalised Sri Lanka Journey"
+          customCtaSubtitle="Combine any of our 12 tour themes — Wildlife Photography, Honeymoon Luxury, Wellness, Tea Country, or Village Life — into a bespoke island itinerary."
+        />
+      </HydrationBoundary>
+
+      {/* Featured 12 Sri Lanka Destinations */}
+      <section className="border-t border-[#E3D9C8] bg-[#F1EAE0] py-20">
+        <div className="section-container">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C6973F]">
+            Island Highlights
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-semibold text-[#0B3B2E] sm:text-4xl">
+            12 Featured Sri Lanka Destinations
+          </h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            {SRI_LANKA_DESTINATIONS.map((dest) => (
+              <div
+                key={dest.name}
+                className="overflow-hidden rounded-2xl border border-[#E3D9C8] bg-white shadow-xs"
+              >
+                <div className="aspect-[16/10] overflow-hidden bg-[#0B3B2E]">
+                  <img
+                    src={dest.image}
+                    alt={dest.name}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="p-4">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#C6973F]">
+                    <MapPin className="h-3 w-3" /> {dest.region}
+                  </span>
+                  <h3 className="mt-1 font-display text-2xl font-semibold text-[#0B3B2E]">
+                    {dest.name}
+                  </h3>
+                  <p className="mt-1 text-xs text-[#4E5D57]">
+                    {dest.highlight}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </SiteShell>
+  );
+}
