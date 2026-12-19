@@ -1,0 +1,157 @@
+import { createClient } from "@supabase/supabase-js";
+import { SEED_TOURS } from "../src/data/tours.ts";
+import { SEED_VISA_COUNTRIES } from "../src/data/visa-countries.ts";
+import {
+  SEED_EXPERIENCES,
+  SEED_FAQS,
+  SEED_TESTIMONIALS,
+  SEED_VEHICLES,
+} from "../src/data/vehicles-experiences.ts";
+
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const secretKey = process.env.SUPABASE_SECRET_KEY;
+
+if (!url || !secretKey) {
+  console.error(
+    "Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SECRET_KEY. Make sure SUPABASE_SECRET_KEY is set in .env.local."
+  );
+  process.exit(1);
+}
+
+const supabase = createClient(url, secretKey, {
+  auth: { autoRefreshToken: false, persistSession: false },
+});
+
+const INITIAL_SUPPLIERS = [
+  {
+    name: "Ceylon Executive Fleet Partners",
+    category: "vehicle",
+    contact_person: "Ruwan Jayasinghe",
+    email: "dispatch@ceylonexecutivefleet.lk",
+    phone: "+94 77 210 4400",
+    location: "Colombo & Katunayake (BIA)",
+    notes: "Primary partner for luxury sedans, Prado SUVs, and 24/7 airport transfers.",
+    is_active: true,
+  },
+  {
+    name: "Lanka Heritage Touring Coaches",
+    category: "vehicle",
+    contact_person: "Nuwan Fernando",
+    email: "ops@lankaheritagetours.lk",
+    phone: "+94 71 450 8820",
+    location: "Negombo & Colombo",
+    notes: "Primary partner for Toyota KDH High-Roof vans, HiAce vans, and Rosa minibuses.",
+    is_active: true,
+  },
+  {
+    name: "Serendib Boutique Collection",
+    category: "hotel",
+    contact_person: "Anushka De Silva",
+    email: "reservations@serendibcollection.lk",
+    phone: "+94 11 268 9000",
+    location: "Sigiriya, Ella & Galle",
+    notes: "Contracted boutique hotels, tea bungalows, and coastal pool villas.",
+    is_active: true,
+  },
+];
+
+async function run() {
+  console.log("Seeding Hue Craft Travels & Tourism catalog into Supabase...");
+
+  // 1. Suppliers (idempotent check by name)
+  const { data: existingSuppliers } = await supabase
+    .from("suppliers")
+    .select("id, name");
+  const existingSupplierMap = new Map(
+    (existingSuppliers ?? []).map((s) => [s.name, s.id])
+  );
+
+  const supplierIds: number[] = [];
+  for (const sup of INITIAL_SUPPLIERS) {
+    if (existingSupplierMap.has(sup.name)) {
+      supplierIds.push(existingSupplierMap.get(sup.name)!);
+    } else {
+      const { data, error } = await supabase
+        .from("suppliers")
+        .insert(sup)
+        .select("id")
+        .single();
+      if (error) throw new Error(`Suppliers insert error: ${error.message}`);
+      supplierIds.push(data.id);
+    }
+  }
+  console.log(`✓ Suppliers ready (${supplierIds.length})`);
+
+  // 2. Tour packages (upsert by slug)
+  const tourRows = SEED_TOURS.map(({ id: _id, ...rest }) => rest);
+  const { error: tourErr } = await supabase
+    .from("tour_packages")
+    .upsert(tourRows, { onConflict: "slug" });
+  if (tourErr) throw new Error(`Tour packages upsert error: ${tourErr.message}`);
+  console.log(`✓ Tour packages seeded (${tourRows.length})`);
+
+  // 3. Visa countries (upsert by slug)
+  const visaRows = SEED_VISA_COUNTRIES.map(({ id: _id, ...rest }) => rest);
+  const { error: visaErr } = await supabase
+    .from("visa_countries")
+    .upsert(visaRows, { onConflict: "slug" });
+  if (visaErr) throw new Error(`Visa countries upsert error: ${visaErr.message}`);
+  console.log(`✓ Visa countries seeded (${visaRows.length})`);
+
+  // 4. Vehicles (upsert by slug, linking real supplier IDs)
+  const vehicleRows = SEED_VEHICLES.map(({ id: _id, supplier_id, ...rest }) => ({
+    ...rest,
+    supplier_id:
+      supplier_id === 2
+        ? (supplierIds[1] ?? supplierIds[0] ?? null)
+        : (supplierIds[0] ?? null),
+  }));
+  const { error: vehicleErr } = await supabase
+    .from("vehicles")
+    .upsert(vehicleRows, { onConflict: "slug" });
+  if (vehicleErr) throw new Error(`Vehicles upsert error: ${vehicleErr.message}`);
+  console.log(`✓ Vehicles seeded (${vehicleRows.length})`);
+
+  // 5. Experiences (upsert by slug)
+  const expRows = SEED_EXPERIENCES.map(({ id: _id, ...rest }) => rest);
+  const { error: expErr } = await supabase
+    .from("experiences")
+    .upsert(expRows, { onConflict: "slug" });
+  if (expErr) throw new Error(`Experiences upsert error: ${expErr.message}`);
+  console.log(`✓ Unique travel experiences seeded (${expRows.length})`);
+
+  // 6. Testimonials (insert only if table is empty)
+  const { count: testCount } = await supabase
+    .from("testimonials")
+    .select("id", { count: "exact", head: true });
+  if (!testCount || testCount === 0) {
+    const testRows = SEED_TESTIMONIALS.map(({ id: _id, ...rest }) => rest);
+    const { error: testErr } = await supabase
+      .from("testimonials")
+      .insert(testRows);
+    if (testErr) throw new Error(`Testimonials insert error: ${testErr.message}`);
+    console.log(`✓ Testimonials seeded (${testRows.length})`);
+  } else {
+    console.log(`✓ Testimonials already present (${testCount})`);
+  }
+
+  // 7. FAQs (insert only if table is empty)
+  const { count: faqCount } = await supabase
+    .from("faqs")
+    .select("id", { count: "exact", head: true });
+  if (!faqCount || faqCount === 0) {
+    const faqRows = SEED_FAQS.map(({ id: _id, ...rest }) => rest);
+    const { error: faqErr } = await supabase.from("faqs").insert(faqRows);
+    if (faqErr) throw new Error(`FAQs insert error: ${faqErr.message}`);
+    console.log(`✓ FAQs seeded (${faqRows.length})`);
+  } else {
+    console.log(`✓ FAQs already present (${faqCount})`);
+  }
+
+  console.log("Seed completed successfully!");
+}
+
+run().catch((err) => {
+  console.error("Seed failed:", err.message);
+  process.exit(1);
+});
