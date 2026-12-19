@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import { QueryProvider } from "@/components/providers/QueryProvider";
+import { TravelAgencyJsonLd } from "@/components/seo/JsonLd";
+import { Analytics } from "@/components/common/Analytics";
 import { siteConfig } from "@/i18n/en";
 import "./globals.css";
 
@@ -50,6 +52,8 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-[#FAF7F2] font-sans text-[#17211E] antialiased selection:bg-[#C6973F]/25 selection:text-[#0B3B2E]">
+        <TravelAgencyJsonLd />
+        <Analytics />
         <QueryProvider>{children}</QueryProvider>
       </body>
     </html>
