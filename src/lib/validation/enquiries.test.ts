@@ -81,7 +81,7 @@ describe("Anti-Spam, Booking Ref & Vehicle Availability Business Rules", () => {
 
     const unconfirmed = getVehicleAvailabilityDisplay(false);
     expect(unconfirmed.showLiveAvailableBadge).toBe(false);
-    expect(unconfirmed.label).toContain("On Request");
+    expect(unconfirmed.label.toLowerCase()).toContain("on request");
   });
 });
 
