@@ -1,0 +1,134 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Compass,
+  Globe2,
+  HeartHandshake,
+  ShieldCheck,
+} from "lucide-react";
+import { SiteShell } from "@/components/layout/SiteShell";
+import { siteConfig } from "@/i18n/en";
+
+export const metadata: Metadata = {
+  title: "About Hue Craft Travels & Tourism",
+  description:
+    "Learn about Hue Craft Travels & Tourism — Sri Lanka's modern full-service travel platform connecting Sri Lankan travellers with the world and welcoming global visitors to Sri Lanka.",
+};
+
+export default function AboutPage() {
+  return (
+    <SiteShell>
+      <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
+        <img
+          src="/images/sri-lanka-culture.jpg"
+          alt="Sri Lanka heritage and Hue Craft Travels"
+          className="absolute inset-0 h-full w-full object-cover opacity-30"
+        />
+        <div className="section-container relative z-10 max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]">
+            Our Brand &amp; Vision
+          </p>
+          <h1 className="mt-3 font-display text-4xl font-semibold sm:text-5xl lg:text-6xl">
+            {siteConfig.brandName}
+          </h1>
+          <p className="mt-3 font-display text-2xl italic text-[#E0B764]">
+            &ldquo;{siteConfig.tagline}&rdquo;
+          </p>
+        </div>
+      </section>
+
+      <section className="section-container py-16 space-y-16">
+        <div className="grid items-center gap-12 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C6973F]">
+              Who We Are
+            </p>
+            <h2 className="font-display text-4xl font-semibold text-[#0B3B2E]">
+              A Complete Travel Service Platform — Not an Ordinary Agency
+            </h2>
+            <p className="text-sm leading-relaxed text-[#4E5D57] sm:text-base">
+              Founded in Sri Lanka, <strong>{siteConfig.brandName}</strong> was
+              created with a clear purpose: to unite international standards of
+              service with genuine Sri Lankan warmth, reliability, and insider
+              access.
+            </p>
+            <p className="text-sm leading-relaxed text-[#4E5D57] sm:text-base">
+              We serve two interconnected worlds with equal care — guiding Sri
+              Lankan residents seamlessly across global destinations (with visa
+              documentation support, flight ticketing, and curated holidays)
+              while welcoming foreign visitors to experience the authentic
+              culture, wilderness, tea country, and rural communities of Sri
+              Lanka.
+            </p>
+          </div>
+          <div className="overflow-hidden rounded-3xl border border-[#E3D9C8] shadow-lg lg:col-span-6">
+            <img
+              src="/images/sri-lanka-tea.jpg"
+              alt="Ceylon emerald highlands"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              icon: Globe2,
+              title: "Dual Expertise",
+              text: "Dedicated Sri Lanka Inbound, Sri Lanka Domestic (LKR), and Global Outbound specialists.",
+            },
+            {
+              icon: ShieldCheck,
+              title: "Ethical & Compliant",
+              text: "Honest visa guidance anchored in official embassy sources and supplier-confirmed fleet commitments.",
+            },
+            {
+              icon: HeartHandshake,
+              title: "Community First",
+              text: "Through Discover Sri Lanka Differently, we channel tourism revenue directly into rural Sri Lankan families.",
+            },
+            {
+              icon: Compass,
+              title: "Built to Grow With You",
+              text: "Modern booking management with personal human care — engineered for international scale.",
+            },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="rounded-2xl border border-[#E3D9C8] bg-white p-6"
+              >
+                <Icon className="h-6 w-6 text-[#C6973F]" />
+                <h3 className="mt-4 font-display text-2xl font-semibold text-[#0B3B2E]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#4E5D57]">
+                  {item.text}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-col items-center justify-between gap-6 rounded-3xl bg-[#0B3B2E] p-8 text-[#FAF7F2] sm:flex-row sm:p-10">
+          <div>
+            <h3 className="font-display text-3xl font-semibold">
+              Ready to Craft Your Next Journey?
+            </h3>
+            <p className="mt-1 text-sm text-[#FAF7F2]/80">
+              Speak directly with our Colombo travel specialists today.
+            </p>
+          </div>
+          <Link
+            href="/customise-trip"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#C6973F] px-6 py-3.5 text-sm font-bold text-[#0B3B2E] transition hover:bg-[#d8aa50]"
+          >
+            Plan My Trip <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+    </SiteShell>
+  );
+}
