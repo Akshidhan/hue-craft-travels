@@ -1,19 +1,26 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import {
-  ArrowRight,
   FileCheck2,
   Search,
   ShieldAlert,
 } from "lucide-react";
+import { PopOutDestinationCard } from "@/components/common/PopOutDestinationCard";
 import { useVisaCountriesQuery } from "@/hooks/queries/use-catalog";
 import { VISA_SERVICE_CATEGORIES } from "@/data/visa-countries";
 import { siteConfig } from "@/i18n/en";
 import { cn } from "@/lib/utils";
+import type { VisaRegion } from "@/types/domain";
 
 const REGION_TABS = ["All", "Asia", "Middle East", "Europe", "Other"] as const;
+
+const REGION_FALLBACK_BG: Record<VisaRegion, string> = {
+  Asia: "/images/popout/bg-japan-europe.jpg",
+  "Middle East": "/images/intl-dubai-maldives.jpg",
+  Europe: "/images/intl-europe.jpg",
+  Other: "/images/popout/bg-ella.jpg",
+};
 
 export function VisaHubClient() {
   const [region, setRegion] = useState<string>("All");
@@ -116,34 +123,21 @@ export function VisaHubClient() {
             ))}
           </div>
         ) : (
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-x-5 gap-y-6 overflow-visible sm:grid-cols-2 lg:grid-cols-4">
             {countries.map((c) => (
-              <Link
+              <PopOutDestinationCard
                 key={c.slug}
                 href={`/visa-services/${c.slug}`}
-                className="hover-card-subtle group flex flex-col justify-between rounded-2xl border border-[#E3D9C8] bg-white p-5 hover:border-[#C6973F]"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#E6F0EC] text-xs font-bold text-[#0B3B2E]">
-                      {c.flag_code}
-                    </span>
-                    <span className="rounded-full bg-[#FAF7F2] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#4E5D57]">
-                      {c.region}
-                    </span>
-                  </div>
-                  <h3 className="mt-3.5 font-display text-2xl font-semibold text-[#0B3B2E] group-hover:text-[#125442]">
-                    {c.country_name}
-                  </h3>
-                  <p className="mt-1.5 line-clamp-2 text-xs text-[#4E5D57]">
-                    {c.overview}
-                  </p>
-                </div>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B3B2E]">
-                  Open Visa Guide &amp; Checklist
-                  <ArrowRight className="h-3.5 w-3.5 text-[#C6973F] transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-0.5" />
-                </span>
-              </Link>
+                title={c.country_name}
+                badge={c.region}
+                topRightTag={c.flag_code}
+                subtitle={c.overview}
+                actionLabel="Open Visa Guide & Checklist"
+                bgImageUrl={c.bg_image_url || REGION_FALLBACK_BG[c.region]}
+                subjectImageUrl={c.subject_image_url}
+                size="compact"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              />
             ))}
           </div>
         )}

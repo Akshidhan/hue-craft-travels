@@ -1,52 +1,28 @@
-import Image from "next/image";
-import Link from "next/link";
-import { MapPin } from "lucide-react";
+"use client";
+
 import { SectionHeading } from "@/components/common/SectionHeading";
-import { StaggerGrid } from "@/components/motion/MotionPrimitives";
-import { SRI_LANKA_DESTINATIONS } from "@/data/tours";
+import { PopOutDestinationCard } from "@/components/common/PopOutDestinationCard";
+import { useFeaturedDestinationsQuery } from "@/hooks/queries/use-catalog";
+import { SEED_FEATURED_DESTINATIONS } from "@/data/featured-destinations";
+import type { FeaturedDestination } from "@/types/domain";
 
-const FEATURED_SHOWCASE = [
-  {
-    ...SRI_LANKA_DESTINATIONS[2], // Sigiriya
-    href: "/sri-lanka-tours",
-    span: "lg:col-span-6 lg:row-span-2",
-    sizes: "(max-width: 1024px) 100vw, 50vw",
-  },
-  {
-    ...SRI_LANKA_DESTINATIONS[4], // Ella
-    href: "/sri-lanka-tours",
-    span: "lg:col-span-3",
-    sizes: "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw",
-  },
-  {
-    ...SRI_LANKA_DESTINATIONS[8], // Yala
-    href: "/sri-lanka-tours",
-    span: "lg:col-span-3",
-    sizes: "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw",
-  },
-  {
-    name: "Japan & Europe",
-    region: "International",
-    highlight: "Cherry blossom Kyoto, Swiss Alps & Parisian charm",
-    image: "/images/intl-japan.jpg",
-    href: "/international-tours",
-    span: "lg:col-span-3",
-    sizes: "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw",
-  },
-  {
-    name: "Maldives & Dubai",
-    region: "International",
-    highlight: "Overwater lagoons, desert safaris & skyline stays",
-    image: "/images/intl-dubai-maldives.jpg",
-    href: "/international-tours",
-    span: "lg:col-span-3",
-    sizes: "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw",
-  },
-];
+interface FeaturedDestinationsGridProps {
+  initialDestinations?: FeaturedDestination[];
+}
 
-export function FeaturedDestinationsGrid() {
+export function FeaturedDestinationsGrid({
+  initialDestinations,
+}: FeaturedDestinationsGridProps) {
+  const { data } = useFeaturedDestinationsQuery();
+  const destinations =
+    data && data.length > 0
+      ? data
+      : initialDestinations && initialDestinations.length > 0
+        ? initialDestinations
+        : SEED_FEATURED_DESTINATIONS;
+
   return (
-    <section className="bg-[#FAF7F2] py-20">
+    <section className="overflow-visible bg-[#FAF7F2] py-20">
       <div className="section-container">
         <SectionHeading
           eyebrow="Featured Destinations"
@@ -56,36 +32,33 @@ export function FeaturedDestinationsGrid() {
           actionLabel="All Sri Lanka Tours"
         />
 
-        <StaggerGrid className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2">
-          {FEATURED_SHOWCASE.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className={`group relative min-h-[240px] overflow-hidden rounded-2xl bg-[#0B3B2E] ${item.span}`}
-            >
-              <Image
-                src={item.image}
-                alt=""
-                fill
-                sizes={item.sizes}
-                className="hover-zoom-img object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#082B21]/92 via-[#082B21]/30 to-transparent transition-opacity group-hover:opacity-95" />
-              <div className="absolute bottom-5 left-5 right-5 text-[#FAF7F2]">
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-[#E0B764]">
-                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                  {item.region}
-                </span>
-                <h3 className="mt-1 font-display text-2xl font-semibold sm:text-3xl">
-                  {item.name}
-                </h3>
-                <p className="mt-1 text-xs text-[#FAF7F2]/85">
-                  {item.highlight}
-                </p>
+        <div className="mt-10 grid gap-x-5 gap-y-8 overflow-visible sm:grid-cols-2 lg:grid-cols-12">
+          {destinations.map((item, idx) => {
+            const isLarge = item.is_large || (idx === 0 && destinations.length >= 5);
+            const spanClass = isLarge
+              ? "sm:col-span-2 lg:col-span-6 lg:row-span-2"
+              : "lg:col-span-3";
+            const sizes = isLarge
+              ? "(max-width: 1024px) 100vw, 50vw"
+              : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw";
+
+            return (
+              <div key={item.slug || item.id} className={`${spanClass} overflow-visible`}>
+                <PopOutDestinationCard
+                  href={item.href || "/sri-lanka-tours"}
+                  title={item.name}
+                  badge={item.region}
+                  subtitle={item.highlight}
+                  actionLabel="Explore destination"
+                  bgImageUrl={item.bg_image_url}
+                  subjectImageUrl={item.subject_image_url}
+                  size={isLarge ? "large" : "medium"}
+                  sizes={sizes}
+                />
               </div>
-            </Link>
-          ))}
-        </StaggerGrid>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

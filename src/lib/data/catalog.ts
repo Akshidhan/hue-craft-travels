@@ -1,6 +1,7 @@
 import { createClient, isSupabaseServerConfigured } from "@/lib/supabase/server";
 import { SEED_TOURS } from "@/data/tours";
 import { SEED_VISA_COUNTRIES } from "@/data/visa-countries";
+import { SEED_FEATURED_DESTINATIONS } from "@/data/featured-destinations";
 import {
   SEED_EXPERIENCES,
   SEED_FAQS,
@@ -9,6 +10,7 @@ import {
 } from "@/data/vehicles-experiences";
 import type {
   Experience,
+  FeaturedDestination,
   SiteFaq,
   Testimonial,
   TourPackage,
@@ -274,4 +276,27 @@ export async function fetchFaqs(category?: string): Promise<SiteFaq[]> {
     );
   }
   return rows;
+}
+
+export async function fetchFeaturedDestinations(): Promise<
+  FeaturedDestination[]
+> {
+  if (isSupabaseServerConfigured()) {
+    try {
+      const supabase = await createClient();
+      const { data, error } = await supabase
+        .from("featured_destinations")
+        .select("*")
+        .eq("is_published", true)
+        .order("sort_order", { ascending: true })
+        .order("id", { ascending: true });
+
+      if (!error && data && data.length > 0) {
+        return data as unknown as FeaturedDestination[];
+      }
+    } catch {
+      // Fall back cleanly to typed seed destinations until DB is migrated & seeded
+    }
+  }
+  return SEED_FEATURED_DESTINATIONS;
 }

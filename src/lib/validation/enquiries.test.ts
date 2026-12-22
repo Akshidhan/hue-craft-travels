@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   enquirySubmissionSchema,
@@ -7,6 +9,7 @@ import {
   isLikelySpam,
 } from "./enquiries";
 import { SEED_VISA_COUNTRIES } from "@/data/visa-countries";
+import { SEED_FEATURED_DESTINATIONS } from "@/data/featured-destinations";
 import {
   INTERNATIONAL_DESTINATIONS,
   SEED_TOURS,
@@ -116,5 +119,29 @@ describe("Hue Craft Requirements Catalog Integrity", () => {
     expect(SEED_EXPERIENCES).toHaveLength(12);
     const vehicleCategories = new Set(SEED_VEHICLES.map((v) => v.category));
     expect(vehicleCategories.size).toBe(7);
+  });
+
+  it("provides pop-out visual layers for all seeded featured destinations and visa backgrounds", () => {
+    const publicDir = path.resolve(process.cwd(), "public");
+    expect(SEED_FEATURED_DESTINATIONS.length).toBeGreaterThanOrEqual(5);
+    for (const dest of SEED_FEATURED_DESTINATIONS) {
+      expect(dest.bg_image_url).toBeTruthy();
+      expect(dest.subject_image_url).toBeTruthy();
+      if (dest.bg_image_url.startsWith("/")) {
+        expect(existsSync(path.join(publicDir, dest.bg_image_url))).toBe(true);
+      }
+      if (dest.subject_image_url.startsWith("/")) {
+        expect(existsSync(path.join(publicDir, dest.subject_image_url))).toBe(true);
+      }
+    }
+    for (const country of SEED_VISA_COUNTRIES) {
+      expect(country.bg_image_url).toBeTruthy();
+      if (country.bg_image_url.startsWith("/")) {
+        expect(existsSync(path.join(publicDir, country.bg_image_url))).toBe(true);
+      }
+      if (country.subject_image_url && country.subject_image_url.startsWith("/")) {
+        expect(existsSync(path.join(publicDir, country.subject_image_url))).toBe(true);
+      }
+    }
   });
 });

@@ -73,10 +73,14 @@ export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<"tours" | "services" | null>(null);
+  const [navHidden, setNavHidden] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const toursTriggerRef = useRef<HTMLButtonElement>(null);
   const servicesTriggerRef = useRef<HTMLButtonElement>(null);
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
+  const lastScrollYRef = useRef(0);
+  const scrollRafRef = useRef<number | null>(null);
 
   const whatsappHref = buildWhatsAppUrl(
     `Hello ${siteConfig.brandName}, I would like to enquire about planning a trip.`
@@ -114,8 +118,53 @@ export function Navbar() {
     };
   }, [openMenu, mobileOpen]);
 
+  // Slide navbar out on scroll down and smoothly back in on scroll up
+  useEffect(() => {
+    lastScrollYRef.current = window.scrollY;
+
+    const handleScroll = () => {
+      if (scrollRafRef.current !== null) return;
+      scrollRafRef.current = window.requestAnimationFrame(() => {
+        scrollRafRef.current = null;
+        const currentY = Math.max(0, window.scrollY);
+        const delta = currentY - lastScrollYRef.current;
+
+        // Keep visible at page top, when menus are open, or when keyboard focus is inside header
+        const focusInsideHeader =
+          headerRef.current !== null &&
+          document.activeElement !== null &&
+          headerRef.current.contains(document.activeElement);
+
+        if (currentY <= 72 || mobileOpen || openMenu !== null || focusInsideHeader) {
+          setNavHidden(false);
+        } else if (delta >= 10 && currentY > 96) {
+          setNavHidden(true);
+        } else if (delta <= -6) {
+          setNavHidden(false);
+        }
+
+        lastScrollYRef.current = currentY;
+      });
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (scrollRafRef.current !== null) {
+        window.cancelAnimationFrame(scrollRafRef.current);
+      }
+    };
+  }, [mobileOpen, openMenu]);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-[#E3D9C8] bg-[#FAF7F2]">
+    <header
+      ref={headerRef}
+      onFocusCapture={() => setNavHidden(false)}
+      className={cn(
+        "sticky top-0 z-50 border-b border-[#E3D9C8] bg-[#FAF7F2] transition-transform duration-300 ease-[var(--ease-drawer)] will-change-transform motion-reduce:duration-150",
+        navHidden ? "-translate-y-full" : "translate-y-0"
+      )}
+    >
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#0B3B2E] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#FAF7F2]"

@@ -2,8 +2,7 @@ import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { HeroSection } from "@/components/home/HeroSection";
 import { DeskMetricsStrip } from "@/components/home/DeskMetricsStrip";
-import { CompanyIntroSection } from "@/components/home/CompanyIntroSection";
-import { QuickEnquirySection } from "@/components/home/QuickEnquirySection";
+import { CompanyCapabilitiesShowcase } from "@/components/home/CompanyCapabilitiesShowcase";
 import { VisaSpotlightSection } from "@/components/home/VisaSpotlightSection";
 import { FlightBookingBanner } from "@/components/home/FlightBookingBanner";
 import { ToursShowcaseSections } from "@/components/home/ToursShowcaseSections";
@@ -17,6 +16,7 @@ import { SEED_TESTIMONIALS } from "@/data/vehicles-experiences";
 import {
   fetchExperiences,
   fetchFaqs,
+  fetchFeaturedDestinations,
   fetchTestimonials,
   fetchTours,
   fetchVehicles,
@@ -33,6 +33,7 @@ export default async function HomePage() {
     inbound,
     domestic,
     allVisaCountries,
+    featuredDestinations,
     vehicles,
     allExperiences,
     testimonials,
@@ -42,6 +43,7 @@ export default async function HomePage() {
     fetchTours({ tourType: "inbound" }),
     fetchTours({ tourType: "domestic" }),
     fetchVisaCountries(),
+    fetchFeaturedDestinations(),
     fetchVehicles(),
     fetchExperiences(),
     fetchTestimonials(),
@@ -58,14 +60,17 @@ export default async function HomePage() {
     queryKeys.visas.list({ region: "Asia" }),
     allVisaCountries.filter((country) => country.region === "Asia")
   );
+  queryClient.setQueryData(
+    queryKeys.featuredDestinations.list(),
+    featuredDestinations
+  );
 
   return (
     <SiteShell>
       <HydrationBoundary state={dehydrate(queryClient)}>
         <HeroSection />
+        <CompanyCapabilitiesShowcase visaCountryCount={allVisaCountries.length} />
         <DeskMetricsStrip visaCountryCount={allVisaCountries.length} />
-        <CompanyIntroSection visaCountryCount={allVisaCountries.length} />
-        <QuickEnquirySection />
         <VisaSpotlightSection totalCountries={allVisaCountries.length} />
         <FlightBookingBanner />
         <ToursShowcaseSections
@@ -74,7 +79,7 @@ export default async function HomePage() {
           domestic={domestic}
         />
         <VehicleRentalPreview vehicles={vehicles} />
-        <FeaturedDestinationsGrid />
+        <FeaturedDestinationsGrid initialDestinations={featuredDestinations} />
         <UniqueExperiencesSection
           experiences={featuredExperiences}
           totalCount={allExperiences.length}

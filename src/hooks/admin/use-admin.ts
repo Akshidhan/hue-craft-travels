@@ -193,6 +193,8 @@ export function useAdminContentMutations(table: string) {
     qc.invalidateQueries({ queryKey: queryKeys.vehicles.all });
     qc.invalidateQueries({ queryKey: queryKeys.testimonials.all });
     qc.invalidateQueries({ queryKey: queryKeys.faqs.all });
+    qc.invalidateQueries({ queryKey: queryKeys.visas.all });
+    qc.invalidateQueries({ queryKey: queryKeys.featuredDestinations.all });
   };
 
   const create = useMutation({

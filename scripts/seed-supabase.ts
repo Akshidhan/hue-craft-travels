@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { SEED_TOURS } from "../src/data/tours.ts";
 import { SEED_VISA_COUNTRIES } from "../src/data/visa-countries.ts";
+import { SEED_FEATURED_DESTINATIONS } from "../src/data/featured-destinations.ts";
 import {
   SEED_EXPERIENCES,
   SEED_FAQS,
@@ -147,6 +148,16 @@ async function run() {
   } else {
     console.log(`✓ FAQs already present (${faqCount})`);
   }
+
+  // 8. Featured Destinations (upsert by slug)
+  const featuredRows = SEED_FEATURED_DESTINATIONS.map(({ id: _id, ...rest }) => rest);
+  const { error: featErr } = await supabase
+    .from("featured_destinations")
+    .upsert(featuredRows, { onConflict: "slug" });
+  if (featErr) {
+    throw new Error(`Featured destinations upsert error: ${featErr.message}`);
+  }
+  console.log(`✓ Featured destinations seeded (${featuredRows.length})`);
 
   console.log("Seed completed successfully!");
 }

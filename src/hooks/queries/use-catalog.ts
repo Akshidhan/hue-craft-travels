@@ -4,6 +4,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/query-keys";
 import type {
   Experience,
+  FeaturedDestination,
   SiteFaq,
   Testimonial,
   TourPackage,
@@ -111,6 +112,14 @@ export function useFaqsQuery(category?: string) {
     queryKey: queryKeys.faqs.list(category),
     queryFn: () =>
       fetchJson<SiteFaq[]>(`/api/catalog/faqs${qs ? `?${qs}` : ""}`),
+  });
+}
+
+export function useFeaturedDestinationsQuery() {
+  return useQuery({
+    queryKey: queryKeys.featuredDestinations.list(),
+    queryFn: () =>
+      fetchJson<FeaturedDestination[]>("/api/catalog/featured-destinations"),
   });
 }
 

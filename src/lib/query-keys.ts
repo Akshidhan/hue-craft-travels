@@ -33,6 +33,10 @@ export const queryKeys = {
     all: ["faqs"] as const,
     list: (category?: string) => ["faqs", "list", category ?? "all"] as const,
   },
+  featuredDestinations: {
+    all: ["featured-destinations"] as const,
+    list: () => ["featured-destinations", "list"] as const,
+  },
   admin: {
     stats: ["admin", "stats"] as const,
     enquiries: (filters?: {

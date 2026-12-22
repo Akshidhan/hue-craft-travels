@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse, type NextRequest } from "next/server";
 import { requireStaff } from "@/lib/supabase/require-staff";
 
@@ -8,7 +9,23 @@ const ALLOWED_TABLES = new Set([
   "faqs",
   "experiences",
   "visa_countries",
+  "featured_destinations",
 ]);
+
+function revalidateCatalogPaths(table: string) {
+  revalidatePath("/");
+  if (table === "visa_countries") {
+    revalidatePath("/visa-services");
+  } else if (table === "tour_packages") {
+    revalidatePath("/international-tours");
+    revalidatePath("/sri-lanka-tours");
+    revalidatePath("/domestic-tours");
+  } else if (table === "vehicles") {
+    revalidatePath("/vehicles");
+  } else if (table === "experiences") {
+    revalidatePath("/experiences");
+  }
+}
 
 export async function GET(request: NextRequest) {
   const auth = await requireStaff();
@@ -45,6 +62,7 @@ export async function POST(request: NextRequest) {
     .single();
 
   if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+  revalidateCatalogPaths(table);
   return NextResponse.json(data);
 }
 
@@ -66,6 +84,7 @@ export async function PATCH(request: NextRequest) {
     .single();
 
   if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+  revalidateCatalogPaths(table);
   return NextResponse.json(data);
 }
 
@@ -81,5 +100,6 @@ export async function DELETE(request: NextRequest) {
 
   const { error } = await auth.supabase.from(table).delete().eq("id", id);
   if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+  revalidateCatalogPaths(table);
   return NextResponse.json({ ok: true });
 }

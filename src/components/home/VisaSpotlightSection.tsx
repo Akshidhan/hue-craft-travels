@@ -1,15 +1,22 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
-import { FileCheck2, ShieldAlert } from "lucide-react";
+import { ShieldAlert } from "lucide-react";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { PopOutDestinationCard } from "@/components/common/PopOutDestinationCard";
 import { useVisaCountriesQuery } from "@/hooks/queries/use-catalog";
 import { siteConfig } from "@/i18n/en";
 import { cn } from "@/lib/utils";
 import type { VisaRegion } from "@/types/domain";
 
 const REGIONS: VisaRegion[] = ["Asia", "Middle East", "Europe", "Other"];
+
+const REGION_FALLBACK_BG: Record<VisaRegion, string> = {
+  Asia: "/images/popout/bg-japan-europe.jpg",
+  "Middle East": "/images/intl-dubai-maldives.jpg",
+  Europe: "/images/intl-europe.jpg",
+  Other: "/images/popout/bg-ella.jpg",
+};
 
 interface VisaSpotlightSectionProps {
   totalCountries?: number;
@@ -26,8 +33,16 @@ export function VisaSpotlightSection({
     refetch,
   } = useVisaCountriesQuery({ region });
 
+  // Surface countries that already have extracted 3D pop-out subjects first in each region tab
+  const orderedCountries = [...countries].sort((a, b) => {
+    const aHasSubj = a.subject_image_url?.trim() ? 1 : 0;
+    const bHasSubj = b.subject_image_url?.trim() ? 1 : 0;
+    if (bHasSubj !== aHasSubj) return bHasSubj - aHasSubj;
+    return a.id - b.id;
+  });
+
   return (
-    <section className="bg-[#FAF7F2] py-20">
+    <section className="overflow-visible bg-[#FAF7F2] py-20">
       <div className="section-container">
         <SectionHeading
           eyebrow="Global Visa Assistance"
@@ -81,15 +96,15 @@ export function VisaSpotlightSection({
           <div
             role="status"
             aria-label={`Loading ${region} visa destinations`}
-            className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+            className="mt-10 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4"
           >
             {Array.from({ length: 4 }).map((_, idx) => (
               <div
                 key={idx}
-                className="flex h-44 flex-col justify-between rounded-2xl border border-[#E3D9C8] bg-white p-5"
+                className="flex h-60 flex-col justify-between rounded-2xl border border-[#E3D9C8] bg-white p-5"
               >
                 <div className="space-y-3">
-                  <div className="h-3 w-8 rounded bg-[#F1EAE0]" />
+                  <div className="h-5 w-16 rounded-full bg-[#F1EAE0]" />
                   <div className="h-6 w-32 rounded bg-[#F1EAE0]" />
                   <div className="h-3 w-full rounded bg-[#FAF7F2]" />
                 </div>
@@ -97,44 +112,33 @@ export function VisaSpotlightSection({
               </div>
             ))}
           </div>
-        ) : countries.length === 0 ? (
+        ) : orderedCountries.length === 0 ? (
           <p className="mt-7 rounded-2xl border border-[#E3D9C8] bg-white p-6 text-sm text-[#4E5D57]">
             No published visa guides found for {region}.
           </p>
         ) : (
-          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {countries.map((country) => (
-              <Link
+          <div className="mt-8 grid gap-x-5 gap-y-6 overflow-visible sm:grid-cols-2 lg:grid-cols-4">
+            {orderedCountries.map((country) => (
+              <PopOutDestinationCard
                 key={country.slug}
                 href={`/visa-services/${country.slug}`}
-                className="group flex flex-col justify-between rounded-2xl border border-[#E3D9C8] bg-white p-5 transition-colors hover:border-[#0B3B2E]"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-semibold text-[#73531C]">
-                      {country.flag_code}
-                    </span>
-                    <FileCheck2
-                      className="h-4 w-4 text-[#0B3B2E]/70"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <h3 className="mt-3 font-display text-2xl font-semibold text-[#0B3B2E] transition-colors group-hover:text-[#125442]">
-                    {country.country_name}
-                  </h3>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#4E5D57]">
-                    {country.processing_time_info}
-                  </p>
-                </div>
-                <span className="mt-4 inline-flex items-center text-xs font-semibold text-[#0B3B2E] underline-offset-4 group-hover:underline">
-                  View checklist &amp; guide
-                </span>
-              </Link>
+                title={country.country_name}
+                badge={country.region}
+                topRightTag={country.flag_code}
+                subtitle={country.processing_time_info}
+                actionLabel="View checklist & guide"
+                bgImageUrl={
+                  country.bg_image_url || REGION_FALLBACK_BG[country.region]
+                }
+                subjectImageUrl={country.subject_image_url}
+                size="compact"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              />
             ))}
           </div>
         )}
 
-        <div className="mt-8 flex items-start gap-3 rounded-2xl border border-[#C6973F]/40 bg-[#FFFDF8] p-4 text-xs leading-relaxed text-[#4E5D57]">
+        <div className="mt-10 flex items-start gap-3 rounded-2xl border border-[#C6973F]/40 bg-[#FFFDF8] p-4 text-xs leading-relaxed text-[#4E5D57]">
           <ShieldAlert
             className="mt-0.5 h-4 w-4 shrink-0 text-[#B45B3E]"
             aria-hidden="true"

@@ -55,16 +55,124 @@ const STANDARD_CATEGORIES = [
   "Application Guidance",
 ];
 
+const VISA_POPOUT_MEDIA: Record<
+  string,
+  { bg_image_url: string; subject_image_url: string }
+> = {
+  // Asia
+  japan: {
+    bg_image_url: "/images/popout/bg-japan-europe.jpg",
+    subject_image_url: "/images/popout/subj-japan-pagoda.png",
+  },
+  china: {
+    bg_image_url: "/images/popout/bg-japan-europe.jpg",
+    subject_image_url: "/images/popout/subj-visa-china.png",
+  },
+  singapore: {
+    bg_image_url: "/images/intl-asia.jpg",
+    subject_image_url: "/images/popout/subj-visa-singapore.png",
+  },
+  malaysia: {
+    bg_image_url: "/images/intl-asia.jpg",
+    subject_image_url: "",
+  },
+  thailand: {
+    bg_image_url: "/images/sri-lanka-beach.jpg",
+    subject_image_url: "",
+  },
+  "south-korea": {
+    bg_image_url: "/images/popout/bg-japan-europe.jpg",
+    subject_image_url: "",
+  },
+  india: {
+    bg_image_url: "/images/sri-lanka-culture.jpg",
+    subject_image_url: "",
+  },
+  // Middle East
+  uae: {
+    bg_image_url: "/images/intl-dubai-maldives.jpg",
+    subject_image_url: "/images/popout/subj-visa-uae.png",
+  },
+  "saudi-arabia": {
+    bg_image_url: "/images/hero-sigiriya-bg.jpg",
+    subject_image_url: "",
+  },
+  qatar: {
+    bg_image_url: "/images/intl-dubai-maldives.jpg",
+    subject_image_url: "",
+  },
+  oman: {
+    bg_image_url: "/images/sri-lanka-beach.jpg",
+    subject_image_url: "",
+  },
+  kuwait: {
+    bg_image_url: "/images/intl-dubai-maldives.jpg",
+    subject_image_url: "",
+  },
+  // Europe
+  "united-kingdom": {
+    bg_image_url: "/images/popout/bg-japan-europe.jpg",
+    subject_image_url: "/images/popout/subj-visa-uk.png",
+  },
+  france: {
+    bg_image_url: "/images/popout/bg-japan-europe.jpg",
+    subject_image_url: "/images/popout/subj-visa-france.png",
+  },
+  switzerland: {
+    bg_image_url: "/images/popout/bg-ella.jpg",
+    subject_image_url: "/images/popout/subj-visa-switzerland.png",
+  },
+  germany: {
+    bg_image_url: "/images/intl-europe.jpg",
+    subject_image_url: "",
+  },
+  italy: {
+    bg_image_url: "/images/sri-lanka-culture.jpg",
+    subject_image_url: "",
+  },
+  spain: {
+    bg_image_url: "/images/sri-lanka-beach.jpg",
+    subject_image_url: "",
+  },
+  // Other
+  australia: {
+    bg_image_url: "/images/intl-dubai-maldives.jpg",
+    subject_image_url: "/images/popout/subj-visa-australia.png",
+  },
+  "new-zealand": {
+    bg_image_url: "/images/popout/bg-ella.jpg",
+    subject_image_url: "/images/popout/subj-visa-nz.png",
+  },
+  usa: {
+    bg_image_url: "/images/intl-asia.jpg",
+    subject_image_url: "",
+  },
+  canada: {
+    bg_image_url: "/images/intl-europe.jpg",
+    subject_image_url: "",
+  },
+};
+
 function makeVisaCountry(
   id: number,
   data: Omit<
     VisaCountry,
-    "id" | "supported_categories" | "is_published"
-  > & { supported_categories?: string[] }
+    "id" | "supported_categories" | "is_published" | "bg_image_url" | "subject_image_url"
+  > & {
+    supported_categories?: string[];
+    bg_image_url?: string;
+    subject_image_url?: string;
+  }
 ): VisaCountry {
+  const media = VISA_POPOUT_MEDIA[data.slug] ?? {
+    bg_image_url: "/images/popout/bg-japan-europe.jpg",
+    subject_image_url: "",
+  };
   return {
     id,
     ...data,
+    bg_image_url: data.bg_image_url ?? media.bg_image_url,
+    subject_image_url: data.subject_image_url ?? media.subject_image_url,
     supported_categories: data.supported_categories ?? STANDARD_CATEGORIES,
     is_published: true,
   };

@@ -61,6 +61,22 @@ export interface VisaCountry {
   appointment_info: string;
   processing_time_info: string;
   faqs: FaqItem[];
+  bg_image_url: string;
+  subject_image_url: string;
+  is_published: boolean;
+}
+
+export interface FeaturedDestination {
+  id: number;
+  slug: string;
+  name: string;
+  region: string;
+  highlight: string;
+  href: string;
+  bg_image_url: string;
+  subject_image_url: string;
+  is_large: boolean;
+  sort_order: number;
   is_published: boolean;
 }
 
