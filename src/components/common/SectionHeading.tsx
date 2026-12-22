@@ -69,7 +69,7 @@ export function SectionHeading({
         <Link
           href={actionHref}
           className={cn(
-            "inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors",
+            "press-feedback inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border px-5 py-2.5 text-sm font-semibold",
             isDark
               ? "border-[#E0B764]/60 text-[#FAF7F2] hover:bg-[#C6973F] hover:text-[#0B3B2E]"
               : "border-[#0B3B2E]/25 bg-white text-[#0B3B2E] hover:border-[#0B3B2E] hover:bg-[#0B3B2E] hover:text-white"

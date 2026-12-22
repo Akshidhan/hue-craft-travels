@@ -31,8 +31,8 @@ export function WhatsAppFloat() {
       rel="noopener noreferrer"
       aria-label="Chat with Hue Craft on WhatsApp"
       className={cn(
-        "fixed right-5 z-40 inline-flex min-h-11 items-center gap-2.5 rounded-full bg-[#15803D] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0B3B2E]/20 transition-colors hover:bg-[#166534] motion-reduce:transition-none",
-        bannerOpen ? "bottom-36 lg:bottom-5" : "bottom-5"
+        "fixed bottom-5 right-5 z-40 inline-flex min-h-11 items-center gap-2.5 rounded-full bg-[#15803D] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0B3B2E]/20 transition-[transform,background-color] duration-[240ms] ease-[var(--ease-out)] hover:bg-[#166534] active:scale-[0.97] motion-reduce:transition-none",
+        bannerOpen ? "-translate-y-32 lg:translate-y-0" : "translate-y-0"
       )}
     >
       <MessageCircle className="h-5 w-5" aria-hidden="true" />

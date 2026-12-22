@@ -66,7 +66,7 @@ export default function AdminDashboardPage() {
           <div className="grid gap-4 sm:grid-cols-3">
             <Link
               href="/admin/suppliers"
-              className="flex items-center justify-between rounded-2xl border border-[#E3D9C8] bg-white p-5 transition hover:border-[#C6973F]"
+              className="flex items-center justify-between rounded-2xl border border-[#E3D9C8] bg-white p-5 transition-colors hover:border-[#C6973F]"
             >
               <div className="flex items-center gap-3">
                 <Building2 className="h-5 w-5 text-[#0B3B2E]" />
@@ -81,7 +81,7 @@ export default function AdminDashboardPage() {
             </Link>
             <Link
               href="/admin/content"
-              className="flex items-center justify-between rounded-2xl border border-[#E3D9C8] bg-white p-5 transition hover:border-[#C6973F]"
+              className="flex items-center justify-between rounded-2xl border border-[#E3D9C8] bg-white p-5 transition-colors hover:border-[#C6973F]"
             >
               <div className="flex items-center gap-3">
                 <MessageSquareHeart className="h-5 w-5 text-[#0B3B2E]" />
@@ -96,7 +96,7 @@ export default function AdminDashboardPage() {
             </Link>
             <Link
               href="/admin/enquiries"
-              className="flex items-center justify-between rounded-2xl bg-[#0B3B2E] p-5 text-white transition hover:bg-[#125442]"
+              className="flex items-center justify-between rounded-2xl bg-[#0B3B2E] p-5 text-white transition-colors hover:bg-[#125442]"
             >
               <div>
                 <p className="text-xs text-[#E0B764]">Total Enquiries Logged</p>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle2, Hotel, MessageCircle, Send } from "lucide-react";
+import { SettleIn } from "@/components/motion/MotionPrimitives";
 import { HOTEL_CATEGORIES } from "@/data/vehicles-experiences";
 import { useSubmitEnquiryMutation } from "@/hooks/queries/use-catalog";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
@@ -67,7 +68,7 @@ export function HotelsClient() {
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.title)}
                 className={cn(
-                  "group overflow-hidden rounded-2xl border bg-white text-left transition",
+                  "press-feedback group overflow-hidden rounded-2xl border bg-white text-left",
                   active
                     ? "border-[#0B3B2E] ring-2 ring-[#C6973F]"
                     : "border-[#E3D9C8] hover:border-[#C6973F]"
@@ -78,7 +79,7 @@ export function HotelsClient() {
                     src={cat.image}
                     alt={cat.title}
                     loading="lazy"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    className="hover-zoom-img h-full w-full object-cover"
                   />
                 </div>
                 <div className="p-4">
@@ -101,7 +102,7 @@ export function HotelsClient() {
       {/* Dedicated Hotel & Accommodation Enquiry Form */}
       <div className="rounded-3xl border border-[#E3D9C8] bg-white p-6 shadow-lg sm:p-10">
         {mutation.isSuccess ? (
-          <div className="py-8 text-center">
+          <SettleIn scale={0.97} className="py-8 text-center">
             <CheckCircle2 className="mx-auto h-12 w-12 text-[#0B3B2E]" />
             <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#C6973F]">
               Accommodation Enquiry Received
@@ -127,12 +128,12 @@ export function HotelsClient() {
               <button
                 type="button"
                 onClick={() => mutation.reset()}
-                className="rounded-full border border-[#0B3B2E]/20 px-5 py-2.5 text-sm font-semibold text-[#0B3B2E]"
+                className="press-feedback rounded-full border border-[#0B3B2E]/20 px-5 py-2.5 text-sm font-semibold text-[#0B3B2E]"
               >
                 New Hotel Enquiry
               </button>
             </div>
-          </div>
+          </SettleIn>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-6">
             <input
@@ -322,7 +323,7 @@ export function HotelsClient() {
             <button
               type="submit"
               disabled={mutation.isPending}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0B3B2E] px-7 py-3.5 text-sm font-semibold text-[#FAF7F2] transition hover:bg-[#125442] disabled:opacity-60"
+              className="press-feedback inline-flex items-center gap-2 rounded-full bg-[#0B3B2E] px-7 py-3.5 text-sm font-semibold text-[#FAF7F2] hover:bg-[#125442] disabled:opacity-60"
             >
               <Send className="h-4 w-4 text-[#C6973F]" />
               {mutation.isPending

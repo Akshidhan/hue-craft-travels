@@ -157,7 +157,7 @@ export default function AdminSuppliersPage() {
                   type="button"
                   onClick={() => remove.mutate(s.id)}
                   aria-label="Delete supplier"
-                  className="rounded-lg p-2 text-[#4E5D57] transition hover:bg-red-50 hover:text-red-700"
+                  className="rounded-lg p-2 text-[#4E5D57] transition-colors hover:bg-red-50 hover:text-red-700"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

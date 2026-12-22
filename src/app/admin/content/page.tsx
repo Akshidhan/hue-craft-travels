@@ -73,7 +73,7 @@ export default function AdminContentPage() {
               type="button"
               onClick={() => setTab(id)}
               className={cn(
-                "rounded-full px-4 py-2 text-xs font-semibold transition",
+                "rounded-full px-4 py-2 text-xs font-semibold transition-colors",
                 tab === id
                   ? "bg-[#0B3B2E] text-white"
                   : "border border-[#E3D9C8] bg-white text-[#4E5D57]"
@@ -84,7 +84,7 @@ export default function AdminContentPage() {
           ))}
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#C6973F] bg-white px-4 py-2 text-xs font-semibold text-[#0B3B2E] transition hover:bg-[#FAF7F2]">
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#C6973F] bg-white px-4 py-2 text-xs font-semibold text-[#0B3B2E] transition-colors hover:bg-[#FAF7F2]">
           <Upload className="h-3.5 w-3.5 text-[#C6973F]" />
           {uploading ? "Uploading to media..." : "Upload Image to Storage"}
           <input
@@ -143,7 +143,7 @@ export default function AdminContentPage() {
                   })
                 }
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition",
+                  "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors",
                   v.supplier_confirmed_available
                     ? "bg-emerald-700 text-white"
                     : "border border-[#E3D9C8] bg-[#FAF7F2] text-[#4E5D57]"

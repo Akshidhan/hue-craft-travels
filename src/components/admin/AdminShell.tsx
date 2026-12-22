@@ -65,7 +65,7 @@ export function AdminShell({
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition",
+                    "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
                     active
                       ? "bg-[#C6973F] font-semibold text-[#0B3B2E]"
                       : "text-[#FAF7F2]/80 hover:bg-[#125442] hover:text-white"
@@ -83,7 +83,7 @@ export function AdminShell({
           <Link
             href="/"
             target="_blank"
-            className="flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium text-[#FAF7F2]/80 transition hover:bg-[#125442]"
+            className="flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium text-[#FAF7F2]/80 transition-colors hover:bg-[#125442]"
           >
             <ExternalLink className="h-3.5 w-3.5 text-[#E0B764]" />
             View Public Site
@@ -91,7 +91,7 @@ export function AdminShell({
           <button
             type="button"
             onClick={handleSignOut}
-            className="flex w-full items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium text-[#FAF7F2]/80 transition hover:bg-red-900/40"
+            className="flex w-full items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium text-[#FAF7F2]/80 transition-colors hover:bg-red-900/40"
           >
             <LogOut className="h-3.5 w-3.5" />
             Sign Out

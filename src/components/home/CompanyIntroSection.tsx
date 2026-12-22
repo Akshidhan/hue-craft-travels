@@ -5,6 +5,10 @@ import {
   Palmtree,
   Plane,
 } from "lucide-react";
+import {
+  ScrollReveal,
+  StaggerGrid,
+} from "@/components/motion/MotionPrimitives";
 
 interface CompanyIntroSectionProps {
   visaCountryCount?: number;
@@ -44,7 +48,7 @@ export function CompanyIntroSection({
     <section className="border-b border-[#E3D9C8] bg-[#FAF7F2] py-20">
       <div className="section-container">
         <div className="grid items-start gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <ScrollReveal className="lg:col-span-5">
             <p className="text-sm font-medium text-[#73531C]">
               One Travel Desk
             </p>
@@ -64,14 +68,14 @@ export function CompanyIntroSection({
             <div className="mt-7">
               <Link
                 href="/about"
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#0B3B2E] px-6 py-3 text-sm font-semibold text-[#FAF7F2] transition-colors hover:bg-[#125442]"
+                className="press-feedback inline-flex min-h-11 items-center justify-center rounded-full bg-[#0B3B2E] px-6 py-3 text-sm font-semibold text-[#FAF7F2] hover:bg-[#125442]"
               >
                 Our Story &amp; Standards
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:col-span-7">
+          <StaggerGrid className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:col-span-7">
             {pillars.map((item) => {
               const Icon = item.icon;
               return (
@@ -92,7 +96,7 @@ export function CompanyIntroSection({
                 </Link>
               );
             })}
-          </div>
+          </StaggerGrid>
         </div>
       </div>
     </section>

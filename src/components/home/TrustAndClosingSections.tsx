@@ -9,6 +9,10 @@ import {
   Star,
 } from "lucide-react";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import {
+  ScrollReveal,
+  StaggerGrid,
+} from "@/components/motion/MotionPrimitives";
 import type { SiteFaq, Testimonial } from "@/types/domain";
 
 interface TrustAndClosingSectionsProps {
@@ -61,14 +65,19 @@ export function TrustAndClosingSections({
       {/* Section 12: Customised Tour Planning Banner */}
       <section className="bg-[#FAF7F2] py-20">
         <div className="section-container">
-          <div className="relative overflow-hidden rounded-3xl bg-[#0B3B2E] p-8 text-[#FAF7F2] shadow-xl sm:p-12 lg:p-16">
-            <Image
-              src="/images/sri-lanka-ella.jpg"
-              alt=""
-              fill
-              sizes="(max-width: 1280px) 100vw, 1280px"
-              className="object-cover opacity-25"
-            />
+          <ScrollReveal
+            parallaxBg
+            className="relative overflow-hidden rounded-3xl bg-[#0B3B2E] p-8 text-[#FAF7F2] shadow-xl sm:p-12 lg:p-16"
+          >
+            <div data-parallax-bg className="absolute inset-0">
+              <Image
+                src="/images/sri-lanka-ella.jpg"
+                alt=""
+                fill
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                className="object-cover opacity-25"
+              />
+            </div>
             <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-8">
                 <p className="text-sm font-medium text-[#E0B764]">
@@ -87,13 +96,13 @@ export function TrustAndClosingSections({
               <div className="flex flex-col items-start lg:col-span-4 lg:items-end">
                 <Link
                   href="/customise-trip"
-                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#C6973F] px-7 py-3.5 text-sm font-bold text-[#0B3B2E] shadow-md transition-colors hover:bg-[#d8aa50]"
+                  className="press-feedback inline-flex min-h-12 items-center justify-center rounded-full bg-[#C6973F] px-7 py-3.5 text-sm font-bold text-[#0B3B2E] shadow-md hover:bg-[#d8aa50]"
                 >
                   Start Customising My Trip
                 </Link>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -105,7 +114,7 @@ export function TrustAndClosingSections({
             title="How Our Colombo Desk Works"
             align="center"
           />
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerGrid className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {whyChooseItems.map((item) => {
               const Icon = item.icon;
               return (
@@ -126,7 +135,7 @@ export function TrustAndClosingSections({
                 </div>
               );
             })}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
@@ -151,7 +160,7 @@ export function TrustAndClosingSections({
               Verified traveller reviews will appear here once published.
             </p>
           ) : (
-            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
               {visibleTestimonials.map((t) => {
                 const isSample = sampleIdSet.has(t.id);
                 return (
@@ -194,7 +203,7 @@ export function TrustAndClosingSections({
                   </blockquote>
                 );
               })}
-            </div>
+            </StaggerGrid>
           )}
         </div>
       </section>
@@ -232,7 +241,7 @@ export function TrustAndClosingSections({
                     </span>
                     <ChevronDown
                       aria-hidden="true"
-                      className="h-5 w-5 shrink-0 text-[#4E5D57] transition-transform group-open:rotate-180 group-open:text-[#0B3B2E] motion-reduce:transition-none"
+                      className="h-5 w-5 shrink-0 text-[#4E5D57] transition-transform duration-200 ease-[var(--ease-out)] group-open:rotate-180 group-open:text-[#0B3B2E] motion-reduce:transition-none"
                     />
                   </summary>
                   <div className="border-t border-[#F1EAE0] px-6 py-4 text-sm leading-relaxed text-[#4E5D57]">

@@ -66,7 +66,7 @@ export default function AdminCustomersPage() {
                       <Link
                         key={e.id}
                         href={`/admin/enquiries/${e.id}`}
-                        className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-1.5 text-xs transition hover:border-[#0B3B2E]"
+                        className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-1.5 text-xs transition-colors hover:border-[#0B3B2E]"
                       >
                         <strong className="font-mono text-[#0B3B2E]">
                           {e.booking_ref}

@@ -1,4 +1,5 @@
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { StaggerGrid } from "@/components/motion/MotionPrimitives";
 import { TourCard } from "@/components/tours/TourCard";
 import type { TourPackage } from "@/types/domain";
 
@@ -26,11 +27,11 @@ export function ToursShowcaseSections({
             actionLabel="All International Tours"
           />
           {international.length > 0 ? (
-            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {international.slice(0, 3).map((tour) => (
                 <TourCard key={tour.slug} tour={tour} />
               ))}
-            </div>
+            </StaggerGrid>
           ) : (
             <p className="mt-10 text-sm text-[#4E5D57]">
               International holiday packages are currently being updated. Contact
@@ -51,11 +52,11 @@ export function ToursShowcaseSections({
             actionLabel="All Sri Lanka Tours"
           />
           {inbound.length > 0 ? (
-            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {inbound.slice(0, 3).map((tour) => (
                 <TourCard key={tour.slug} tour={tour} />
               ))}
-            </div>
+            </StaggerGrid>
           ) : (
             <p className="mt-10 text-sm text-[#4E5D57]">
               Sri Lanka inbound itineraries are currently being updated. Use our
@@ -76,11 +77,11 @@ export function ToursShowcaseSections({
             actionLabel="All Domestic Packages"
           />
           {domestic.length > 0 ? (
-            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {domestic.slice(0, 3).map((tour) => (
                 <TourCard key={tour.slug} tour={tour} />
               ))}
-            </div>
+            </StaggerGrid>
           ) : (
             <p className="mt-10 text-sm text-[#4E5D57]">
               Domestic LKR packages are currently being updated. Message us on

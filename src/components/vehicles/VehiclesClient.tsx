@@ -44,7 +44,7 @@ export function VehiclesClient() {
             type="button"
             onClick={() => setCategory(cat.id)}
             className={cn(
-              "rounded-full px-4 py-2 text-xs font-semibold transition",
+              "press-feedback rounded-full px-4 py-2 text-xs font-semibold",
               category === cat.id
                 ? "bg-[#0B3B2E] text-[#FAF7F2]"
                 : "border border-[#E3D9C8] bg-white text-[#4E5D57] hover:border-[#0B3B2E]"
@@ -158,7 +158,7 @@ export function VehiclesClient() {
                   <button
                     type="button"
                     onClick={() => setSelectedVehicle(v)}
-                    className="rounded-full bg-[#0B3B2E] px-5 py-2.5 text-xs font-semibold text-[#FAF7F2] transition hover:bg-[#125442]"
+                    className="press-feedback rounded-full bg-[#0B3B2E] px-5 py-2.5 text-xs font-semibold text-[#FAF7F2] hover:bg-[#125442]"
                   >
                     Enquire &amp; Book
                   </button>

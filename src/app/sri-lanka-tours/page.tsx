@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { MapPin } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
+import {
+  HeroChoreography,
+  StaggerGrid,
+} from "@/components/motion/MotionPrimitives";
 import { ToursCatalogView } from "@/components/tours/ToursCatalogView";
 import {
   SRI_LANKA_DESTINATIONS,
@@ -29,26 +33,39 @@ export default async function SriLankaToursPage() {
   return (
     <SiteShell>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
-        <img
-          src="/images/hero-sri-lanka.jpg"
-          alt="Sigiriya and Sri Lanka inbound tourism"
-          className="absolute inset-0 h-full w-full object-cover opacity-35"
-        />
-        <div className="section-container relative z-10 max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]">
-            Sri Lanka Inbound Department
-          </p>
-          <h1 className="mt-3 font-display text-4xl font-semibold sm:text-5xl lg:text-6xl">
-            Curated Sri Lanka Tours for International Visitors
-          </h1>
-          <p className="mt-4 text-sm leading-relaxed text-[#FAF7F2]/85 sm:text-base">
-            From ancient UNESCO kingdoms and leopard safaris to Ceylon tea
-            bungalows, Ayurvedic sanctuaries, and palm-fringed coasts — crafted
-            with private chauffeur-guides and handpicked stays.
-          </p>
-        </div>
-      </section>
+      <HeroChoreography>
+        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
+          <div data-hero-bg className="absolute inset-0">
+            <img
+              src="/images/hero-sri-lanka.jpg"
+              alt=""
+              className="h-full w-full object-cover opacity-35"
+            />
+          </div>
+          <div className="section-container relative z-10 max-w-3xl">
+            <p
+              data-hero-support
+              className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]"
+            >
+              Sri Lanka Inbound Department
+            </p>
+            <h1
+              data-hero-lead
+              className="mt-3 font-display text-4xl font-semibold sm:text-5xl lg:text-6xl"
+            >
+              Curated Sri Lanka Tours for International Visitors
+            </h1>
+            <p
+              data-hero-support
+              className="mt-4 text-sm leading-relaxed text-[#FAF7F2]/85 sm:text-base"
+            >
+              From ancient UNESCO kingdoms and leopard safaris to Ceylon tea
+              bungalows, Ayurvedic sanctuaries, and palm-fringed coasts — crafted
+              with private chauffeur-guides and handpicked stays.
+            </p>
+          </div>
+        </section>
+      </HeroChoreography>
 
       <HydrationBoundary state={dehydrate(queryClient)}>
         <ToursCatalogView
@@ -71,7 +88,10 @@ export default async function SriLankaToursPage() {
           <h2 className="mt-2 font-display text-3xl font-semibold text-[#0B3B2E] sm:text-4xl">
             12 Featured Sri Lanka Destinations
           </h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <StaggerGrid
+            batch
+            className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+          >
             {SRI_LANKA_DESTINATIONS.map((dest) => (
               <div
                 key={dest.name}
@@ -87,7 +107,8 @@ export default async function SriLankaToursPage() {
                 </div>
                 <div className="p-4">
                   <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#C6973F]">
-                    <MapPin className="h-3 w-3" /> {dest.region}
+                    <MapPin className="h-3 w-3" aria-hidden="true" />{" "}
+                    {dest.region}
                   </span>
                   <h3 className="mt-1 font-display text-2xl font-semibold text-[#0B3B2E]">
                     {dest.name}
@@ -98,7 +119,7 @@ export default async function SriLankaToursPage() {
                 </div>
               </div>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
     </SiteShell>

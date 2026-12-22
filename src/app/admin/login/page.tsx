@@ -93,7 +93,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0B3B2E] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#125442] disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0B3B2E] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#125442] disabled:opacity-60"
           >
             <LogIn className="h-4 w-4 text-[#C6973F]" />
             {loading ? "Signing In..." : "Sign In to Dashboard"}

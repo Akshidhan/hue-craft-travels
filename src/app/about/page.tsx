@@ -8,6 +8,11 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
+import {
+  HeroChoreography,
+  ScrollReveal,
+  StaggerGrid,
+} from "@/components/motion/MotionPrimitives";
 import { siteConfig } from "@/i18n/en";
 
 export const metadata: Metadata = {
@@ -19,27 +24,40 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <SiteShell>
-      <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
-        <img
-          src="/images/sri-lanka-culture.jpg"
-          alt="Sri Lanka heritage and Hue Craft Travels"
-          className="absolute inset-0 h-full w-full object-cover opacity-30"
-        />
-        <div className="section-container relative z-10 max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]">
-            Our Brand &amp; Vision
-          </p>
-          <h1 className="mt-3 font-display text-4xl font-semibold sm:text-5xl lg:text-6xl">
-            {siteConfig.brandName}
-          </h1>
-          <p className="mt-3 font-display text-2xl italic text-[#E0B764]">
-            &ldquo;{siteConfig.tagline}&rdquo;
-          </p>
-        </div>
-      </section>
+      <HeroChoreography>
+        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
+          <div data-hero-bg className="absolute inset-0">
+            <img
+              src="/images/sri-lanka-culture.jpg"
+              alt=""
+              className="h-full w-full object-cover opacity-30"
+            />
+          </div>
+          <div className="section-container relative z-10 max-w-3xl">
+            <p
+              data-hero-support
+              className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]"
+            >
+              Our Brand &amp; Vision
+            </p>
+            <h1
+              data-hero-lead
+              className="mt-3 font-display text-4xl font-semibold sm:text-5xl lg:text-6xl"
+            >
+              {siteConfig.brandName}
+            </h1>
+            <p
+              data-hero-support
+              className="mt-3 font-display text-2xl italic text-[#E0B764]"
+            >
+              &ldquo;{siteConfig.tagline}&rdquo;
+            </p>
+          </div>
+        </section>
+      </HeroChoreography>
 
-      <section className="section-container py-16 space-y-16">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
+      <section className="section-container space-y-16 py-16">
+        <ScrollReveal className="grid items-center gap-12 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-6">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C6973F]">
               Who We Are
@@ -69,9 +87,9 @@ export default function AboutPage() {
               className="h-full w-full object-cover"
             />
           </div>
-        </div>
+        </ScrollReveal>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <StaggerGrid className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {[
             {
               icon: Globe2,
@@ -100,7 +118,7 @@ export default function AboutPage() {
                 key={item.title}
                 className="rounded-2xl border border-[#E3D9C8] bg-white p-6"
               >
-                <Icon className="h-6 w-6 text-[#C6973F]" />
+                <Icon className="h-6 w-6 text-[#C6973F]" aria-hidden="true" />
                 <h3 className="mt-4 font-display text-2xl font-semibold text-[#0B3B2E]">
                   {item.title}
                 </h3>
@@ -110,9 +128,9 @@ export default function AboutPage() {
               </div>
             );
           })}
-        </div>
+        </StaggerGrid>
 
-        <div className="flex flex-col items-center justify-between gap-6 rounded-3xl bg-[#0B3B2E] p-8 text-[#FAF7F2] sm:flex-row sm:p-10">
+        <ScrollReveal className="flex flex-col items-center justify-between gap-6 rounded-3xl bg-[#0B3B2E] p-8 text-[#FAF7F2] sm:flex-row sm:p-10">
           <div>
             <h3 className="font-display text-3xl font-semibold">
               Ready to Craft Your Next Journey?
@@ -123,11 +141,11 @@ export default function AboutPage() {
           </div>
           <Link
             href="/customise-trip"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#C6973F] px-6 py-3.5 text-sm font-bold text-[#0B3B2E] transition hover:bg-[#d8aa50]"
+            className="press-feedback inline-flex shrink-0 items-center gap-2 rounded-full bg-[#C6973F] px-6 py-3.5 text-sm font-bold text-[#0B3B2E] hover:bg-[#d8aa50]"
           >
-            Plan My Trip <ArrowRight className="h-4 w-4" />
+            Plan My Trip <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-        </div>
+        </ScrollReveal>
       </section>
     </SiteShell>
   );

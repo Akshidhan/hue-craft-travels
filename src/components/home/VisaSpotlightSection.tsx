@@ -49,7 +49,7 @@ export function VisaSpotlightSection({
               aria-pressed={region === r}
               onClick={() => setRegion(r)}
               className={cn(
-                "min-h-11 rounded-full px-5 py-2 text-sm font-medium transition-colors",
+                "press-feedback min-h-11 rounded-full px-5 py-2 text-sm font-medium",
                 region === r
                   ? "bg-[#0B3B2E] text-[#FAF7F2]"
                   : "border border-[#8D8679] bg-white text-[#4E5D57] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
@@ -72,7 +72,7 @@ export function VisaSpotlightSection({
             <button
               type="button"
               onClick={() => refetch()}
-              className="min-h-11 shrink-0 rounded-full bg-[#0B3B2E] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#125442]"
+              className="press-feedback min-h-11 shrink-0 rounded-full bg-[#0B3B2E] px-5 py-2 text-xs font-semibold text-white hover:bg-[#125442]"
             >
               Retry
             </button>

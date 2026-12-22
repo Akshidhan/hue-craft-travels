@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, MessageCircle, Send } from "lucide-react";
+import { SettleIn } from "@/components/motion/MotionPrimitives";
 import { useSubmitEnquiryMutation } from "@/hooks/queries/use-catalog";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
 import type { EnquiryType } from "@/types/domain";
@@ -91,7 +92,10 @@ export function QuickEnquirySection() {
                   : ""}
               </div>
               {mutation.isSuccess ? (
-                <div className="flex h-full flex-col items-center justify-center py-8 text-center">
+                <SettleIn
+                  scale={0.97}
+                  className="flex h-full flex-col items-center justify-center py-8 text-center"
+                >
                   <CheckCircle2
                     className="h-12 w-12 text-[#0B3B2E]"
                     aria-hidden="true"
@@ -116,7 +120,7 @@ export function QuickEnquirySection() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#15803D] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
+                      className="press-feedback inline-flex min-h-11 items-center gap-2 rounded-full bg-[#15803D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#166534]"
                     >
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
                       Continue on WhatsApp
@@ -128,12 +132,12 @@ export function QuickEnquirySection() {
                         setDestination("");
                         setNotes("");
                       }}
-                      className="min-h-11 rounded-full border border-[#0B3B2E]/35 px-5 py-2.5 text-sm font-semibold text-[#0B3B2E] transition-colors hover:bg-[#FAF7F2]"
+                      className="press-feedback min-h-11 rounded-full border border-[#0B3B2E]/35 px-5 py-2.5 text-sm font-semibold text-[#0B3B2E] hover:bg-[#FAF7F2]"
                     >
                       New Enquiry
                     </button>
                   </div>
-                </div>
+                </SettleIn>
               ) : (
                 <>
                   <div
@@ -148,7 +152,7 @@ export function QuickEnquirySection() {
                         aria-pressed={activeTab === tab.id}
                         onClick={() => setActiveTab(tab.id)}
                         className={cn(
-                          "min-h-11 rounded-full px-4 py-2 text-xs font-semibold transition-colors",
+                          "press-feedback min-h-11 rounded-full px-4 py-2 text-xs font-semibold",
                           activeTab === tab.id
                             ? "bg-[#0B3B2E] text-[#FAF7F2]"
                             : "bg-[#FAF7F2] text-[#4E5D57] hover:bg-[#E6F0EC] hover:text-[#0B3B2E]"
@@ -320,7 +324,7 @@ export function QuickEnquirySection() {
                       <button
                         type="submit"
                         disabled={mutation.isPending}
-                        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#0B3B2E] px-6 py-3 text-sm font-semibold text-[#FAF7F2] transition-colors hover:bg-[#125442] disabled:opacity-60 sm:w-auto"
+                        className="press-feedback inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#0B3B2E] px-6 py-3 text-sm font-semibold text-[#FAF7F2] hover:bg-[#125442] disabled:opacity-60 sm:w-auto"
                       >
                         <Send
                           className="h-4 w-4 text-[#E0B764]"

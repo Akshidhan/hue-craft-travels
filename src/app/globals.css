@@ -17,6 +17,12 @@
   --color-ink-muted: #4e5d57;
 }
 
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
 html {
   scroll-behavior: smooth;
   accent-color: #0b3b2e;
@@ -41,17 +47,131 @@ body {
   outline: none;
 }
 
+/* Tactile press feedback for buttons, pills, chips, and primary CTAs */
+.press-feedback {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.press-feedback:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Origin-aware dropdown popover entry (starts at 0.96, never scale(0)) */
+.popover-enter {
+  transform-origin: top left;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+}
+
+/* Mobile drawer entry using iOS-like drawer deceleration curve */
+.drawer-enter {
+  transform-origin: top center;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 220ms var(--ease-drawer),
+    transform 260ms var(--ease-drawer);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* Centered modal backdrop + dialog panel (modals stay center-origin) */
+.modal-backdrop-enter {
+  opacity: 1;
+  transition: opacity 180ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.modal-panel-enter {
+  transform-origin: center;
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 220ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+}
+
+/* Fixed bottom banner using percentage translateY (adapts to any height) */
+.banner-enter {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 240ms var(--ease-drawer),
+    transform 300ms var(--ease-drawer);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+/* Pointer-fine guarded hover transforms (never stick on touch/coarse devices) */
+.hover-zoom-img {
+  transition: transform 240ms var(--ease-out);
+}
+
+.hover-card-subtle {
+  transition:
+    transform 200ms var(--ease-out),
+    border-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .hover-zoom-img {
+    transform: scale(1.035);
+  }
+
+  .hover-card-subtle:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Reduced motion: remove movement and transforms while keeping gentle opacity/color cues */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .press-feedback:active:not(:disabled),
+  .hover-card-subtle:hover,
+  .group:hover .hover-zoom-img {
+    transform: none !important;
+  }
+
+  .popover-enter,
+  .drawer-enter,
+  .modal-panel-enter,
+  .banner-enter {
+    transform: none !important;
+    transition: opacity 150ms ease !important;
+
+    @starting-style {
+      opacity: 0;
+      transform: none !important;
+    }
   }
 }
 

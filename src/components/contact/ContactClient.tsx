@@ -11,6 +11,7 @@ import {
   Send,
   Star,
 } from "lucide-react";
+import { SettleIn } from "@/components/motion/MotionPrimitives";
 import {
   useSubmitEnquiryMutation,
   useSubmitFeedbackMutation,
@@ -106,7 +107,7 @@ export function ContactClient() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#16A34A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#15803D]"
+              className="press-feedback mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#15803D] px-6 py-3 text-sm font-semibold text-white hover:bg-[#166534]"
             >
               <MessageCircle className="h-4 w-4" />
               Message Us on WhatsApp ({siteConfig.contact.whatsappDisplay})
@@ -117,8 +118,8 @@ export function ContactClient() {
         {/* Contact Form */}
         <div className="rounded-3xl border border-[#E3D9C8] bg-white p-6 shadow-md sm:p-10 lg:col-span-7">
           {enquiryMutation.isSuccess ? (
-            <div className="py-10 text-center">
-              <CheckCircle2 className="mx-auto h-12 w-12 text-[#0B3B2E]" />
+            <SettleIn scale={0.97} className="py-10 text-center">
+              <CheckCircle2 className="mx-auto h-12 w-12 text-[#0B3B2E]" aria-hidden="true" />
               <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#C6973F]">
                 Message Logged
               </p>
@@ -128,7 +129,7 @@ export function ContactClient() {
               <p className="mx-auto mt-2 max-w-md text-sm text-[#4E5D57]">
                 {enquiryMutation.data.message}
               </p>
-            </div>
+            </SettleIn>
           ) : (
             <form onSubmit={handleContactSubmit} className="space-y-4">
               <input
@@ -213,7 +214,7 @@ export function ContactClient() {
               <button
                 type="submit"
                 disabled={enquiryMutation.isPending}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0B3B2E] px-7 py-3 text-sm font-semibold text-[#FAF7F2] transition hover:bg-[#125442] disabled:opacity-60"
+                className="press-feedback inline-flex items-center gap-2 rounded-full bg-[#0B3B2E] px-7 py-3 text-sm font-semibold text-[#FAF7F2] hover:bg-[#125442] disabled:opacity-60"
               >
                 <Send className="h-4 w-4 text-[#C6973F]" />
                 {enquiryMutation.isPending ? "Sending..." : "Send Message"}
@@ -242,9 +243,12 @@ export function ContactClient() {
         </div>
 
         {feedbackMutation.isSuccess ? (
-          <div className="mt-6 rounded-2xl bg-white p-6 text-sm font-medium text-[#0B3B2E]">
+          <SettleIn
+            scale={0.98}
+            className="mt-6 rounded-2xl bg-white p-6 text-sm font-medium text-[#0B3B2E]"
+          >
             ✓ {feedbackMutation.data.message}
-          </div>
+          </SettleIn>
         ) : (
           <form
             onSubmit={handleFeedbackSubmit}
@@ -319,7 +323,7 @@ export function ContactClient() {
               <button
                 type="submit"
                 disabled={feedbackMutation.isPending}
-                className="rounded-full bg-[#0B3B2E] px-6 py-2.5 text-xs font-semibold text-white transition hover:bg-[#125442]"
+                className="press-feedback rounded-full bg-[#0B3B2E] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#125442]"
               >
                 {feedbackMutation.isPending
                   ? "Submitting..."

@@ -15,6 +15,11 @@ import {
   X as XIcon,
 } from "lucide-react";
 import { QuickEnquiryModal } from "@/components/common/QuickEnquiryModal";
+import {
+  HeroChoreography,
+  SettleIn,
+  StaggerGrid,
+} from "@/components/motion/MotionPrimitives";
 import { buildWhatsAppUrl, cn, formatCurrency } from "@/lib/utils";
 import type { EnquiryType, TourPackage } from "@/types/domain";
 
@@ -36,44 +41,55 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
   return (
     <>
       {/* Hero Banner */}
-      <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
-        <img
-          src={tour.images[0] || "/images/hero-sri-lanka.jpg"}
-          alt={tour.title}
-          className="absolute inset-0 h-full w-full object-cover opacity-40"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#082B21] via-[#0B3B2E]/60 to-transparent" />
-        <div className="section-container relative z-10">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#E0B764]">
-            <span>
-              {tour.tour_type === "international"
-                ? "International Holiday"
-                : tour.tour_type === "inbound"
-                  ? "Sri Lanka Inbound Tour"
-                  : "Domestic Package (LKR)"}
-            </span>
-            <span>·</span>
-            <span className="inline-flex items-center gap-1">
-              <MapPin className="h-3.5 w-3.5" /> {tour.destination}
-            </span>
+      <HeroChoreography>
+        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
+          <div data-hero-bg className="absolute inset-0">
+            <img
+              src={tour.images[0] || "/images/hero-sri-lanka.jpg"}
+              alt=""
+              className="h-full w-full object-cover opacity-40"
+            />
           </div>
-
-          <h1 className="mt-3 max-w-4xl font-display text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
-            {tour.title}
-          </h1>
-
-          <div className="mt-6 flex flex-wrap gap-2">
-            {tour.categories.map((cat) => (
-              <span
-                key={cat}
-                className="rounded-full border border-[#FAF7F2]/25 bg-white/10 px-3.5 py-1 text-xs font-medium backdrop-blur-xs"
-              >
-                {cat}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#082B21] via-[#0B3B2E]/60 to-transparent" />
+          <div className="section-container relative z-10">
+            <div
+              data-hero-support
+              className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#E0B764]"
+            >
+              <span>
+                {tour.tour_type === "international"
+                  ? "International Holiday"
+                  : tour.tour_type === "inbound"
+                    ? "Sri Lanka Inbound Tour"
+                    : "Domestic Package (LKR)"}
               </span>
-            ))}
+              <span>·</span>
+              <span className="inline-flex items-center gap-1">
+                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />{" "}
+                {tour.destination}
+              </span>
+            </div>
+
+            <h1
+              data-hero-lead
+              className="mt-3 max-w-4xl font-display text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl"
+            >
+              {tour.title}
+            </h1>
+
+            <div data-hero-actions className="mt-6 flex flex-wrap gap-2">
+              {tour.categories.map((cat) => (
+                <span
+                  key={cat}
+                  className="rounded-full border border-[#FAF7F2]/25 bg-white/10 px-3.5 py-1 text-xs font-medium backdrop-blur-xs"
+                >
+                  {cat}
+                </span>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </HeroChoreography>
 
       {/* Main Content + Sticky Booking Sidebar */}
       <section className="section-container py-14">
@@ -81,9 +97,9 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
           {/* Left 8 cols */}
           <div className="space-y-10 lg:col-span-8">
             {/* Key Overview Cards */}
-            <div className="grid gap-4 sm:grid-cols-3">
+            <StaggerGrid className="grid gap-4 sm:grid-cols-3">
               <div className="rounded-2xl border border-[#E3D9C8] bg-white p-5">
-                <Calendar className="h-5 w-5 text-[#C6973F]" />
+                <Calendar className="h-5 w-5 text-[#C6973F]" aria-hidden="true" />
                 <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#4E5D57]">
                   Duration &amp; Dates
                 </p>
@@ -95,7 +111,7 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
                 </p>
               </div>
               <div className="rounded-2xl border border-[#E3D9C8] bg-white p-5">
-                <Hotel className="h-5 w-5 text-[#C6973F]" />
+                <Hotel className="h-5 w-5 text-[#C6973F]" aria-hidden="true" />
                 <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#4E5D57]">
                   Accommodation
                 </p>
@@ -104,7 +120,7 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
                 </p>
               </div>
               <div className="rounded-2xl border border-[#E3D9C8] bg-white p-5">
-                <CarFront className="h-5 w-5 text-[#C6973F]" />
+                <CarFront className="h-5 w-5 text-[#C6973F]" aria-hidden="true" />
                 <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#4E5D57]">
                   Transport
                 </p>
@@ -112,7 +128,7 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
                   {tour.transport_info}
                 </p>
               </div>
-            </div>
+            </StaggerGrid>
 
             {/* Daily Itinerary Accordion */}
             <div>
@@ -153,16 +169,21 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
                           </div>
                         </div>
                         <ChevronDown
+                          aria-hidden="true"
                           className={cn(
-                            "h-5 w-5 shrink-0 text-[#4E5D57] transition-transform",
+                            "h-5 w-5 shrink-0 text-[#4E5D57] transition-transform duration-200 ease-[var(--ease-out)]",
                             isOpen && "rotate-180 text-[#0B3B2E]"
                           )}
                         />
                       </button>
                       {isOpen && (
-                        <div className="border-t border-[#F1EAE0] px-5 py-4 text-sm leading-relaxed text-[#4E5D57]">
+                        <SettleIn
+                          scale={1}
+                          y={4}
+                          className="border-t border-[#F1EAE0] px-5 py-4 text-sm leading-relaxed text-[#4E5D57]"
+                        >
                           {item.description}
-                        </div>
+                        </SettleIn>
                       )}
                     </div>
                   );
@@ -229,24 +250,24 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
                 <button
                   type="button"
                   onClick={() => setModalOpen(true)}
-                  className="w-full rounded-full bg-[#0B3B2E] px-6 py-3.5 text-sm font-semibold text-[#FAF7F2] transition hover:bg-[#125442]"
+                  className="press-feedback w-full rounded-full bg-[#0B3B2E] px-6 py-3.5 text-sm font-semibold text-[#FAF7F2] hover:bg-[#125442]"
                 >
                   Book / Enquire About This Tour
                 </button>
                 <Link
                   href={`/customise-trip?ref=${encodeURIComponent(tour.title)}`}
-                  className="flex w-full items-center justify-center gap-2 rounded-full border border-[#0B3B2E]/25 bg-[#FAF7F2] px-6 py-3 text-sm font-semibold text-[#0B3B2E] transition hover:border-[#0B3B2E]"
+                  className="press-feedback flex w-full items-center justify-center gap-2 rounded-full border border-[#0B3B2E]/25 bg-[#FAF7F2] px-6 py-3 text-sm font-semibold text-[#0B3B2E] hover:border-[#0B3B2E]"
                 >
-                  <Compass className="h-4 w-4 text-[#C6973F]" />
+                  <Compass className="h-4 w-4 text-[#C6973F]" aria-hidden="true" />
                   Customise This Itinerary
                 </Link>
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-full border border-[#16A34A]/35 px-6 py-3 text-sm font-semibold text-[#15803D] transition hover:bg-[#16A34A]/10"
+                  className="press-feedback flex w-full items-center justify-center gap-2 rounded-full border border-[#15803D]/35 px-6 py-3 text-sm font-semibold text-[#15803D] hover:bg-[#E6F0EC]"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   Discuss on WhatsApp
                 </a>
               </div>

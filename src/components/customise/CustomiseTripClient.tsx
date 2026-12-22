@@ -10,6 +10,10 @@ import {
   MessageCircle,
   Send,
 } from "lucide-react";
+import {
+  DirectionalSwap,
+  SettleIn,
+} from "@/components/motion/MotionPrimitives";
 import { useSubmitEnquiryMutation } from "@/hooks/queries/use-catalog";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
 
@@ -59,6 +63,7 @@ export function CustomiseTripClient() {
   const refPackage = searchParams.get("ref") || "";
 
   const [step, setStep] = useState(0);
+  const [stepDirection, setStepDirection] = useState<1 | -1>(1);
   const [maxVisitedStep, setMaxVisitedStep] = useState(0);
   const [stepErrors, setStepErrors] = useState<{
     destination?: string;
@@ -188,6 +193,7 @@ export function CustomiseTripClient() {
     setStepErrors({});
     hasNavigatedRef.current = true;
     const nextStep = Math.min(step + 1, STEPS.length - 1);
+    setStepDirection(1);
     setStep(nextStep);
     setMaxVisitedStep((prev) => Math.max(prev, nextStep));
   }
@@ -236,7 +242,7 @@ export function CustomiseTripClient() {
                 : ""}
             </div>
             {mutation.isSuccess ? (
-              <div className="py-10 text-center">
+              <SettleIn scale={0.97} className="py-10 text-center">
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#E6F0EC] text-[#0B3B2E]">
                   <CheckCircle2 className="h-9 w-9" aria-hidden="true" />
                 </div>
@@ -260,7 +266,7 @@ export function CustomiseTripClient() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#15803D] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
+                    className="press-feedback inline-flex min-h-11 items-center gap-2 rounded-full bg-[#15803D] px-6 py-3 text-sm font-semibold text-white hover:bg-[#166534]"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     Share Brief on WhatsApp
@@ -269,15 +275,16 @@ export function CustomiseTripClient() {
                     type="button"
                     onClick={() => {
                       mutation.reset();
+                      setStepDirection(-1);
                       setStep(0);
                       setMaxVisitedStep(0);
                     }}
-                    className="min-h-11 rounded-full border border-[#0B3B2E]/35 px-6 py-3 text-sm font-semibold text-[#0B3B2E] transition-colors hover:bg-[#FAF7F2]"
+                    className="press-feedback min-h-11 rounded-full border border-[#0B3B2E]/35 px-6 py-3 text-sm font-semibold text-[#0B3B2E] hover:bg-[#FAF7F2]"
                   >
                     Design Another Trip
                   </button>
                 </div>
-              </div>
+              </SettleIn>
             ) : (
               <>
                 {/* Progress Stepper */}
@@ -296,8 +303,9 @@ export function CustomiseTripClient() {
                         disabled={locked}
                         aria-current={active ? "step" : undefined}
                         onClick={() => {
-                          if (idx <= maxVisitedStep) {
+                          if (idx <= maxVisitedStep && idx !== step) {
                             hasNavigatedRef.current = true;
+                            setStepDirection(idx > step ? 1 : -1);
                             setStep(idx);
                           }
                         }}
@@ -339,6 +347,7 @@ export function CustomiseTripClient() {
                   />
 
                   {/* STEP 1: Route & Dates */}
+                  <DirectionalSwap triggerKey={step} direction={stepDirection}>
                   {step === 0 && (
                     <div className="space-y-5">
                       <div>
@@ -373,7 +382,7 @@ export function CustomiseTripClient() {
                             aria-pressed={tripScope === scope}
                             onClick={() => handleScopeChange(scope)}
                             className={cn(
-                              "min-h-11 rounded-xl border px-4 py-3 text-xs font-semibold transition-colors",
+                              "press-feedback min-h-11 rounded-xl border px-4 py-3 text-xs font-semibold",
                               tripScope === scope
                                 ? "border-[#0B3B2E] bg-[#0B3B2E] text-white"
                                 : "border-[#8D8679] bg-[#FAF7F2] text-[#0B3B2E] hover:border-[#0B3B2E]"
@@ -675,7 +684,7 @@ export function CustomiseTripClient() {
                               aria-pressed={accommodation === opt}
                               onClick={() => setAccommodation(opt)}
                               className={cn(
-                                "min-h-11 rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-colors",
+                                "press-feedback min-h-11 rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold",
                                 accommodation === opt
                                   ? "border-[#0B3B2E] bg-[#E6F0EC] text-[#0B3B2E]"
                                   : "border-[#8D8679] bg-white text-[#4E5D57] hover:border-[#0B3B2E]"
@@ -741,7 +750,7 @@ export function CustomiseTripClient() {
                               aria-pressed={active}
                               onClick={() => toggleActivity(act)}
                               className={cn(
-                                "inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-colors",
+                                "press-feedback inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold",
                                 active
                                   ? "border-[#0B3B2E] bg-[#0B3B2E] text-white"
                                   : "border-[#8D8679] bg-[#FAF7F2] text-[#4E5D57] hover:border-[#0B3B2E]"
@@ -878,6 +887,7 @@ export function CustomiseTripClient() {
                       </div>
                     </div>
                   )}
+                  </DirectionalSwap>
 
                   {mutation.isError && (
                     <p
@@ -895,9 +905,10 @@ export function CustomiseTripClient() {
                         type="button"
                         onClick={() => {
                           hasNavigatedRef.current = true;
+                          setStepDirection(-1);
                           setStep(step - 1);
                         }}
-                        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#8D8679] px-5 py-2.5 text-sm font-semibold text-[#0B3B2E] transition-colors hover:bg-[#FAF7F2]"
+                        className="press-feedback inline-flex min-h-11 items-center gap-2 rounded-full border border-[#8D8679] px-5 py-2.5 text-sm font-semibold text-[#0B3B2E] hover:bg-[#FAF7F2]"
                       >
                         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                         Back
@@ -910,7 +921,7 @@ export function CustomiseTripClient() {
                       <button
                         type="button"
                         onClick={advanceStep}
-                        className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#0B3B2E] px-6 py-3 text-sm font-semibold text-[#FAF7F2] transition-colors hover:bg-[#125442]"
+                        className="press-feedback inline-flex min-h-11 items-center justify-center rounded-full bg-[#0B3B2E] px-6 py-3 text-sm font-semibold text-[#FAF7F2] hover:bg-[#125442]"
                       >
                         Continue
                       </button>
@@ -918,7 +929,7 @@ export function CustomiseTripClient() {
                       <button
                         type="submit"
                         disabled={mutation.isPending}
-                        className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#C6973F] px-7 py-3.5 text-sm font-bold text-[#0B3B2E] shadow-md transition-colors hover:bg-[#d8aa50] disabled:opacity-60"
+                        className="press-feedback inline-flex min-h-12 items-center gap-2 rounded-full bg-[#C6973F] px-7 py-3.5 text-sm font-bold text-[#0B3B2E] shadow-md hover:bg-[#d8aa50] disabled:opacity-60"
                       >
                         <Send className="h-4 w-4" aria-hidden="true" />
                         {mutation.isPending

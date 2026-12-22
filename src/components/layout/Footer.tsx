@@ -34,7 +34,7 @@ export function Footer() {
             <div className="mt-6 flex flex-wrap gap-2.5">
               <Link
                 href="/customise-trip"
-                className="inline-flex min-h-11 items-center rounded-full bg-[#C6973F] px-5 py-2.5 text-sm font-semibold text-[#0B3B2E] transition-colors hover:bg-[#d8aa50]"
+                className="press-feedback inline-flex min-h-11 items-center rounded-full bg-[#C6973F] px-5 py-2.5 text-sm font-semibold text-[#0B3B2E] hover:bg-[#d8aa50]"
               >
                 Plan My Trip
               </Link>
@@ -42,7 +42,7 @@ export function Footer() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#FAF7F2]/30 px-4 py-2.5 text-sm font-medium text-[#FAF7F2] transition-colors hover:border-[#4ADE80] hover:bg-[#15803D]/25"
+                className="press-feedback inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#FAF7F2]/30 px-4 py-2.5 text-sm font-medium text-[#FAF7F2] hover:border-[#4ADE80] hover:bg-[#15803D]/25"
               >
                 <MessageCircle className="h-4 w-4 text-[#4ADE80]" aria-hidden="true" />
                 WhatsApp Desk

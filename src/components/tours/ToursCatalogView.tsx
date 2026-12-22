@@ -60,7 +60,7 @@ export function ToursCatalogView({
               type="button"
               onClick={() => setDepartureStyle("private")}
               className={cn(
-                "rounded-full px-4 py-1.5 text-xs font-semibold transition",
+                "press-feedback rounded-full px-4 py-1.5 text-xs font-semibold",
                 departureStyle === "private"
                   ? "bg-[#0B3B2E] text-[#FAF7F2]"
                   : "text-[#4E5D57]"
@@ -72,7 +72,7 @@ export function ToursCatalogView({
               type="button"
               onClick={() => setDepartureStyle("group")}
               className={cn(
-                "rounded-full px-4 py-1.5 text-xs font-semibold transition",
+                "press-feedback rounded-full px-4 py-1.5 text-xs font-semibold",
                 departureStyle === "group"
                   ? "bg-[#0B3B2E] text-[#FAF7F2]"
                   : "text-[#4E5D57]"
@@ -90,7 +90,7 @@ export function ToursCatalogView({
           type="button"
           onClick={() => setSelected("all")}
           className={cn(
-            "rounded-full px-4 py-2 text-xs font-semibold transition",
+            "press-feedback rounded-full px-4 py-2 text-xs font-semibold",
             selected === "all"
               ? "bg-[#0B3B2E] text-[#FAF7F2]"
               : "border border-[#E3D9C8] bg-white text-[#4E5D57] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
@@ -104,7 +104,7 @@ export function ToursCatalogView({
             type="button"
             onClick={() => setSelected(option)}
             className={cn(
-              "rounded-full px-4 py-2 text-xs font-semibold transition",
+              "press-feedback rounded-full px-4 py-2 text-xs font-semibold",
               selected === option
                 ? "bg-[#0B3B2E] text-[#FAF7F2]"
                 : "border border-[#E3D9C8] bg-white text-[#4E5D57] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
@@ -179,14 +179,14 @@ export function ToursCatalogView({
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full bg-[#C6973F] px-6 py-3 text-sm font-bold text-[#0B3B2E] transition hover:bg-[#d8aa50]"
+              className="press-feedback inline-flex items-center gap-2 rounded-full bg-[#C6973F] px-6 py-3 text-sm font-bold text-[#0B3B2E] hover:bg-[#d8aa50]"
             >
               Quick Enquiry
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
             <Link
               href="/customise-trip"
-              className="inline-flex items-center gap-2 rounded-full border border-[#FAF7F2]/30 px-6 py-3 text-sm font-semibold text-[#FAF7F2] transition hover:bg-white/10"
+              className="press-feedback inline-flex items-center gap-2 rounded-full border border-[#FAF7F2]/30 px-6 py-3 text-sm font-semibold text-[#FAF7F2] hover:bg-white/10"
             >
               <Compass className="h-4 w-4 text-[#E0B764]" />
               Full Trip Builder

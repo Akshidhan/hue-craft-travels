@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { PlaneTakeoff } from "lucide-react";
+import { ScrollReveal } from "@/components/motion/MotionPrimitives";
 
 export function FlightBookingBanner() {
   const router = useRouter();
@@ -24,7 +25,7 @@ export function FlightBookingBanner() {
   return (
     <section className="bg-[#0B3B2E] py-16 text-[#FAF7F2]">
       <div className="section-container">
-        <div className="rounded-3xl border border-[#C6973F]/30 bg-[#0F4939] p-6 shadow-xl sm:p-10">
+        <ScrollReveal className="rounded-3xl border border-[#C6973F]/30 bg-[#0F4939] p-6 shadow-xl sm:p-10">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="inline-flex items-center gap-2 text-sm font-medium text-[#E0B764]">
@@ -44,7 +45,7 @@ export function FlightBookingBanner() {
                 type="button"
                 aria-pressed={tripType === "return"}
                 onClick={() => setTripType("return")}
-                className={`min-h-11 rounded-full px-4 py-2 font-semibold transition-colors ${
+                className={`press-feedback min-h-11 rounded-full px-4 py-2 font-semibold ${
                   tripType === "return"
                     ? "bg-[#C6973F] text-[#0B3B2E]"
                     : "text-[#FAF7F2]/85 hover:text-white"
@@ -56,7 +57,7 @@ export function FlightBookingBanner() {
                 type="button"
                 aria-pressed={tripType === "one-way"}
                 onClick={() => setTripType("one-way")}
-                className={`min-h-11 rounded-full px-4 py-2 font-semibold transition-colors ${
+                className={`press-feedback min-h-11 rounded-full px-4 py-2 font-semibold ${
                   tripType === "one-way"
                     ? "bg-[#C6973F] text-[#0B3B2E]"
                     : "text-[#FAF7F2]/85 hover:text-white"
@@ -143,12 +144,12 @@ export function FlightBookingBanner() {
             </div>
             <button
               type="submit"
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#C6973F] px-5 py-3 text-sm font-bold text-[#0B3B2E] transition-colors hover:bg-[#d8aa50]"
+              className="press-feedback inline-flex min-h-12 items-center justify-center rounded-full bg-[#C6973F] px-5 py-3 text-sm font-bold text-[#0B3B2E] hover:bg-[#d8aa50]"
             >
               Request Fare Quote
             </button>
           </form>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

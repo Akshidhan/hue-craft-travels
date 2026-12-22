@@ -15,6 +15,11 @@ import {
   ShieldAlert,
   Square,
 } from "lucide-react";
+import {
+  HeroChoreography,
+  SettleIn,
+  StaggerGrid,
+} from "@/components/motion/MotionPrimitives";
 import { useSubmitEnquiryMutation } from "@/hooks/queries/use-catalog";
 import { siteConfig } from "@/i18n/en";
 import { buildWhatsAppUrl } from "@/lib/utils";
@@ -62,46 +67,61 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
   return (
     <>
       {/* Hero */}
-      <section className="bg-[#0B3B2E] py-16 text-[#FAF7F2]">
-        <div className="section-container">
-          <Link
-            href="/visa-services"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E0B764] transition hover:underline"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            All 22 Visa Countries
-          </Link>
+      <HeroChoreography>
+        <section className="bg-[#0B3B2E] py-16 text-[#FAF7F2]">
+          <div className="section-container">
+            <Link
+              data-hero-support
+              href="/visa-services"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E0B764] transition-colors hover:underline"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              All 22 Visa Countries
+            </Link>
 
-          <div className="mt-5 flex flex-wrap items-center gap-4">
-            <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-[#C6973F]/40 bg-[#125442] text-lg font-bold tracking-wider text-[#E0B764]">
-              {country.flag_code}
-            </span>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E0B764]">
-                {country.region} Visa Guide
-              </p>
-              <h1 className="font-display text-4xl font-semibold sm:text-5xl">
-                {country.country_name} Visa Assistance
-              </h1>
+            <div className="mt-5 flex flex-wrap items-center gap-4">
+              <span
+                data-hero-support
+                className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-[#C6973F]/40 bg-[#125442] text-lg font-bold tracking-wider text-[#E0B764]"
+              >
+                {country.flag_code}
+              </span>
+              <div>
+                <p
+                  data-hero-support
+                  className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E0B764]"
+                >
+                  {country.region} Visa Guide
+                </p>
+                <h1
+                  data-hero-lead
+                  className="font-display text-4xl font-semibold sm:text-5xl"
+                >
+                  {country.country_name} Visa Assistance
+                </h1>
+              </div>
+            </div>
+
+            <div
+              data-hero-actions
+              className="mt-6 flex flex-wrap items-center gap-3"
+            >
+              <a
+                href={country.official_website_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="press-feedback inline-flex items-center gap-2 rounded-full bg-[#C6973F] px-5 py-2.5 text-xs font-bold text-[#0B3B2E] hover:bg-[#d8aa50]"
+              >
+                Official Immigration Website
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <span className="text-xs text-[#FAF7F2]/75">
+                Source: Official Embassy / Immigration Portal
+              </span>
             </div>
           </div>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a
-              href={country.official_website_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#C6973F] px-5 py-2.5 text-xs font-bold text-[#0B3B2E] transition hover:bg-[#d8aa50]"
-            >
-              Official Immigration Website
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-            <span className="text-xs text-[#FAF7F2]/75">
-              Source: Official Embassy / Immigration Portal
-            </span>
-          </div>
-        </div>
-      </section>
+        </section>
+      </HeroChoreography>
 
       <div className="section-container py-14">
         {/* Mandatory Legal Compliance Banner */}
@@ -137,9 +157,9 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
             </section>
 
             {/* 2. Official Fees, Appointment & Processing Cards */}
-            <section className="grid gap-4 sm:grid-cols-3">
+            <StaggerGrid className="grid gap-4 sm:grid-cols-3">
               <div className="rounded-2xl border border-[#E3D9C8] bg-white p-5">
-                <Landmark className="h-5 w-5 text-[#C6973F]" />
+                <Landmark className="h-5 w-5 text-[#C6973F]" aria-hidden="true" />
                 <h3 className="mt-2.5 text-xs font-bold uppercase tracking-wider text-[#0B3B2E]">
                   Published Gov. Fees
                 </h3>
@@ -148,7 +168,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                 </p>
               </div>
               <div className="rounded-2xl border border-[#E3D9C8] bg-white p-5">
-                <CalendarClock className="h-5 w-5 text-[#C6973F]" />
+                <CalendarClock className="h-5 w-5 text-[#C6973F]" aria-hidden="true" />
                 <h3 className="mt-2.5 text-xs font-bold uppercase tracking-wider text-[#0B3B2E]">
                   Appointment Info
                 </h3>
@@ -157,7 +177,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                 </p>
               </div>
               <div className="rounded-2xl border border-[#E3D9C8] bg-white p-5">
-                <Clock className="h-5 w-5 text-[#C6973F]" />
+                <Clock className="h-5 w-5 text-[#C6973F]" aria-hidden="true" />
                 <h3 className="mt-2.5 text-xs font-bold uppercase tracking-wider text-[#0B3B2E]">
                   Processing Time
                 </h3>
@@ -165,7 +185,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                   {country.processing_time_info}
                 </p>
               </div>
-            </section>
+            </StaggerGrid>
 
             {/* 3. Application Process */}
             <section className="rounded-2xl border border-[#E3D9C8] bg-white p-6">
@@ -213,7 +233,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                       <button
                         type="button"
                         onClick={() => toggleDoc(idx)}
-                        className="flex w-full items-start gap-3 rounded-xl border border-[#F1EAE0] bg-[#FAF7F2]/60 p-3 text-left text-xs transition hover:border-[#C6973F]"
+                        className="flex w-full items-start gap-3 rounded-xl border border-[#F1EAE0] bg-[#FAF7F2]/60 p-3 text-left text-xs transition-colors hover:border-[#C6973F]"
                       >
                         {done ? (
                           <CheckSquare className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
@@ -265,8 +285,8 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
           <aside className="lg:col-span-5">
             <div className="sticky top-28 rounded-3xl border border-[#E3D9C8] bg-white p-6 shadow-lg sm:p-8">
               {mutation.isSuccess ? (
-                <div className="py-8 text-center">
-                  <CheckCircle2 className="mx-auto h-12 w-12 text-[#0B3B2E]" />
+                <SettleIn scale={0.97} className="py-8 text-center">
+                  <CheckCircle2 className="mx-auto h-12 w-12 text-[#0B3B2E]" aria-hidden="true" />
                   <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#C6973F]">
                     Visa Enquiry Registered
                   </p>
@@ -282,12 +302,12 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#16A34A] px-5 py-2.5 text-xs font-semibold text-white"
+                    className="press-feedback mt-6 inline-flex items-center gap-2 rounded-full bg-[#15803D] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#166534]"
                   >
-                    <MessageCircle className="h-4 w-4" />
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     Message Visa Desk on WhatsApp
                   </a>
-                </div>
+                </SettleIn>
               ) : (
                 <>
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C6973F]">
@@ -404,7 +424,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                     <button
                       type="submit"
                       disabled={mutation.isPending}
-                      className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0B3B2E] px-6 py-3.5 text-sm font-semibold text-[#FAF7F2] transition hover:bg-[#125442] disabled:opacity-60"
+                      className="press-feedback flex w-full items-center justify-center gap-2 rounded-full bg-[#0B3B2E] px-6 py-3.5 text-sm font-semibold text-[#FAF7F2] hover:bg-[#125442] disabled:opacity-60"
                     >
                       <Send className="h-4 w-4 text-[#C6973F]" />
                       {mutation.isPending

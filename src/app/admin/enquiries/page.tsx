@@ -141,7 +141,7 @@ export default function AdminEnquiriesPage() {
                       <td className="px-5 py-3.5">
                         <Link
                           href={`/admin/enquiries/${e.id}`}
-                          className="rounded-full bg-[#0B3B2E] px-3 py-1 font-semibold text-white transition hover:bg-[#125442]"
+                          className="rounded-full bg-[#0B3B2E] px-3 py-1 font-semibold text-white transition-colors hover:bg-[#125442]"
                         >
                           Open
                         </Link>

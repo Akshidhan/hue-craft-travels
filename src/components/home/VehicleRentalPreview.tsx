@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, Clock, Users } from "lucide-react";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { StaggerGrid } from "@/components/motion/MotionPrimitives";
 import { formatCurrency } from "@/lib/utils";
 import { getVehicleAvailabilityDisplay } from "@/lib/validation/enquiries";
 import type { Vehicle, VehicleCategory } from "@/types/domain";
@@ -38,7 +39,7 @@ export function VehicleRentalPreview({ vehicles }: VehicleRentalPreviewProps) {
             chauffeur-driven quotes.
           </p>
         ) : (
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {vehicles.slice(0, 4).map((vehicle) => {
               const avail = getVehicleAvailabilityDisplay(
                 vehicle.supplier_confirmed_available
@@ -46,15 +47,15 @@ export function VehicleRentalPreview({ vehicles }: VehicleRentalPreviewProps) {
               return (
                 <article
                   key={vehicle.slug}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-[#E3D9C8] bg-white transition-colors hover:border-[#C6973F]"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-[#E3D9C8] bg-white transition-colors hover:border-[#C6973F]"
                 >
-                  <div className="relative aspect-[16/10] bg-[#0B3B2E]">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#0B3B2E]">
                     <Image
                       src={vehicle.images[0] || "/images/vehicle-fleet.jpg"}
                       alt=""
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                      className="object-cover"
+                      className="hover-zoom-img object-cover"
                     />
                     <span className="absolute left-3 top-3 rounded-full bg-[#0B3B2E]/90 px-3 py-1 text-xs font-medium text-[#FAF7F2]">
                       {CATEGORY_LABELS[vehicle.category] ||
@@ -115,7 +116,7 @@ export function VehicleRentalPreview({ vehicles }: VehicleRentalPreviewProps) {
                 </article>
               );
             })}
-          </div>
+          </StaggerGrid>
         )}
       </div>
     </section>

@@ -9,6 +9,7 @@ import {
   Send,
   ShieldCheck,
 } from "lucide-react";
+import { SettleIn } from "@/components/motion/MotionPrimitives";
 import { useSubmitEnquiryMutation } from "@/hooks/queries/use-catalog";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
@@ -77,7 +78,7 @@ export function FlightBookingClient() {
         <div className="lg:col-span-8">
           <div className="rounded-3xl border border-[#E3D9C8] bg-white p-6 shadow-md sm:p-10">
             {mutation.isSuccess ? (
-              <div className="py-10 text-center">
+              <SettleIn scale={0.97} className="py-10 text-center">
                 <CheckCircle2 className="mx-auto h-14 w-14 text-[#0B3B2E]" />
                 <p className="mt-4 text-xs font-semibold uppercase tracking-[0.22em] text-[#C6973F]">
                   Sent to Ticketing Team
@@ -103,12 +104,12 @@ export function FlightBookingClient() {
                   <button
                     type="button"
                     onClick={() => mutation.reset()}
-                    className="rounded-full border border-[#0B3B2E]/20 px-5 py-2.5 text-sm font-semibold text-[#0B3B2E]"
+                    className="press-feedback rounded-full border border-[#0B3B2E]/20 px-5 py-2.5 text-sm font-semibold text-[#0B3B2E]"
                   >
                     Submit Another Flight Request
                   </button>
                 </div>
-              </div>
+              </SettleIn>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
                 <input
@@ -135,7 +136,7 @@ export function FlightBookingClient() {
                     <button
                       type="button"
                       onClick={() => setJourneyType("return")}
-                      className={`rounded-full px-4 py-1.5 font-semibold transition ${
+                      className={`press-feedback rounded-full px-4 py-1.5 font-semibold ${
                         journeyType === "return"
                           ? "bg-[#0B3B2E] text-white"
                           : "text-[#4E5D57]"
@@ -146,7 +147,7 @@ export function FlightBookingClient() {
                     <button
                       type="button"
                       onClick={() => setJourneyType("one-way")}
-                      className={`rounded-full px-4 py-1.5 font-semibold transition ${
+                      className={`press-feedback rounded-full px-4 py-1.5 font-semibold ${
                         journeyType === "one-way"
                           ? "bg-[#0B3B2E] text-white"
                           : "text-[#4E5D57]"
@@ -349,7 +350,7 @@ export function FlightBookingClient() {
                 <button
                   type="submit"
                   disabled={mutation.isPending}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0B3B2E] px-7 py-3.5 text-sm font-semibold text-[#FAF7F2] transition hover:bg-[#125442] disabled:opacity-60"
+                  className="press-feedback inline-flex items-center gap-2 rounded-full bg-[#0B3B2E] px-7 py-3.5 text-sm font-semibold text-[#FAF7F2] hover:bg-[#125442] disabled:opacity-60"
                 >
                   <Send className="h-4 w-4 text-[#C6973F]" />
                   {mutation.isPending

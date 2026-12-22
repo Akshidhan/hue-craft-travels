@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Clock, MapPin } from "lucide-react";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { StaggerGrid } from "@/components/motion/MotionPrimitives";
 import type { Experience } from "@/types/domain";
 
 interface UniqueExperiencesSectionProps {
@@ -36,7 +37,10 @@ export function UniqueExperiencesSection({
             current local artisan schedules.
           </p>
         ) : (
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <StaggerGrid
+            batch
+            className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+          >
             {experiences.slice(0, 6).map((exp) => (
               <Link
                 key={exp.slug}
@@ -49,7 +53,7 @@ export function UniqueExperiencesSection({
                     alt=""
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover"
+                    className="hover-zoom-img object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#082E24]/85 via-transparent to-transparent" />
                   <span className="absolute left-3.5 top-3.5 rounded-full bg-[#C6973F] px-3 py-1 text-xs font-semibold text-[#0B3B2E]">
@@ -79,7 +83,7 @@ export function UniqueExperiencesSection({
                 </div>
               </Link>
             ))}
-          </div>
+          </StaggerGrid>
         )}
       </div>
     </section>

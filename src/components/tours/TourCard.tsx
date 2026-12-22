@@ -25,7 +25,7 @@ export function TourCard({ tour }: TourCardProps) {
           alt=""
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover"
+          className="hover-zoom-img object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#082B21]/75 via-transparent to-transparent" />
         <span className="absolute left-3.5 top-3.5 rounded-full bg-[#0B3B2E]/90 px-3 py-1 text-xs font-medium text-[#FAF7F2]">
@@ -70,7 +70,7 @@ export function TourCard({ tour }: TourCardProps) {
           </div>
           <span
             aria-hidden="true"
-            className="inline-flex min-h-11 items-center rounded-full bg-[#0B3B2E] px-4 py-2 text-xs font-semibold text-[#FAF7F2] transition-colors group-hover:bg-[#125442]"
+            className="press-feedback inline-flex min-h-11 items-center rounded-full bg-[#0B3B2E] px-4 py-2 text-xs font-semibold text-[#FAF7F2] group-hover:bg-[#125442]"
           >
             View itinerary
           </span>

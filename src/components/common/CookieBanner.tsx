@@ -76,7 +76,7 @@ export function CookieBanner() {
     <aside
       role="region"
       aria-label="Cookie and data protection notice"
-      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-2xl rounded-2xl border border-[#E3D9C8] bg-white p-4 shadow-xl sm:left-6 sm:right-auto sm:p-5"
+      className="banner-enter fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-2xl rounded-2xl border border-[#E3D9C8] bg-white p-4 shadow-xl sm:left-6 sm:right-auto sm:p-5"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
@@ -102,14 +102,14 @@ export function CookieBanner() {
           <button
             type="button"
             onClick={() => respond("essential")}
-            className="min-h-11 rounded-full border border-[#8D8679] px-4 py-2 text-xs font-medium text-[#17211E] transition-colors hover:bg-[#FAF7F2]"
+            className="press-feedback min-h-11 rounded-full border border-[#8D8679] px-4 py-2 text-xs font-medium text-[#17211E] hover:bg-[#FAF7F2]"
           >
             Essential Only
           </button>
           <button
             type="button"
             onClick={() => respond("accepted")}
-            className="min-h-11 rounded-full bg-[#0B3B2E] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#125442]"
+            className="press-feedback min-h-11 rounded-full bg-[#0B3B2E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#125442]"
           >
             Accept All
           </button>

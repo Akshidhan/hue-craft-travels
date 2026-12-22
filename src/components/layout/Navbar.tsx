@@ -161,7 +161,11 @@ export function Navbar() {
           ref={navRef}
           aria-label="Main navigation"
           className="hidden items-center gap-1 lg:flex"
-          onMouseLeave={() => setOpenMenu(null)}
+          onMouseLeave={() => {
+            if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+              setOpenMenu(null);
+            }
+          }}
         >
           <Link
             href="/"
@@ -179,7 +183,11 @@ export function Navbar() {
           {/* Tours Dropdown */}
           <div
             className="relative"
-            onMouseEnter={() => setOpenMenu("tours")}
+            onMouseEnter={() => {
+              if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+                setOpenMenu("tours");
+              }
+            }}
             onBlur={(e) => {
               if (!e.currentTarget.contains(e.relatedTarget as Node)) {
                 setOpenMenu(null);
@@ -193,7 +201,7 @@ export function Navbar() {
                 setOpenMenu(openMenu === "tours" ? null : "tours")
               }
               className={cn(
-                "inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
+                "press-feedback inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium",
                 pathname.includes("-tours") || pathname.startsWith("/tours")
                   ? "bg-[#E6F0EC] text-[#0B3B2E]"
                   : "text-[#17211E]/85 hover:bg-[#F1EAE0] hover:text-[#0B3B2E]"
@@ -205,7 +213,7 @@ export function Navbar() {
               <ChevronDown
                 aria-hidden="true"
                 className={cn(
-                  "h-4 w-4 transition-transform",
+                  "h-4 w-4 transition-transform duration-200 ease-[var(--ease-out)]",
                   openMenu === "tours" && "rotate-180"
                 )}
               />
@@ -214,7 +222,7 @@ export function Navbar() {
             {openMenu === "tours" && (
               <div
                 id="nav-tours-menu"
-                className="absolute left-0 top-full pt-2"
+                className="popover-enter absolute left-0 top-full pt-2"
               >
                 <div className="w-80 rounded-2xl border border-[#E3D9C8] bg-white p-2 shadow-lg">
                   {TOUR_LINKS.map((item) => {
@@ -249,7 +257,11 @@ export function Navbar() {
           {/* Services Dropdown */}
           <div
             className="relative"
-            onMouseEnter={() => setOpenMenu("services")}
+            onMouseEnter={() => {
+              if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+                setOpenMenu("services");
+              }
+            }}
             onBlur={(e) => {
               if (!e.currentTarget.contains(e.relatedTarget as Node)) {
                 setOpenMenu(null);
@@ -263,7 +275,7 @@ export function Navbar() {
                 setOpenMenu(openMenu === "services" ? null : "services")
               }
               className={cn(
-                "inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
+                "press-feedback inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium",
                 ["/visa-services", "/flights", "/vehicles", "/hotels"].some(
                   (p) => pathname.startsWith(p)
                 )
@@ -277,7 +289,7 @@ export function Navbar() {
               <ChevronDown
                 aria-hidden="true"
                 className={cn(
-                  "h-4 w-4 transition-transform",
+                  "h-4 w-4 transition-transform duration-200 ease-[var(--ease-out)]",
                   openMenu === "services" && "rotate-180"
                 )}
               />
@@ -286,7 +298,7 @@ export function Navbar() {
             {openMenu === "services" && (
               <div
                 id="nav-services-menu"
-                className="absolute left-0 top-full pt-2"
+                className="popover-enter absolute left-0 top-full pt-2"
               >
                 <div className="w-80 rounded-2xl border border-[#E3D9C8] bg-white p-2 shadow-lg">
                   {SERVICE_LINKS.map((item) => {
@@ -364,14 +376,14 @@ export function Navbar() {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#0B3B2E]/20 bg-white px-4 py-2 text-sm font-medium text-[#0B3B2E] transition-colors hover:border-[#15803D] hover:bg-[#E6F0EC]"
+            className="press-feedback inline-flex min-h-11 items-center gap-2 rounded-full border border-[#0B3B2E]/20 bg-white px-4 py-2 text-sm font-medium text-[#0B3B2E] hover:border-[#15803D] hover:bg-[#E6F0EC]"
           >
             <MessageCircle className="h-4 w-4 text-[#15803D]" aria-hidden="true" />
             WhatsApp
           </a>
           <Link
             href="/customise-trip"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0B3B2E] px-5 py-2 text-sm font-semibold text-[#FAF7F2] transition-colors hover:bg-[#125442]"
+            className="press-feedback inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0B3B2E] px-5 py-2 text-sm font-semibold text-[#FAF7F2] hover:bg-[#125442]"
           >
             <Compass className="h-4 w-4 text-[#E0B764]" aria-hidden="true" />
             Plan My Trip
@@ -382,7 +394,7 @@ export function Navbar() {
         <div className="flex items-center gap-2 lg:hidden">
           <Link
             href="/customise-trip"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#0B3B2E] px-4 py-2 text-xs font-semibold text-[#FAF7F2]"
+            className="press-feedback inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#0B3B2E] px-4 py-2 text-xs font-semibold text-[#FAF7F2]"
           >
             <Compass className="h-3.5 w-3.5 text-[#E0B764]" aria-hidden="true" />
             Plan My Trip
@@ -394,7 +406,7 @@ export function Navbar() {
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[#8D8679] bg-white text-[#0B3B2E]"
+            className="press-feedback inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[#8D8679] bg-white text-[#0B3B2E]"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -409,7 +421,7 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-[#E3D9C8] bg-[#FAF7F2] lg:hidden"
+          className="drawer-enter border-t border-[#E3D9C8] bg-[#FAF7F2] lg:hidden"
         >
           <div className="section-container max-h-[80vh] space-y-5 overflow-y-auto py-6">
             <div>
@@ -596,7 +608,7 @@ export function Navbar() {
               <Link
                 href="/customise-trip"
                 onClick={() => setMobileOpen(false)}
-                className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0B3B2E] px-5 py-3 text-sm font-semibold text-[#FAF7F2]"
+                className="press-feedback flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0B3B2E] px-5 py-3 text-sm font-semibold text-[#FAF7F2]"
               >
                 <Compass className="h-4 w-4 text-[#E0B764]" aria-hidden="true" />
                 Plan My Trip
@@ -605,7 +617,7 @@ export function Navbar() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#15803D]/40 bg-white px-5 py-3 text-sm font-semibold text-[#0B3B2E]"
+                className="press-feedback flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#15803D]/40 bg-white px-5 py-3 text-sm font-semibold text-[#0B3B2E]"
               >
                 <MessageCircle className="h-4 w-4 text-[#15803D]" aria-hidden="true" />
                 Chat on WhatsApp

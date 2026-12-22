@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { StaggerGrid } from "@/components/motion/MotionPrimitives";
 import { SRI_LANKA_DESTINATIONS } from "@/data/tours";
 
 const FEATURED_SHOWCASE = [
@@ -55,7 +56,7 @@ export function FeaturedDestinationsGrid() {
           actionLabel="All Sri Lanka Tours"
         />
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2">
+        <StaggerGrid className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2">
           {FEATURED_SHOWCASE.map((item) => (
             <Link
               key={item.name}
@@ -67,7 +68,7 @@ export function FeaturedDestinationsGrid() {
                 alt=""
                 fill
                 sizes={item.sizes}
-                className="object-cover"
+                className="hover-zoom-img object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#082B21]/92 via-[#082B21]/30 to-transparent transition-opacity group-hover:opacity-95" />
               <div className="absolute bottom-5 left-5 right-5 text-[#FAF7F2]">
@@ -84,7 +85,7 @@ export function FeaturedDestinationsGrid() {
               </div>
             </Link>
           ))}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );

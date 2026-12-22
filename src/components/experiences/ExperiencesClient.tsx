@@ -54,7 +54,7 @@ export function ExperiencesClient() {
         </div>
         <Link
           href="/customise-trip"
-          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0B3B2E] px-5 py-3 text-xs font-semibold text-[#FAF7F2] transition hover:bg-[#125442]"
+          className="press-feedback inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0B3B2E] px-5 py-3 text-xs font-semibold text-[#FAF7F2] hover:bg-[#125442]"
         >
           <Compass className="h-4 w-4 text-[#C6973F]" />
           Bundle Into My Trip
@@ -69,7 +69,7 @@ export function ExperiencesClient() {
             type="button"
             onClick={() => setCategory(cat)}
             className={cn(
-              "rounded-full px-4 py-2 text-xs font-semibold transition",
+              "press-feedback rounded-full px-4 py-2 text-xs font-semibold",
               category === cat
                 ? "bg-[#0B3B2E] text-[#FAF7F2]"
                 : "border border-[#E3D9C8] bg-white text-[#4E5D57] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
@@ -86,7 +86,7 @@ export function ExperiencesClient() {
           <article
             id={exp.slug}
             key={exp.slug}
-            className="flex flex-col overflow-hidden rounded-2xl border border-[#E3D9C8] bg-white shadow-xs transition hover:-translate-y-0.5 hover:shadow-lg"
+            className="hover-card-subtle flex flex-col overflow-hidden rounded-2xl border border-[#E3D9C8] bg-white shadow-xs hover:border-[#C6973F]"
           >
             <div className="relative aspect-[16/10] bg-[#0B3B2E]">
               <img
@@ -133,7 +133,7 @@ export function ExperiencesClient() {
                 <button
                   type="button"
                   onClick={() => setSelectedExp(exp)}
-                  className="w-full rounded-full bg-[#0B3B2E] px-5 py-2.5 text-xs font-semibold text-[#FAF7F2] transition hover:bg-[#125442]"
+                  className="press-feedback w-full rounded-full bg-[#0B3B2E] px-5 py-2.5 text-xs font-semibold text-[#FAF7F2] hover:bg-[#125442]"
                 >
                   Enquire / Add to Itinerary
                 </button>
