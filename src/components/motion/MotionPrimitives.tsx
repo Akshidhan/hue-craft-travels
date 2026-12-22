@@ -97,6 +97,240 @@ export function HeroChoreography({
   );
 }
 
+interface DepthHeroChoreographyProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+/**
+ * Multi-plane GSAP depth-pop hero choreography:
+ * - Layer 0 (`[data-depth-bg]`): Sunrise jungle backdrop (stays visible for LCP; slow scroll depth)
+ * - Layer 1 (`[data-depth-text]`): Monumental centered display typography behind Sigiriya (sinks behind rock on scroll)
+ * - Layer 2 (`[data-depth-rock]`): Isolated Sigiriya cutout popping forward on load & scaling closer on scroll
+ * - Layer 3 (`[data-depth-cta]`): Top interactive layer carrying CTA & desk stats cleanly above all layers
+ * - Pointer-fine inner layers (`[data-depth-bg-tilt]`, `[data-depth-text-tilt]`, `[data-depth-rock-tilt]`)
+ *   use `gsap.quickTo()` for smooth interpolated 3D cursor parallax without colliding with scroll transforms.
+ */
+export function DepthHeroChoreography({
+  children,
+  className,
+}: DepthHeroChoreographyProps) {
+  const scopeRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = scopeRef.current;
+    if (!el) return;
+
+    const { gsap } = getGsap();
+    const mm = gsap.matchMedia();
+
+    mm.add(MOTION_MEDIA.full, () => {
+      const bg = el.querySelector<HTMLElement>("[data-depth-bg]");
+      const text = el.querySelector<HTMLElement>("[data-depth-text]");
+      const rock = el.querySelector<HTMLElement>("[data-depth-rock]");
+      const bgTilt = el.querySelector<HTMLElement>("[data-depth-bg-tilt]");
+      const textTilt = el.querySelector<HTMLElement>("[data-depth-text-tilt]");
+      const rockTilt = el.querySelector<HTMLElement>("[data-depth-rock-tilt]");
+      const kicker = el.querySelectorAll("[data-depth-kicker]");
+      const ctas = el.querySelectorAll("[data-depth-cta]");
+
+      let introComplete = false;
+      const tl = gsap.timeline({
+        defaults: { ease: MOTION_EASE.out },
+        onComplete: () => {
+          introComplete = true;
+        },
+      });
+
+      // Entrance runs exclusively on inner tilt containers so scroll transforms on outer nodes never collide
+      if (bgTilt) {
+        tl.fromTo(
+          bgTilt,
+          { scale: 1.09 },
+          { scale: 1.04, duration: 1.05, ease: MOTION_EASE.out },
+          0
+        );
+      }
+
+      if (textTilt) {
+        tl.fromTo(
+          textTilt,
+          { opacity: 0, y: 26, scale: 0.96 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.68,
+            ease: MOTION_EASE.out,
+          },
+          0.02
+        );
+      }
+
+      if (rockTilt) {
+        tl.fromTo(
+          rockTilt,
+          { y: 46, scale: 0.92 },
+          {
+            y: 0,
+            scale: 1,
+            duration: 0.85,
+            ease: MOTION_EASE.editorial,
+          },
+          0.06
+        );
+      }
+
+      if (kicker.length > 0) {
+        tl.from(
+          kicker,
+          {
+            opacity: 0,
+            y: 10,
+            duration: 0.45,
+            clearProps: "transform,opacity",
+          },
+          0.12
+        );
+      }
+
+      if (ctas.length > 0) {
+        tl.from(
+          ctas,
+          {
+            opacity: 0,
+            y: 14,
+            duration: 0.48,
+            stagger: { each: 0.06, ease: "power2.out" },
+            clearProps: "transform,opacity",
+          },
+          0.18
+        );
+      }
+
+      // Multi-plane scroll-scrubbed depth separation on outer layer nodes
+      const scrollConfig = {
+        trigger: el,
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+      };
+
+      if (bg) {
+        gsap.fromTo(
+          bg,
+          { yPercent: 0 },
+          {
+            yPercent: 9,
+            ease: "none",
+            immediateRender: false,
+            scrollTrigger: scrollConfig,
+          }
+        );
+      }
+
+      if (text) {
+        gsap.fromTo(
+          text,
+          { yPercent: 0, opacity: 1 },
+          {
+            yPercent: 28,
+            opacity: 0.4,
+            ease: "none",
+            immediateRender: false,
+            scrollTrigger: scrollConfig,
+          }
+        );
+      }
+
+      if (rock) {
+        gsap.fromTo(
+          rock,
+          { yPercent: 0, scale: 1 },
+          {
+            yPercent: -5,
+            scale: 1.07,
+            ease: "none",
+            immediateRender: false,
+            scrollTrigger: scrollConfig,
+          }
+        );
+      }
+
+      // Pointer-fine interpolated 3D diorama parallax on inner tilt nodes once intro settles
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        const quickBgX = bgTilt
+          ? gsap.quickTo(bgTilt, "x", { duration: 0.75, ease: MOTION_EASE.out })
+          : null;
+        const quickTextX = textTilt
+          ? gsap.quickTo(textTilt, "x", { duration: 0.65, ease: MOTION_EASE.out })
+          : null;
+        const quickTextY = textTilt
+          ? gsap.quickTo(textTilt, "y", { duration: 0.65, ease: MOTION_EASE.out })
+          : null;
+        const quickRockX = rockTilt
+          ? gsap.quickTo(rockTilt, "x", { duration: 0.6, ease: MOTION_EASE.out })
+          : null;
+        const quickRockY = rockTilt
+          ? gsap.quickTo(rockTilt, "y", { duration: 0.6, ease: MOTION_EASE.out })
+          : null;
+
+        const handlePointerMove = (e: PointerEvent) => {
+          if (!introComplete) return;
+          const rect = el.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          quickBgX?.(-nx * 6);
+          quickTextX?.(-nx * 10);
+          quickTextY?.(-ny * 4);
+          quickRockX?.(nx * 14);
+          quickRockY?.(ny * 6);
+        };
+
+        const handlePointerLeave = () => {
+          if (!introComplete) return;
+          quickBgX?.(0);
+          quickTextX?.(0);
+          quickTextY?.(0);
+          quickRockX?.(0);
+          quickRockY?.(0);
+        };
+
+        el.addEventListener("pointermove", handlePointerMove);
+        el.addEventListener("pointerleave", handlePointerLeave);
+        return () => {
+          el.removeEventListener("pointermove", handlePointerMove);
+          el.removeEventListener("pointerleave", handlePointerLeave);
+        };
+      }
+    });
+
+    mm.add(MOTION_MEDIA.reduced, () => {
+      const items = el.querySelectorAll(
+        "[data-depth-kicker], [data-depth-text], [data-depth-cta]"
+      );
+      if (items.length > 0) {
+        gsap.from(items, {
+          opacity: 0,
+          duration: 0.18,
+          ease: "none",
+          clearProps: "opacity",
+        });
+      }
+    });
+
+    return () => {
+      mm.revert();
+    };
+  }, []);
+
+  return (
+    <div ref={scopeRef} className={className}>
+      {children}
+    </div>
+  );
+}
+
 interface ScrollRevealProps {
   children: React.ReactNode;
   className?: string;

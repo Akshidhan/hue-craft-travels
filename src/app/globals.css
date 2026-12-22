@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  --font-display: var(--font-display), "Fraunces", Georgia, serif;
   --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
 
   --color-emerald-deep: #0b3b2e;

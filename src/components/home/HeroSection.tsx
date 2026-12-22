@@ -1,122 +1,85 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HeroChoreography } from "@/components/motion/MotionPrimitives";
-import { siteConfig } from "@/i18n/en";
+import { DepthHeroChoreography } from "@/components/motion/MotionPrimitives";
 
-interface HeroSectionProps {
-  visaCountryCount?: number;
-}
-
-export function HeroSection({ visaCountryCount = 22 }: HeroSectionProps) {
+export function HeroSection() {
   return (
-    <HeroChoreography>
-      <section className="relative flex min-h-[78vh] items-center overflow-hidden bg-[#0B3B2E]">
-        {/* Full-bleed hero image (never opacity-hidden for LCP; subtle scroll depth only) */}
-        <div data-hero-bg className="absolute inset-0">
-          <Image
-            src="/images/hero-sri-lanka.jpg"
-            alt="Sigiriya Lion Rock Fortress rising from misty emerald Sri Lankan jungle at sunrise"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
+    <DepthHeroChoreography>
+      <section className="relative flex min-h-[82vh] flex-col justify-between overflow-hidden bg-[#082B21] lg:min-h-[88vh]">
+        {/* LAYER 0: Clean sunrise sky & misty Sri Lankan jungle background */}
+        <div
+          data-depth-bg
+          className="pointer-events-none absolute inset-0 z-0"
+        >
+          <div data-depth-bg-tilt className="relative h-full w-full scale-[1.04]">
+            <Image
+              src="/images/hero-sigiriya-bg.jpg"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          </div>
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#082B21]/92 via-[#0B3B2E]/72 to-[#0B3B2E]/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#082B21]/80 via-transparent to-transparent" />
 
-        <div className="section-container relative z-10 py-16 lg:py-22">
-          <div className="max-w-3xl">
-            <p data-hero-support className="text-sm font-medium text-[#E0B764]">
-              Sri Lanka &amp; Outbound Travel Desk
-            </p>
+        {/* Subtle atmospheric tint for display text legibility against the golden sunrise sky */}
+        <div className="pointer-events-none absolute inset-0 z-[5] bg-gradient-to-b from-[#082B21]/50 via-[#082B21]/14 to-[#082B21]/28" />
 
+        {/* LAYER 1: Centered monumental Fraunces display headline BEHIND Sigiriya, both lines clearly readable */}
+        <div className="section-container relative z-10 flex flex-col items-center pt-12 text-center sm:pt-14 lg:pt-16 xl:pt-20">
+          <div data-depth-text className="w-full">
             <h1
-              data-hero-lead
-              className="mt-4 font-display text-5xl font-semibold leading-[1.05] tracking-tight text-[#FAF7F2] sm:text-6xl lg:text-7xl"
+              data-depth-text-tilt
+              className="mx-auto max-w-6xl select-none font-display text-[clamp(2.75rem,8.4vw,7.4rem)] font-black leading-[0.94] tracking-[-0.035em] text-[#FAF7F2] drop-shadow-[0_10px_34px_rgba(8,43,33,0.48)]"
             >
-              Discover More.
-              <br />
-              Travel Better.
-              <br />
-              Experience Differently.
+              <span className="block">Discover More.</span>
+              <span className="block text-[#FAF7F2]/95">Travel Better.</span>
+              <span className="sr-only"> Experience Differently.</span>
             </h1>
+          </div>
+        </div>
 
-            <p
-              data-hero-support
-              className="mt-5 max-w-xl text-base leading-relaxed text-[#FAF7F2]/90 sm:text-lg"
-            >
-              {siteConfig.brandName} coordinates Sri Lanka inbound journeys,
-              outbound holidays, {visaCountryCount}-country visa preparation,
-              flights, stays, and chauffeur-driven vehicles from one Colombo
-              desk.
-            </p>
+        {/* LAYER 2: Isolated Sigiriya Lion Rock popping forward — object-top keeps summit pinned cleanly at the lower edge of Line 2 */}
+        <div
+          data-depth-rock
+          className="pointer-events-none absolute inset-x-0 -bottom-[6%] z-20 h-[76%] sm:h-[80%] lg:h-[82%]"
+        >
+          <div data-depth-rock-tilt className="relative h-full w-full">
+            <Image
+              src="/images/hero-sigiriya-rock.png"
+              alt="Sigiriya Lion Rock Fortress rising above misty emerald Sri Lankan jungle at sunrise"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-top drop-shadow-[0_18px_36px_rgba(8,43,33,0.48)]"
+            />
+          </div>
+        </div>
 
-            <div
-              data-hero-actions
-              className="mt-8 flex flex-wrap items-center gap-4"
-            >
-              <Link
-                href="/customise-trip"
-                className="press-feedback inline-flex min-h-12 items-center justify-center rounded-full bg-[#C6973F] px-7 py-3 text-sm font-bold text-[#0B3B2E] shadow-md hover:bg-[#d8aa50]"
-              >
-                Plan My Bespoke Trip
-              </Link>
-              <Link
-                href="/sri-lanka-tours"
-                className="press-feedback inline-flex min-h-12 items-center justify-center rounded-full border border-[#FAF7F2]/50 bg-[#082B21]/75 px-6 py-3 text-sm font-semibold text-[#FAF7F2] hover:border-[#E0B764] hover:bg-[#082B21]"
-              >
-                Explore Sri Lanka
-              </Link>
-              <Link
-                href="/international-tours"
-                className="press-feedback inline-flex min-h-12 items-center justify-center rounded-full border border-[#FAF7F2]/50 bg-[#082B21]/75 px-6 py-3 text-sm font-semibold text-[#FAF7F2] hover:border-[#E0B764] hover:bg-[#082B21]"
-              >
-                International Holidays
-              </Link>
-            </div>
+        {/* Light lower mist gradient grounding the rock base behind the top CTA */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[25] h-[38%] bg-gradient-to-t from-[#082B21]/95 via-[#082B21]/60 to-transparent" />
 
-            {/* Grounded Desk Facts */}
-            <dl
-              data-hero-actions
-              className="mt-10 grid max-w-2xl grid-cols-2 gap-6 border-t border-[#FAF7F2]/25 pt-6 sm:grid-cols-4"
+        {/* LAYER 3: Clean, uncluttered top layer ABOVE Sigiriya — closing tagline line + single primary CTA */}
+        <div className="section-container relative z-30 mt-auto flex flex-col items-center pb-10 pt-24 text-center sm:pb-12 lg:pb-14">
+          <p
+            aria-hidden="true"
+            data-depth-cta
+            className="font-display text-2xl font-bold tracking-tight text-[#E0B764] drop-shadow-[0_2px_14px_rgba(8,43,33,0.9)] sm:text-3xl lg:text-4xl"
+          >
+            Experience Differently.
+          </p>
+
+          <div data-depth-cta className="mt-5">
+            <Link
+              href="/customise-trip"
+              className="press-feedback inline-flex min-h-12 items-center justify-center rounded-full bg-[#C6973F] px-8 py-3.5 text-sm font-bold text-[#0B3B2E] shadow-xl shadow-[#082B21]/50 hover:bg-[#d8aa50]"
             >
-              <div className="flex flex-col-reverse">
-                <dt className="mt-0.5 text-xs text-[#FAF7F2]/85">
-                  Visa Country Guides
-                </dt>
-                <dd className="tabular-nums font-display text-3xl font-semibold text-[#E0B764]">
-                  {visaCountryCount}
-                </dd>
-              </div>
-              <div className="flex flex-col-reverse">
-                <dt className="mt-0.5 text-xs text-[#FAF7F2]/85">
-                  Sri Lanka Regions
-                </dt>
-                <dd className="tabular-nums font-display text-3xl font-semibold text-[#E0B764]">
-                  12
-                </dd>
-              </div>
-              <div className="flex flex-col-reverse">
-                <dt className="mt-0.5 text-xs text-[#FAF7F2]/85">
-                  Dual-Currency Quotes
-                </dt>
-                <dd className="tabular-nums font-display text-3xl font-semibold text-[#E0B764]">
-                  USD &amp; LKR
-                </dd>
-              </div>
-              <div className="flex flex-col-reverse">
-                <dt className="mt-0.5 text-xs text-[#FAF7F2]/85">
-                  Visa check to return flight
-                </dt>
-                <dd className="font-display text-3xl font-semibold text-[#E0B764]">
-                  1 Desk
-                </dd>
-              </div>
-            </dl>
+              Plan My Bespoke Trip
+            </Link>
           </div>
         </div>
       </section>
-    </HeroChoreography>
+    </DepthHeroChoreography>
   );
 }

@@ -1,6 +1,7 @@
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { HeroSection } from "@/components/home/HeroSection";
+import { DeskMetricsStrip } from "@/components/home/DeskMetricsStrip";
 import { CompanyIntroSection } from "@/components/home/CompanyIntroSection";
 import { QuickEnquirySection } from "@/components/home/QuickEnquirySection";
 import { VisaSpotlightSection } from "@/components/home/VisaSpotlightSection";
@@ -61,7 +62,8 @@ export default async function HomePage() {
   return (
     <SiteShell>
       <HydrationBoundary state={dehydrate(queryClient)}>
-        <HeroSection visaCountryCount={allVisaCountries.length} />
+        <HeroSection />
+        <DeskMetricsStrip visaCountryCount={allVisaCountries.length} />
         <CompanyIntroSection visaCountryCount={allVisaCountries.length} />
         <QuickEnquirySection />
         <VisaSpotlightSection totalCountries={allVisaCountries.length} />
