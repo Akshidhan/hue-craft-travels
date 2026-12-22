@@ -14,6 +14,15 @@ export function Analytics() {
     } catch {
       // Ignore
     }
+
+    function onConsent(event: Event) {
+      const custom = event as CustomEvent<{ choice?: string }>;
+      setAllowed(custom.detail?.choice === "accepted");
+    }
+
+    window.addEventListener("huecraft:cookie-consent", onConsent);
+    return () =>
+      window.removeEventListener("huecraft:cookie-consent", onConsent);
   }, []);
 
   if (!gaId || !allowed) return null;

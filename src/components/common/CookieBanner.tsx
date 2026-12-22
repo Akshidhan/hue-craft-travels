@@ -5,6 +5,31 @@ import { useEffect, useState } from "react";
 import { Cookie } from "lucide-react";
 
 const STORAGE_KEY = "huecraft_cookie_consent_v1";
+const HAS_ANALYTICS = Boolean(process.env.NEXT_PUBLIC_GA_ID);
+
+function notifyBannerVisibility(open: boolean) {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(
+      new CustomEvent("huecraft:cookie-banner", { detail: { open } })
+    );
+  }
+}
+
+export function CookiePreferencesButton() {
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        if (typeof window !== "undefined") {
+          window.dispatchEvent(new CustomEvent("huecraft:open-cookie-banner"));
+        }
+      }}
+      className="transition-colors hover:text-white"
+    >
+      Cookie Preferences
+    </button>
+  );
+}
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);
@@ -12,35 +37,58 @@ export function CookieBanner() {
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (!saved) setVisible(true);
+      if (!saved) {
+        setVisible(true);
+        notifyBannerVisibility(true);
+      }
     } catch {
       // Ignore storage restrictions
     }
+
+    function handleReopen() {
+      setVisible(true);
+      notifyBannerVisibility(true);
+    }
+
+    window.addEventListener("huecraft:open-cookie-banner", handleReopen);
+    return () => {
+      window.removeEventListener("huecraft:open-cookie-banner", handleReopen);
+      notifyBannerVisibility(false);
+    };
   }, []);
 
   function respond(choice: "accepted" | "essential") {
     try {
       window.localStorage.setItem(STORAGE_KEY, choice);
+      window.dispatchEvent(
+        new CustomEvent("huecraft:cookie-consent", { detail: { choice } })
+      );
     } catch {
-      // Ignore
+      // Ignore storage restrictions
     }
     setVisible(false);
+    notifyBannerVisibility(false);
   }
 
   if (!visible) return null;
 
   return (
-    <div
-      role="dialog"
+    <aside
+      role="region"
       aria-label="Cookie and data protection notice"
-      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-2xl rounded-2xl border border-[#E3D9C8] bg-white p-4 shadow-2xl sm:left-6 sm:right-auto sm:p-5"
+      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-2xl rounded-2xl border border-[#E3D9C8] bg-white p-4 shadow-xl sm:left-6 sm:right-auto sm:p-5"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
-          <Cookie className="mt-0.5 h-5 w-5 shrink-0 text-[#C6973F]" />
+          <Cookie
+            className="mt-0.5 h-5 w-5 shrink-0 text-[#0B3B2E]"
+            aria-hidden="true"
+          />
           <p className="text-xs leading-relaxed text-[#4E5D57]">
-            We use essential cookies for secure travel enquiries and optional
-            analytics cookies to improve your browsing experience. Read our{" "}
+            {HAS_ANALYTICS
+              ? "We use essential cookies for travel enquiries and optional analytics cookies with your permission."
+              : "We use essential cookies for travel enquiries. Optional analytics are only enabled when configured and accepted."}{" "}
+            Read our{" "}
             <Link
               href="/legal/cookie-policy"
               className="font-semibold text-[#0B3B2E] underline"
@@ -54,19 +102,19 @@ export function CookieBanner() {
           <button
             type="button"
             onClick={() => respond("essential")}
-            className="rounded-full border border-[#E3D9C8] px-3.5 py-2 text-xs font-medium text-[#4E5D57] transition hover:bg-[#FAF7F2]"
+            className="min-h-11 rounded-full border border-[#8D8679] px-4 py-2 text-xs font-medium text-[#17211E] transition-colors hover:bg-[#FAF7F2]"
           >
             Essential Only
           </button>
           <button
             type="button"
             onClick={() => respond("accepted")}
-            className="rounded-full bg-[#0B3B2E] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#125442]"
+            className="min-h-11 rounded-full bg-[#0B3B2E] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#125442]"
           >
             Accept All
           </button>
         </div>
       </div>
-    </div>
+    </aside>
   );
 }

@@ -11,7 +11,7 @@
   --color-sand-warm: #f1eae0;
   --color-sand-border: #e3d9c8;
   --color-gold-ceylon: #c6973f;
-  --color-gold-hover: #b1832f;
+  --color-gold-hover: #d8aa50;
   --color-terracotta: #b45b3e;
   --color-ink: #17211e;
   --color-ink-muted: #4e5d57;
@@ -19,6 +19,8 @@
 
 html {
   scroll-behavior: smooth;
+  accent-color: #0b3b2e;
+  caret-color: #0b3b2e;
 }
 
 body {
@@ -26,8 +28,31 @@ body {
   color: #17211e;
 }
 
-.font-display {
-  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
+/* High-contrast dual-ring keyboard focus across light, sand, gold, and dark emerald surfaces */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #0b3b2e;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px #faf7f2;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus:not(
+    :focus-visible
+  ) {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .section-container {
@@ -45,7 +70,6 @@ body {
   }
 }
 
-/* Subtle custom scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;

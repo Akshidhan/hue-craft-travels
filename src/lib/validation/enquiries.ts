@@ -17,7 +17,11 @@ export const enquirySubmissionSchema = z.object({
   enquiry_type: z.enum(ENQUIRY_TYPES),
   full_name: z.string().trim().min(2, "Please enter your full name").max(120),
   email: z.string().trim().email("Please enter a valid email address"),
-  phone: z.string().trim().min(6, "Please enter a valid phone/WhatsApp number").max(40),
+  phone: z
+    .string()
+    .trim()
+    .min(6, "Please enter a valid phone/WhatsApp number")
+    .max(40),
   whatsapp: z.string().trim().max(40).optional().or(z.literal("")),
   nationality: z.string().trim().max(80).optional().or(z.literal("")),
   preferred_currency: z.enum(["USD", "LKR"]).optional().default("USD"),
@@ -25,7 +29,7 @@ export const enquirySubmissionSchema = z.object({
   details: z.record(z.string(), z.unknown()).default({}),
   // Anti-spam honeypot field — must stay empty for real visitors
   website: z.string().optional().default(""),
-  // Optional client render timestamp to detect instant bot submissions
+  // Retained as optional telemetry field without silently dropping fast autofill users
   form_loaded_at: z.number().optional(),
 });
 
@@ -36,29 +40,31 @@ export const feedbackSubmissionSchema = z.object({
   origin_country: z.string().trim().min(2, "Please enter your country").max(80),
   trip_type: z.string().trim().min(2, "Please specify your trip").max(120),
   rating: z.number().int().min(1).max(5),
-  quote: z.string().trim().min(12, "Please share a brief review (at least 12 characters)").max(1000),
+  quote: z
+    .string()
+    .trim()
+    .min(12, "Please share a brief review (at least 12 characters)")
+    .max(1000),
   website: z.string().optional().default(""),
 });
 
 export type FeedbackSubmissionInput = z.infer<typeof feedbackSubmissionSchema>;
 
+/**
+ * Only flag a submission as spam when the hidden honeypot field is populated.
+ * Never silently reject fast autofill/password-manager submissions with a fake confirmation.
+ */
 export function isLikelySpam(payload: {
   website?: string;
   form_loaded_at?: number;
 }): boolean {
-  if (payload.website && payload.website.trim().length > 0) {
-    return true;
-  }
-  if (
-    typeof payload.form_loaded_at === "number" &&
-    Date.now() - payload.form_loaded_at < 800
-  ) {
-    return true;
-  }
-  return false;
+  return Boolean(payload.website && payload.website.trim().length > 0);
 }
 
-export function formatBookingReferencePreview(seq: number, year = new Date().getFullYear()) {
+export function formatBookingReferencePreview(
+  seq: number,
+  year = new Date().getFullYear()
+) {
   return `HC-${year}-${String(seq).padStart(4, "0")}`;
 }
 
@@ -69,7 +75,7 @@ export function getVehicleAvailabilityDisplay(confirmed: boolean): {
   if (confirmed) {
     return {
       showLiveAvailableBadge: true,
-      label: "Available — Supplier Confirmed",
+      label: "Available (Supplier Confirmed)",
     };
   }
   return {

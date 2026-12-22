@@ -14,6 +14,11 @@ const rateBucket = new Map<string, { count: number; resetAt: number }>();
 
 function checkRateLimit(ip: string): boolean {
   const now = Date.now();
+  if (rateBucket.size > 500) {
+    for (const [key, value] of rateBucket.entries()) {
+      if (value.resetAt < now) rateBucket.delete(key);
+    }
+  }
   const entry = rateBucket.get(ip);
   if (!entry || entry.resetAt < now) {
     rateBucket.set(ip, { count: 1, resetAt: now + 10 * 60 * 1000 });
@@ -49,20 +54,20 @@ export async function POST(request: NextRequest) {
 
     const input = parsed.data;
 
-    // Silently reject obvious automated spam while avoiding revealing trap mechanics
+    // Reject populated honeypot bots cleanly without fabricating a booking reference
     if (isLikelySpam(input)) {
-      return NextResponse.json({
-        ok: true,
-        bookingRef: `HC-${new Date().getFullYear()}-0000`,
-        message: "Thank you. Your enquiry has been received.",
-      });
+      return NextResponse.json(
+        { error: "Submission could not be verified. Please refresh and try again." },
+        { status: 400 }
+      );
     }
 
     if (!isSupabaseAdminConfigured()) {
+      console.error("[POST /api/enquiries] SUPABASE_SECRET_KEY is not configured.");
       return NextResponse.json(
         {
           error:
-            "Enquiry storage is not configured yet. Please add SUPABASE_SECRET_KEY to .env.local.",
+            "Online enquiry intake is temporarily unavailable. Please contact our Colombo desk directly via WhatsApp or email.",
         },
         { status: 503 }
       );
@@ -133,7 +138,7 @@ export async function POST(request: NextRequest) {
       ok: true,
       bookingRef: enquiry.booking_ref,
       message:
-        "Thank you! Our travel specialist desk has received your enquiry and will respond shortly with a personalised itinerary and quotation.",
+        "Enquiry logged with our Colombo travel desk. Keep your reference number handy for email or WhatsApp follow-up.",
     });
   } catch (err) {
     console.error("[POST /api/enquiries Error]", err);

@@ -12,6 +12,7 @@ import { UniqueExperiencesSection } from "@/components/home/UniqueExperiencesSec
 import { TrustAndClosingSections } from "@/components/home/TrustAndClosingSections";
 import { getQueryClient } from "@/lib/get-query-client";
 import { queryKeys } from "@/lib/query-keys";
+import { SEED_TESTIMONIALS } from "@/data/vehicles-experiences";
 import {
   fetchExperiences,
   fetchFaqs,
@@ -26,54 +27,62 @@ export const revalidate = 60;
 export default async function HomePage() {
   const queryClient = getQueryClient();
 
-  await Promise.all([
-    queryClient.prefetchQuery({
-      queryKey: queryKeys.tours.list({ tourType: "international" }),
-      queryFn: () => fetchTours({ tourType: "international" }),
-    }),
-    queryClient.prefetchQuery({
-      queryKey: queryKeys.tours.list({ tourType: "inbound" }),
-      queryFn: () => fetchTours({ tourType: "inbound" }),
-    }),
-    queryClient.prefetchQuery({
-      queryKey: queryKeys.tours.list({ tourType: "domestic" }),
-      queryFn: () => fetchTours({ tourType: "domestic" }),
-    }),
-    queryClient.prefetchQuery({
-      queryKey: queryKeys.visas.list({ region: "Asia" }),
-      queryFn: () => fetchVisaCountries({ region: "Asia" }),
-    }),
-    queryClient.prefetchQuery({
-      queryKey: queryKeys.vehicles.list({}),
-      queryFn: () => fetchVehicles(),
-    }),
-    queryClient.prefetchQuery({
-      queryKey: queryKeys.experiences.list({ featured: true }),
-      queryFn: () => fetchExperiences({ featured: true }),
-    }),
-    queryClient.prefetchQuery({
-      queryKey: queryKeys.testimonials.approved(),
-      queryFn: () => fetchTestimonials(),
-    }),
-    queryClient.prefetchQuery({
-      queryKey: queryKeys.faqs.list(),
-      queryFn: () => fetchFaqs(),
-    }),
+  const [
+    international,
+    inbound,
+    domestic,
+    allVisaCountries,
+    vehicles,
+    allExperiences,
+    testimonials,
+    faqs,
+  ] = await Promise.all([
+    fetchTours({ tourType: "international" }),
+    fetchTours({ tourType: "inbound" }),
+    fetchTours({ tourType: "domestic" }),
+    fetchVisaCountries(),
+    fetchVehicles(),
+    fetchExperiences(),
+    fetchTestimonials(),
+    fetchFaqs(),
   ]);
+
+  const featuredExperiences = allExperiences.filter((exp) => exp.is_featured);
+  const seedQuotes = new Set(SEED_TESTIMONIALS.map((item) => item.quote));
+  const sampleTestimonialIds = testimonials
+    .filter((item) => seedQuotes.has(item.quote))
+    .map((item) => item.id);
+
+  queryClient.setQueryData(
+    queryKeys.visas.list({ region: "Asia" }),
+    allVisaCountries.filter((country) => country.region === "Asia")
+  );
 
   return (
     <SiteShell>
       <HydrationBoundary state={dehydrate(queryClient)}>
-        <HeroSection />
-        <CompanyIntroSection />
+        <HeroSection visaCountryCount={allVisaCountries.length} />
+        <CompanyIntroSection visaCountryCount={allVisaCountries.length} />
         <QuickEnquirySection />
-        <VisaSpotlightSection />
+        <VisaSpotlightSection totalCountries={allVisaCountries.length} />
         <FlightBookingBanner />
-        <ToursShowcaseSections />
-        <VehicleRentalPreview />
+        <ToursShowcaseSections
+          international={international}
+          inbound={inbound}
+          domestic={domestic}
+        />
+        <VehicleRentalPreview vehicles={vehicles} />
         <FeaturedDestinationsGrid />
-        <UniqueExperiencesSection />
-        <TrustAndClosingSections />
+        <UniqueExperiencesSection
+          experiences={featuredExperiences}
+          totalCount={allExperiences.length}
+        />
+        <TrustAndClosingSections
+          testimonials={testimonials}
+          sampleTestimonialIds={sampleTestimonialIds}
+          visaCountryCount={allVisaCountries.length}
+          faqs={faqs}
+        />
       </HydrationBoundary>
     </SiteShell>
   );

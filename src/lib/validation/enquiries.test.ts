@@ -64,9 +64,9 @@ describe("Enquiry & Feedback Validation", () => {
 });
 
 describe("Anti-Spam, Booking Ref & Vehicle Availability Business Rules", () => {
-  it("flags populated honeypot or sub-800ms instant bot submissions", () => {
+  it("flags populated honeypot submissions without falsely blocking fast autofill users", () => {
     expect(isLikelySpam({ website: "http://spam.bot" })).toBe(true);
-    expect(isLikelySpam({ website: "", form_loaded_at: Date.now() - 100 })).toBe(true);
+    expect(isLikelySpam({ website: "", form_loaded_at: Date.now() - 100 })).toBe(false);
     expect(isLikelySpam({ website: "", form_loaded_at: Date.now() - 5000 })).toBe(false);
   });
 

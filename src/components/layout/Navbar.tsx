@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
+  CarFront,
   ChevronDown,
   Compass,
   FileCheck2,
@@ -14,8 +15,6 @@ import {
   MessageCircle,
   Palmtree,
   Plane,
-  Sparkles,
-  CarFront,
   X,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
@@ -32,7 +31,7 @@ const TOUR_LINKS = [
   {
     href: "/sri-lanka-tours",
     label: "Sri Lanka Tours",
-    desc: "Curated inbound journeys across all 12 iconic regions",
+    desc: "Curated inbound journeys across all 12 island regions",
     icon: Palmtree,
   },
   {
@@ -74,6 +73,10 @@ export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<"tours" | "services" | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const toursTriggerRef = useRef<HTMLButtonElement>(null);
+  const servicesTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileTriggerRef = useRef<HTMLButtonElement>(null);
 
   const whatsappHref = buildWhatsAppUrl(
     `Hello ${siteConfig.brandName}, I would like to enquire about planning a trip.`
@@ -82,26 +85,64 @@ export function Navbar() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+  // Close open menus on Escape (returning focus to the trigger) or clicking outside the nav
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        if (openMenu === "tours") {
+          setOpenMenu(null);
+          toursTriggerRef.current?.focus();
+        } else if (openMenu === "services") {
+          setOpenMenu(null);
+          servicesTriggerRef.current?.focus();
+        } else if (mobileOpen) {
+          setMobileOpen(false);
+          mobileTriggerRef.current?.focus();
+        }
+      }
+    }
+    function handlePointerDown(e: MouseEvent) {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
+      }
+    }
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handlePointerDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handlePointerDown);
+    };
+  }, [openMenu, mobileOpen]);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-[#E3D9C8]/80 bg-[#FAF7F2]/95 backdrop-blur-md">
-      {/* Top slim utility strip */}
-      <div className="hidden border-b border-[#E3D9C8]/60 bg-[#0B3B2E] text-[#FAF7F2]/90 lg:block">
+    <header className="sticky top-0 z-50 border-b border-[#E3D9C8] bg-[#FAF7F2]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#0B3B2E] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#FAF7F2]"
+      >
+        Skip to main content
+      </a>
+
+      {/* Top slim utility bar */}
+      <div className="hidden border-b border-[#E3D9C8]/40 bg-[#0B3B2E] text-[#FAF7F2]/90 lg:block">
         <div className="section-container flex h-8 items-center justify-between text-xs">
-          <p className="tracking-wide">
-            {siteConfig.tagline} &nbsp;·&nbsp; Sri Lanka &amp; Worldwide Travel
-            Specialists
-          </p>
+          <p>Colombo Travel Desk: Inbound, Outbound &amp; Visa Assistance</p>
           <div className="flex items-center gap-5">
-            <span>{siteConfig.contact.phoneDisplay}</span>
+            <a
+              href={`tel:${siteConfig.contact.phoneDisplay.replace(/\s+/g, "")}`}
+              className="tabular-nums transition-colors hover:text-[#E0B764]"
+            >
+              {siteConfig.contact.phoneDisplay}
+            </a>
             <a
               href={`mailto:${siteConfig.contact.email}`}
-              className="transition hover:text-[#C6973F]"
+              className="transition-colors hover:text-[#E0B764]"
             >
               {siteConfig.contact.email}
             </a>
             <Link
               href="/admin"
-              className="text-[#FAF7F2]/65 transition hover:text-[#C6973F]"
+              className="text-[#FAF7F2]/75 transition-colors hover:text-[#E0B764]"
             >
               Staff Portal
             </Link>
@@ -115,19 +156,21 @@ export function Navbar() {
           <Logo variant="dark" />
         </Link>
 
-        {/* Desktop Nav — Clean 6-slot architecture exposing all 12 destinations */}
+        {/* Desktop Nav — 6 slots exposing all 12 destinations */}
         <nav
+          ref={navRef}
           aria-label="Main navigation"
           className="hidden items-center gap-1 lg:flex"
           onMouseLeave={() => setOpenMenu(null)}
         >
           <Link
             href="/"
+            aria-current={isActive("/") ? "page" : undefined}
             className={cn(
-              "rounded-lg px-3.5 py-2 text-sm font-medium transition",
+              "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
               isActive("/")
-                ? "text-[#0B3B2E] bg-[#E6F0EC]"
-                : "text-[#17211E]/80 hover:bg-[#F1EAE0] hover:text-[#0B3B2E]"
+                ? "bg-[#E6F0EC] text-[#0B3B2E]"
+                : "text-[#17211E]/85 hover:bg-[#F1EAE0] hover:text-[#0B3B2E]"
             )}
           >
             Home
@@ -137,22 +180,30 @@ export function Navbar() {
           <div
             className="relative"
             onMouseEnter={() => setOpenMenu("tours")}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                setOpenMenu(null);
+              }
+            }}
           >
             <button
+              ref={toursTriggerRef}
               type="button"
               onClick={() =>
                 setOpenMenu(openMenu === "tours" ? null : "tours")
               }
               className={cn(
-                "inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium transition",
+                "inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
                 pathname.includes("-tours") || pathname.startsWith("/tours")
                   ? "bg-[#E6F0EC] text-[#0B3B2E]"
-                  : "text-[#17211E]/80 hover:bg-[#F1EAE0] hover:text-[#0B3B2E]"
+                  : "text-[#17211E]/85 hover:bg-[#F1EAE0] hover:text-[#0B3B2E]"
               )}
               aria-expanded={openMenu === "tours"}
+              aria-controls="nav-tours-menu"
             >
               Tours
               <ChevronDown
+                aria-hidden="true"
                 className={cn(
                   "h-4 w-4 transition-transform",
                   openMenu === "tours" && "rotate-180"
@@ -161,8 +212,11 @@ export function Navbar() {
             </button>
 
             {openMenu === "tours" && (
-              <div className="absolute left-0 top-full pt-2">
-                <div className="w-80 rounded-2xl border border-[#E3D9C8] bg-white p-3 shadow-xl">
+              <div
+                id="nav-tours-menu"
+                className="absolute left-0 top-full pt-2"
+              >
+                <div className="w-80 rounded-2xl border border-[#E3D9C8] bg-white p-2 shadow-lg">
                   {TOUR_LINKS.map((item) => {
                     const Icon = item.icon;
                     return (
@@ -170,11 +224,12 @@ export function Navbar() {
                         key={item.href}
                         href={item.href}
                         onClick={() => setOpenMenu(null)}
-                        className="flex items-start gap-3 rounded-xl p-3 transition hover:bg-[#FAF7F2]"
+                        className="flex items-start gap-3 rounded-xl px-3.5 py-3 transition-colors hover:bg-[#FAF7F2]"
                       >
-                        <span className="mt-0.5 rounded-lg bg-[#E6F0EC] p-2 text-[#0B3B2E]">
-                          <Icon className="h-4 w-4" />
-                        </span>
+                        <Icon
+                          aria-hidden="true"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#0B3B2E]"
+                        />
                         <div>
                           <div className="text-sm font-semibold text-[#17211E]">
                             {item.label}
@@ -195,24 +250,32 @@ export function Navbar() {
           <div
             className="relative"
             onMouseEnter={() => setOpenMenu("services")}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                setOpenMenu(null);
+              }
+            }}
           >
             <button
+              ref={servicesTriggerRef}
               type="button"
               onClick={() =>
                 setOpenMenu(openMenu === "services" ? null : "services")
               }
               className={cn(
-                "inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium transition",
+                "inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
                 ["/visa-services", "/flights", "/vehicles", "/hotels"].some(
                   (p) => pathname.startsWith(p)
                 )
                   ? "bg-[#E6F0EC] text-[#0B3B2E]"
-                  : "text-[#17211E]/80 hover:bg-[#F1EAE0] hover:text-[#0B3B2E]"
+                  : "text-[#17211E]/85 hover:bg-[#F1EAE0] hover:text-[#0B3B2E]"
               )}
               aria-expanded={openMenu === "services"}
+              aria-controls="nav-services-menu"
             >
               Services
               <ChevronDown
+                aria-hidden="true"
                 className={cn(
                   "h-4 w-4 transition-transform",
                   openMenu === "services" && "rotate-180"
@@ -221,8 +284,11 @@ export function Navbar() {
             </button>
 
             {openMenu === "services" && (
-              <div className="absolute left-0 top-full pt-2">
-                <div className="w-80 rounded-2xl border border-[#E3D9C8] bg-white p-3 shadow-xl">
+              <div
+                id="nav-services-menu"
+                className="absolute left-0 top-full pt-2"
+              >
+                <div className="w-80 rounded-2xl border border-[#E3D9C8] bg-white p-2 shadow-lg">
                   {SERVICE_LINKS.map((item) => {
                     const Icon = item.icon;
                     return (
@@ -230,11 +296,12 @@ export function Navbar() {
                         key={item.href}
                         href={item.href}
                         onClick={() => setOpenMenu(null)}
-                        className="flex items-start gap-3 rounded-xl p-3 transition hover:bg-[#FAF7F2]"
+                        className="flex items-start gap-3 rounded-xl px-3.5 py-3 transition-colors hover:bg-[#FAF7F2]"
                       >
-                        <span className="mt-0.5 rounded-lg bg-[#E6F0EC] p-2 text-[#0B3B2E]">
-                          <Icon className="h-4 w-4" />
-                        </span>
+                        <Icon
+                          aria-hidden="true"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#0B3B2E]"
+                        />
                         <div>
                           <div className="text-sm font-semibold text-[#17211E]">
                             {item.label}
@@ -253,23 +320,25 @@ export function Navbar() {
 
           <Link
             href="/experiences"
+            aria-current={isActive("/experiences") ? "page" : undefined}
             className={cn(
-              "rounded-lg px-3.5 py-2 text-sm font-medium transition",
+              "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
               isActive("/experiences")
                 ? "bg-[#E6F0EC] text-[#0B3B2E]"
-                : "text-[#17211E]/80 hover:bg-[#F1EAE0] hover:text-[#0B3B2E]"
+                : "text-[#17211E]/85 hover:bg-[#F1EAE0] hover:text-[#0B3B2E]"
             )}
           >
-            Experiences
+            Travel Experiences
           </Link>
 
           <Link
             href="/about"
+            aria-current={isActive("/about") ? "page" : undefined}
             className={cn(
-              "rounded-lg px-3.5 py-2 text-sm font-medium transition",
+              "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
               isActive("/about")
                 ? "bg-[#E6F0EC] text-[#0B3B2E]"
-                : "text-[#17211E]/80 hover:bg-[#F1EAE0] hover:text-[#0B3B2E]"
+                : "text-[#17211E]/85 hover:bg-[#F1EAE0] hover:text-[#0B3B2E]"
             )}
           >
             About Us
@@ -277,14 +346,15 @@ export function Navbar() {
 
           <Link
             href="/contact"
+            aria-current={isActive("/contact") ? "page" : undefined}
             className={cn(
-              "rounded-lg px-3.5 py-2 text-sm font-medium transition",
+              "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
               isActive("/contact")
                 ? "bg-[#E6F0EC] text-[#0B3B2E]"
-                : "text-[#17211E]/80 hover:bg-[#F1EAE0] hover:text-[#0B3B2E]"
+                : "text-[#17211E]/85 hover:bg-[#F1EAE0] hover:text-[#0B3B2E]"
             )}
           >
-            Contact
+            Contact Us
           </Link>
         </nav>
 
@@ -294,151 +364,250 @@ export function Navbar() {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-[#0B3B2E]/20 bg-white px-4 py-2.5 text-sm font-medium text-[#0B3B2E] transition hover:border-[#25D366] hover:bg-[#25D366]/10"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#0B3B2E]/20 bg-white px-4 py-2 text-sm font-medium text-[#0B3B2E] transition-colors hover:border-[#15803D] hover:bg-[#E6F0EC]"
           >
-            <MessageCircle className="h-4 w-4 text-[#16A34A]" />
+            <MessageCircle className="h-4 w-4 text-[#15803D]" aria-hidden="true" />
             WhatsApp
           </a>
           <Link
             href="/customise-trip"
-            className="inline-flex items-center gap-2 rounded-full bg-[#0B3B2E] px-5 py-2.5 text-sm font-semibold text-[#FAF7F2] shadow-sm transition hover:bg-[#125442]"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0B3B2E] px-5 py-2 text-sm font-semibold text-[#FAF7F2] transition-colors hover:bg-[#125442]"
           >
-            <Compass className="h-4 w-4 text-[#C6973F]" />
+            <Compass className="h-4 w-4 text-[#E0B764]" aria-hidden="true" />
             Plan My Trip
           </Link>
         </div>
 
-        {/* Mobile menu trigger */}
+        {/* Mobile controls */}
         <div className="flex items-center gap-2 lg:hidden">
           <Link
             href="/customise-trip"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#0B3B2E] px-3.5 py-2 text-xs font-semibold text-[#FAF7F2]"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#0B3B2E] px-4 py-2 text-xs font-semibold text-[#FAF7F2]"
           >
-            <Sparkles className="h-3.5 w-3.5 text-[#C6973F]" />
-            Plan Trip
+            <Compass className="h-3.5 w-3.5 text-[#E0B764]" aria-hidden="true" />
+            Plan My Trip
           </Link>
           <button
+            ref={mobileTriggerRef}
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle navigation menu"
-            className="rounded-xl border border-[#E3D9C8] bg-white p-2 text-[#0B3B2E]"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[#8D8679] bg-white text-[#0B3B2E]"
           >
             {mobileOpen ? (
-              <X className="h-5 w-5" />
+              <X className="h-5 w-5" aria-hidden="true" />
             ) : (
-              <Menu className="h-5 w-5" />
+              <Menu className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer listing all 12 required navigation items */}
+      {/* Mobile Drawer cleanly grouped without spec-sheet numbering */}
       {mobileOpen && (
-        <div className="border-t border-[#E3D9C8] bg-[#FAF7F2] lg:hidden">
+        <div
+          id="mobile-nav-drawer"
+          className="border-t border-[#E3D9C8] bg-[#FAF7F2] lg:hidden"
+        >
           <div className="section-container max-h-[80vh] space-y-5 overflow-y-auto py-6">
-            <div className="grid grid-cols-2 gap-2">
-              <Link
-                href="/"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-[#17211E] shadow-xs"
-              >
-                1. Home
-              </Link>
-              <Link
-                href="/about"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-[#17211E] shadow-xs"
-              >
-                2. About Us
-              </Link>
-              <Link
-                href="/visa-services"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-[#17211E] shadow-xs"
-              >
-                3. Visa Services
-              </Link>
-              <Link
-                href="/flights"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-[#17211E] shadow-xs"
-              >
-                4. Flight Booking
-              </Link>
-              <Link
-                href="/international-tours"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-[#17211E] shadow-xs"
-              >
-                5. International Tours
-              </Link>
-              <Link
-                href="/sri-lanka-tours"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-[#17211E] shadow-xs"
-              >
-                6. Sri Lanka Tours
-              </Link>
-              <Link
-                href="/domestic-tours"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-[#17211E] shadow-xs"
-              >
-                7. Domestic Tours
-              </Link>
-              <Link
-                href="/vehicles"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-[#17211E] shadow-xs"
-              >
-                8. Vehicle Rental
-              </Link>
-              <Link
-                href="/hotels"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-[#17211E] shadow-xs"
-              >
-                9. Hotels &amp; Stays
-              </Link>
-              <Link
-                href="/experiences"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-[#17211E] shadow-xs"
-              >
-                10. Travel Experiences
-              </Link>
-              <Link
-                href="/customise-trip"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-[#17211E] shadow-xs"
-              >
-                11. Customise Trip
-              </Link>
-              <Link
-                href="/contact"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-medium text-[#17211E] shadow-xs"
-              >
-                12. Contact Us
-              </Link>
+            <div>
+              <p className="mb-2 text-xs font-semibold text-[#73531C]">
+                Tours &amp; Experiences
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                <Link
+                  href="/international-tours"
+                  aria-current={isActive("/international-tours") ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "rounded-xl border px-3.5 py-3 text-sm font-medium",
+                    isActive("/international-tours")
+                      ? "border-[#0B3B2E] bg-[#E6F0EC] text-[#0B3B2E]"
+                      : "border-[#E3D9C8] bg-white text-[#17211E]"
+                  )}
+                >
+                  International Tours
+                </Link>
+                <Link
+                  href="/sri-lanka-tours"
+                  aria-current={isActive("/sri-lanka-tours") ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "rounded-xl border px-3.5 py-3 text-sm font-medium",
+                    isActive("/sri-lanka-tours")
+                      ? "border-[#0B3B2E] bg-[#E6F0EC] text-[#0B3B2E]"
+                      : "border-[#E3D9C8] bg-white text-[#17211E]"
+                  )}
+                >
+                  Sri Lanka Tours
+                </Link>
+                <Link
+                  href="/domestic-tours"
+                  aria-current={isActive("/domestic-tours") ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "rounded-xl border px-3.5 py-3 text-sm font-medium",
+                    isActive("/domestic-tours")
+                      ? "border-[#0B3B2E] bg-[#E6F0EC] text-[#0B3B2E]"
+                      : "border-[#E3D9C8] bg-white text-[#17211E]"
+                  )}
+                >
+                  Domestic Tours
+                </Link>
+                <Link
+                  href="/experiences"
+                  aria-current={isActive("/experiences") ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "rounded-xl border px-3.5 py-3 text-sm font-medium",
+                    isActive("/experiences")
+                      ? "border-[#0B3B2E] bg-[#E6F0EC] text-[#0B3B2E]"
+                      : "border-[#E3D9C8] bg-white text-[#17211E]"
+                  )}
+                >
+                  Travel Experiences
+                </Link>
+              </div>
+            </div>
+
+            <div>
+              <p className="mb-2 text-xs font-semibold text-[#73531C]">
+                Travel Services
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                <Link
+                  href="/visa-services"
+                  aria-current={isActive("/visa-services") ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "rounded-xl border px-3.5 py-3 text-sm font-medium",
+                    isActive("/visa-services")
+                      ? "border-[#0B3B2E] bg-[#E6F0EC] text-[#0B3B2E]"
+                      : "border-[#E3D9C8] bg-white text-[#17211E]"
+                  )}
+                >
+                  Visa Services
+                </Link>
+                <Link
+                  href="/flights"
+                  aria-current={isActive("/flights") ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "rounded-xl border px-3.5 py-3 text-sm font-medium",
+                    isActive("/flights")
+                      ? "border-[#0B3B2E] bg-[#E6F0EC] text-[#0B3B2E]"
+                      : "border-[#E3D9C8] bg-white text-[#17211E]"
+                  )}
+                >
+                  Flight Booking
+                </Link>
+                <Link
+                  href="/vehicles"
+                  aria-current={isActive("/vehicles") ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "rounded-xl border px-3.5 py-3 text-sm font-medium",
+                    isActive("/vehicles")
+                      ? "border-[#0B3B2E] bg-[#E6F0EC] text-[#0B3B2E]"
+                      : "border-[#E3D9C8] bg-white text-[#17211E]"
+                  )}
+                >
+                  Vehicle Rental
+                </Link>
+                <Link
+                  href="/hotels"
+                  aria-current={isActive("/hotels") ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "rounded-xl border px-3.5 py-3 text-sm font-medium",
+                    isActive("/hotels")
+                      ? "border-[#0B3B2E] bg-[#E6F0EC] text-[#0B3B2E]"
+                      : "border-[#E3D9C8] bg-white text-[#17211E]"
+                  )}
+                >
+                  Hotels &amp; Accommodation
+                </Link>
+              </div>
+            </div>
+
+            <div>
+              <p className="mb-2 text-xs font-semibold text-[#73531C]">
+                Hue Craft
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                <Link
+                  href="/"
+                  aria-current={isActive("/") ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "rounded-xl border px-3.5 py-3 text-sm font-medium",
+                    isActive("/")
+                      ? "border-[#0B3B2E] bg-[#E6F0EC] text-[#0B3B2E]"
+                      : "border-[#E3D9C8] bg-white text-[#17211E]"
+                  )}
+                >
+                  Home
+                </Link>
+                <Link
+                  href="/about"
+                  aria-current={isActive("/about") ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "rounded-xl border px-3.5 py-3 text-sm font-medium",
+                    isActive("/about")
+                      ? "border-[#0B3B2E] bg-[#E6F0EC] text-[#0B3B2E]"
+                      : "border-[#E3D9C8] bg-white text-[#17211E]"
+                  )}
+                >
+                  About Us
+                </Link>
+                <Link
+                  href="/customise-trip"
+                  aria-current={isActive("/customise-trip") ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "rounded-xl border px-3.5 py-3 text-sm font-medium",
+                    isActive("/customise-trip")
+                      ? "border-[#0B3B2E] bg-[#E6F0EC] text-[#0B3B2E]"
+                      : "border-[#E3D9C8] bg-white text-[#17211E]"
+                  )}
+                >
+                  Customise Your Trip
+                </Link>
+                <Link
+                  href="/contact"
+                  aria-current={isActive("/contact") ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "rounded-xl border px-3.5 py-3 text-sm font-medium",
+                    isActive("/contact")
+                      ? "border-[#0B3B2E] bg-[#E6F0EC] text-[#0B3B2E]"
+                      : "border-[#E3D9C8] bg-white text-[#17211E]"
+                  )}
+                >
+                  Contact Us
+                </Link>
+              </div>
             </div>
 
             <div className="flex flex-col gap-2.5 pt-2">
               <Link
                 href="/customise-trip"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-full bg-[#0B3B2E] px-5 py-3 text-sm font-semibold text-[#FAF7F2]"
+                className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0B3B2E] px-5 py-3 text-sm font-semibold text-[#FAF7F2]"
               >
-                <Compass className="h-4 w-4 text-[#C6973F]" />
+                <Compass className="h-4 w-4 text-[#E0B764]" aria-hidden="true" />
                 Plan My Trip
               </Link>
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-full border border-[#16A34A]/40 bg-white px-5 py-3 text-sm font-semibold text-[#0B3B2E]"
+                className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#15803D]/40 bg-white px-5 py-3 text-sm font-semibold text-[#0B3B2E]"
               >
-                <MessageCircle className="h-4 w-4 text-[#16A34A]" />
+                <MessageCircle className="h-4 w-4 text-[#15803D]" aria-hidden="true" />
                 Chat on WhatsApp
               </a>
             </div>

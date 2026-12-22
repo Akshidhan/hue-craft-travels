@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Calendar, MapPin } from "lucide-react";
+import { Calendar, MapPin } from "lucide-react";
 import type { TourPackage } from "@/types/domain";
 import { formatCurrency } from "@/lib/utils";
 
@@ -17,52 +18,44 @@ export function TourCard({ tour }: TourCardProps) {
         : "Domestic (LKR)";
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#E3D9C8] bg-white shadow-xs transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-      <Link
-        href={`/tours/${tour.slug}`}
-        className="relative block aspect-[16/10] overflow-hidden bg-[#0B3B2E]"
-      >
-        <img
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#E3D9C8] bg-white transition-colors hover:border-[#C6973F] focus-within:border-[#0B3B2E]">
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#0B3B2E]">
+        <Image
           src={coverImage}
-          alt={tour.title}
-          loading="lazy"
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          alt=""
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B3B2E]/70 via-transparent to-transparent" />
-        <div className="absolute left-3.5 top-3.5 flex items-center gap-2">
-          <span className="rounded-full bg-[#0B3B2E]/85 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#FAF7F2] backdrop-blur-sm">
-            {badgeLabel}
-          </span>
-        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#082B21]/75 via-transparent to-transparent" />
+        <span className="absolute left-3.5 top-3.5 rounded-full bg-[#0B3B2E]/90 px-3 py-1 text-xs font-medium text-[#FAF7F2]">
+          {badgeLabel}
+        </span>
         <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-xs font-medium text-[#FAF7F2]">
           <span className="inline-flex items-center gap-1.5">
-            <MapPin className="h-3.5 w-3.5 text-[#C6973F]" />
+            <MapPin className="h-3.5 w-3.5 text-[#E0B764]" aria-hidden="true" />
             {tour.destination}
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-black/40 px-2.5 py-0.5 backdrop-blur-xs">
-            <Calendar className="h-3 w-3 text-[#C6973F]" />
+          <span className="tabular-nums inline-flex items-center gap-1 rounded-full bg-[#082B21]/80 px-2.5 py-0.5">
+            <Calendar className="h-3 w-3 text-[#E0B764]" aria-hidden="true" />
             {tour.duration_days}D / {tour.duration_nights}N
           </span>
         </div>
-      </Link>
+      </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex flex-wrap gap-1.5">
-          {tour.categories.slice(0, 2).map((cat) => (
-            <span
-              key={cat}
-              className="rounded-md bg-[#FAF7F2] px-2.5 py-0.5 text-[11px] font-medium text-[#4E5D57]"
-            >
-              {cat}
-            </span>
-          ))}
-        </div>
+        <p className="text-xs font-medium text-[#4E5D57]">
+          {tour.categories.slice(0, 2).join(", ")}
+        </p>
 
-        <Link href={`/tours/${tour.slug}`}>
-          <h3 className="mt-2.5 font-display text-2xl font-semibold leading-snug text-[#0B3B2E] transition group-hover:text-[#125442]">
+        <h3 className="mt-1.5 font-display text-2xl font-semibold leading-snug text-[#0B3B2E] transition-colors group-hover:text-[#125442]">
+          <Link
+            href={`/tours/${tour.slug}`}
+            className="after:absolute after:inset-0"
+          >
             {tour.title}
-          </h3>
-        </Link>
+          </Link>
+        </h3>
 
         <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#4E5D57]">
           {tour.accommodation_summary}
@@ -70,20 +63,17 @@ export function TourCard({ tour }: TourCardProps) {
 
         <div className="mt-auto flex items-end justify-between border-t border-[#F1EAE0] pt-4">
           <div>
-            <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#4E5D57]">
-              Starting From
-            </span>
-            <span className="text-lg font-bold text-[#0B3B2E]">
+            <span className="block text-xs text-[#4E5D57]">Starting from</span>
+            <span className="tabular-nums text-lg font-bold text-[#0B3B2E]">
               {formatCurrency(tour.starting_price, tour.currency)}
             </span>
           </div>
-          <Link
-            href={`/tours/${tour.slug}`}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#0B3B2E] px-4 py-2 text-xs font-semibold text-[#FAF7F2] transition hover:bg-[#125442]"
+          <span
+            aria-hidden="true"
+            className="inline-flex min-h-11 items-center rounded-full bg-[#0B3B2E] px-4 py-2 text-xs font-semibold text-[#FAF7F2] transition-colors group-hover:bg-[#125442]"
           >
-            Explore
-            <ArrowUpRight className="h-3.5 w-3.5 text-[#C6973F]" />
-          </Link>
+            View itinerary
+          </span>
         </div>
       </div>
     </article>
