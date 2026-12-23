@@ -9,6 +9,28 @@ interface EnquiryNotificationParams {
   details: Record<string, unknown>;
 }
 
+/**
+ * Escapes HTML special characters to neutralize HTML injection / XSS in email bodies.
+ */
+export function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/**
+ * Strips CR/LF and control characters from email subject headers.
+ */
+export function sanitizeEmailHeader(value: string, maxLength = 120): string {
+  return value
+    .replace(/[\r\n\u0000-\u001F\u007F]+/g, " ")
+    .trim()
+    .slice(0, maxLength);
+}
+
 function getTeamRoutingDesk(enquiryType: string): string {
   switch (enquiryType) {
     case "flight":
@@ -41,36 +63,54 @@ export async function sendEnquiryNotifications(
   const desk = getTeamRoutingDesk(params.enquiryType);
 
   if (!apiKey) {
+    // Log operational metadata only — never log customer PII (name/email/phone)
     console.info(
-      `[Email Dev Preview] Booking ${params.bookingRef} (${desk}) — Customer: ${params.customerName} <${params.customerEmail}>`
+      `[Email Dev Preview] Booking ${sanitizeEmailHeader(params.bookingRef, 32)} routed to ${desk} (RESEND_API_KEY not configured)`
     );
     return;
   }
+
+  const safeName = escapeHtml(params.customerName);
+  const safeEmail = escapeHtml(params.customerEmail);
+  const safePhone = escapeHtml(params.customerPhone);
+  const safeRef = escapeHtml(params.bookingRef);
+  const safeDesk = escapeHtml(desk);
+  const safeType = escapeHtml(params.enquiryType);
+  const safeTagline = escapeHtml(siteConfig.tagline);
+  const safeSupportEmail = escapeHtml(siteConfig.contact.email);
+  const serializedDetails = JSON.stringify(params.details, null, 2).slice(
+    0,
+    4000
+  );
+  const safeDetails = escapeHtml(serializedDetails);
+
+  const safeSubjectRef = sanitizeEmailHeader(params.bookingRef, 32);
+  const safeSubjectName = sanitizeEmailHeader(params.customerName, 80);
 
   const customerHtml = `
     <div style="font-family: sans-serif; color: #17211E; max-width: 600px; margin: 0 auto;">
       <div style="background: #0B3B2E; color: #FAF7F2; padding: 24px; border-radius: 12px 12px 0 0;">
         <h2 style="margin: 0; font-size: 22px;">Hue Craft Travels &amp; Tourism</h2>
-        <p style="margin: 6px 0 0; color: #C6973F; font-size: 13px;">${siteConfig.tagline}</p>
+        <p style="margin: 6px 0 0; color: #C6973F; font-size: 13px;">${safeTagline}</p>
       </div>
       <div style="border: 1px solid #E3D9C8; border-top: none; padding: 24px; border-radius: 0 0 12px 12px;">
-        <p>Dear ${params.customerName},</p>
-        <p>Thank you for contacting <strong>Hue Craft Travels &amp; Tourism</strong>. We have received your enquiry and routed it to our <strong>${desk}</strong>.</p>
+        <p>Dear ${safeName},</p>
+        <p>Thank you for contacting <strong>Hue Craft Travels &amp; Tourism</strong>. We have received your enquiry and routed it to our <strong>${safeDesk}</strong>.</p>
         <p style="background: #FAF7F2; padding: 14px; border-left: 4px solid #C6973F; border-radius: 6px;">
-          <strong>Your Booking Reference:</strong> ${params.bookingRef}
+          <strong>Your Booking Reference:</strong> ${safeRef}
         </p>
         <p>One of our travel specialists will review your details and reply shortly with a personalised itinerary and quotation.</p>
-        <p style="font-size: 12px; color: #4E5D57; margin-top: 24px;">Need urgent assistance? Message our 24/7 WhatsApp desk or reply directly to ${siteConfig.contact.email}.</p>
+        <p style="font-size: 12px; color: #4E5D57; margin-top: 24px;">Need urgent assistance? Message our 24/7 WhatsApp desk or reply directly to ${safeSupportEmail}.</p>
       </div>
     </div>
   `;
 
   const teamHtml = `
     <div style="font-family: sans-serif; color: #17211E;">
-      <h3>New ${desk} Enquiry — ${params.bookingRef}</h3>
-      <p><strong>Customer:</strong> ${params.customerName} (${params.customerEmail} | ${params.customerPhone})</p>
-      <p><strong>Type:</strong> ${params.enquiryType}</p>
-      <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px;">${JSON.stringify(params.details, null, 2)}</pre>
+      <h3>New ${safeDesk} Enquiry — ${safeRef}</h3>
+      <p><strong>Customer:</strong> ${safeName} (${safeEmail} | ${safePhone})</p>
+      <p><strong>Type:</strong> ${safeType}</p>
+      <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; white-space: pre-wrap;">${safeDetails}</pre>
     </div>
   `;
 
@@ -85,7 +125,7 @@ export async function sendEnquiryNotifications(
         body: JSON.stringify({
           from,
           to: [params.customerEmail],
-          subject: `We received your travel enquiry (${params.bookingRef}) — Hue Craft Travels`,
+          subject: `We received your travel enquiry (${safeSubjectRef}) — Hue Craft Travels`,
           html: customerHtml,
         }),
       }),
@@ -98,12 +138,14 @@ export async function sendEnquiryNotifications(
         body: JSON.stringify({
           from,
           to: [teamEmail],
-          subject: `[${desk}] New Enquiry ${params.bookingRef} — ${params.customerName}`,
+          subject: `[${desk}] New Enquiry ${safeSubjectRef} — ${safeSubjectName}`,
           html: teamHtml,
         }),
       }),
     ]);
-  } catch (err) {
-    console.error("[Email Notification Warning]", err);
+  } catch {
+    console.error(
+      `[Email Notification Warning] Failed to dispatch notifications for ${safeSubjectRef}`
+    );
   }
 }

@@ -1,9 +1,71 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
-const STAFF_ROLES = new Set(["admin", "staff", "ticketing", "visa_agent"]);
+export type StaffRole = "admin" | "staff" | "ticketing" | "visa_agent";
 
-export async function requireStaff() {
+export const ALL_STAFF_ROLES: readonly StaffRole[] = [
+  "admin",
+  "staff",
+  "ticketing",
+  "visa_agent",
+];
+
+export const ADMIN_ONLY_ROLES: readonly StaffRole[] = ["admin"];
+
+export const MANAGER_ROLES: readonly StaffRole[] = ["admin", "staff"];
+
+const STATE_CHANGING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
+
+/**
+ * Defense-in-depth CSRF check for cookie-authenticated state-changing endpoints:
+ * verifies Sec-Fetch-Site and Origin against the request Host.
+ */
+export function verifySameOriginRequest(request: NextRequest): boolean {
+  if (!STATE_CHANGING_METHODS.has(request.method.toUpperCase())) {
+    return true;
+  }
+
+  const fetchSite = request.headers.get("sec-fetch-site");
+  if (fetchSite && fetchSite !== "same-origin" && fetchSite !== "none") {
+    return false;
+  }
+
+  const origin = request.headers.get("origin");
+  if (origin) {
+    const expectedHost =
+      request.headers.get("x-forwarded-host") || request.headers.get("host");
+    if (!expectedHost) return false;
+    try {
+      const originHost = new URL(origin).host;
+      if (originHost.toLowerCase() !== expectedHost.toLowerCase()) {
+        return false;
+      }
+    } catch {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+export interface RequireStaffOptions {
+  allowedRoles?: readonly StaffRole[];
+}
+
+export async function requireStaff(
+  request?: NextRequest,
+  options: RequireStaffOptions = {}
+) {
+  if (request && !verifySameOriginRequest(request)) {
+    return {
+      ok: false as const,
+      response: NextResponse.json(
+        { error: "Cross-origin state-changing request rejected." },
+        { status: 403 }
+      ),
+    };
+  }
+
   const supabase = await createClient();
   const {
     data: { user },
@@ -14,7 +76,7 @@ export async function requireStaff() {
     return {
       ok: false as const,
       response: NextResponse.json(
-        { error: "Authentication required. Please sign in at /admin/login." },
+        { error: "Authentication required." },
         { status: 401 }
       ),
     };
@@ -26,14 +88,13 @@ export async function requireStaff() {
     .eq("id", user.id)
     .maybeSingle();
 
-  if (!profile || !STAFF_ROLES.has(profile.role)) {
+  const allowed = new Set<string>(options.allowedRoles ?? ALL_STAFF_ROLES);
+
+  if (!profile || !allowed.has(profile.role)) {
     return {
       ok: false as const,
       response: NextResponse.json(
-        {
-          error:
-            "Staff role required. Promote your user's role to 'admin' in public.profiles via Supabase Studio.",
-        },
+        { error: "Forbidden: insufficient permissions." },
         { status: 403 }
       ),
     };
@@ -43,6 +104,11 @@ export async function requireStaff() {
     ok: true as const,
     supabase,
     user,
-    profile,
+    profile: profile as {
+      id: string;
+      email: string;
+      full_name: string;
+      role: StaffRole;
+    },
   };
 }

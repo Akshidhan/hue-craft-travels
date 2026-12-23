@@ -1,19 +1,25 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { requireStaff } from "@/lib/supabase/require-staff";
+import {
+  adminEnquiryActionSchema,
+  adminEnquiryPatchSchema,
+  positiveIntIdSchema,
+} from "@/lib/validation/admin";
 
 interface Context {
   params: Promise<{ id: string }>;
 }
 
-export async function GET(_request: NextRequest, context: Context) {
-  const auth = await requireStaff();
+export async function GET(request: NextRequest, context: Context) {
+  const auth = await requireStaff(request);
   if (!auth.ok) return auth.response;
 
   const { id } = await context.params;
-  const enquiryId = Number(id);
-  if (!Number.isFinite(enquiryId)) {
-    return NextResponse.json({ error: "Invalid enquiry ID" }, { status: 400 });
+  const idParsed = positiveIntIdSchema.safeParse(id);
+  if (!idParsed.success) {
+    return NextResponse.json({ error: "Invalid enquiry ID." }, { status: 400 });
   }
+  const enquiryId = idParsed.data;
 
   const [
     { data: enquiry, error },
@@ -44,7 +50,7 @@ export async function GET(_request: NextRequest, context: Context) {
   ]);
 
   if (error || !enquiry) {
-    return NextResponse.json({ error: "Enquiry not found" }, { status: 404 });
+    return NextResponse.json({ error: "Enquiry not found." }, { status: 404 });
   }
 
   return NextResponse.json({
@@ -56,56 +62,110 @@ export async function GET(_request: NextRequest, context: Context) {
 }
 
 export async function PATCH(request: NextRequest, context: Context) {
-  const auth = await requireStaff();
+  const auth = await requireStaff(request);
   if (!auth.ok) return auth.response;
 
   const { id } = await context.params;
-  const enquiryId = Number(id);
-  const body = await request.json();
+  const idParsed = positiveIntIdSchema.safeParse(id);
+  if (!idParsed.success) {
+    return NextResponse.json({ error: "Invalid enquiry ID." }, { status: 400 });
+  }
 
-  const patch: Record<string, unknown> = {};
-  if (body.status) patch.status = body.status;
-  if (body.payment_status) patch.payment_status = body.payment_status;
-  if (body.assigned_to !== undefined) patch.assigned_to = body.assigned_to;
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
+  }
+
+  const parsed = adminEnquiryPatchSchema.safeParse(body);
+  if (!parsed.success || Object.keys(parsed.data).length === 0) {
+    return NextResponse.json(
+      {
+        error:
+          (!parsed.success && parsed.error.issues[0]?.message) ||
+          "No valid update fields provided.",
+      },
+      { status: 400 }
+    );
+  }
+
+  // Payment status changes are restricted to admin role for least-privilege financial control
+  if (parsed.data.payment_status && auth.profile.role !== "admin") {
+    return NextResponse.json(
+      { error: "Forbidden: only administrators may update payment status." },
+      { status: 403 }
+    );
+  }
 
   const { data, error } = await auth.supabase
     .from("enquiries")
-    .update(patch)
-    .eq("id", enquiryId)
+    .update(parsed.data)
+    .eq("id", idParsed.data)
     .select("*")
     .single();
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 400 });
+    console.error("[PATCH /api/admin/enquiries/[id]]", error.code);
+    return NextResponse.json(
+      { error: "Unable to update enquiry." },
+      { status: 400 }
+    );
   }
 
   return NextResponse.json(data);
 }
 
 export async function POST(request: NextRequest, context: Context) {
-  const auth = await requireStaff();
+  const auth = await requireStaff(request);
   if (!auth.ok) return auth.response;
 
   const { id } = await context.params;
-  const enquiryId = Number(id);
-  const body = await request.json();
+  const idParsed = positiveIntIdSchema.safeParse(id);
+  if (!idParsed.success) {
+    return NextResponse.json({ error: "Invalid enquiry ID." }, { status: 400 });
+  }
+  const enquiryId = idParsed.data;
 
-  if (body.action === "add_quotation") {
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
+  }
+
+  const parsed = adminEnquiryActionSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: parsed.error.issues[0]?.message || "Invalid action payload." },
+      { status: 400 }
+    );
+  }
+
+  const payload = parsed.data;
+
+  if (payload.action === "add_quotation") {
     const { data, error } = await auth.supabase
       .from("quotations")
       .insert({
         enquiry_id: enquiryId,
         quote_number: "",
-        amount: Number(body.amount) || 0,
-        currency: body.currency === "LKR" ? "LKR" : "USD",
-        summary: body.summary || "",
-        valid_until: body.valid_until || null,
-        status: body.status || "sent",
+        amount: payload.amount,
+        currency: payload.currency,
+        summary: payload.summary,
+        valid_until: payload.valid_until || null,
+        status: payload.status,
       })
       .select("*")
       .single();
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) {
+      console.error("[POST /api/admin/enquiries/[id]:quotation]", error.code);
+      return NextResponse.json(
+        { error: "Unable to create quotation." },
+        { status: 400 }
+      );
+    }
 
     await auth.supabase
       .from("enquiries")
@@ -115,48 +175,64 @@ export async function POST(request: NextRequest, context: Context) {
     return NextResponse.json(data);
   }
 
-  if (body.action === "add_communication") {
+  if (payload.action === "add_communication") {
     const { data, error } = await auth.supabase
       .from("communication_logs")
       .insert({
         enquiry_id: enquiryId,
         staff_id: auth.user.id,
-        channel: body.channel || "internal_note",
-        summary: body.summary || "",
+        channel: payload.channel,
+        summary: payload.summary,
       })
       .select("*")
       .single();
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
-    return NextResponse.json(data);
-  }
-
-  if (body.action === "add_payment") {
-    const { data, error } = await auth.supabase
-      .from("payment_records")
-      .insert({
-        enquiry_id: enquiryId,
-        amount: Number(body.amount) || 0,
-        currency: body.currency === "LKR" ? "LKR" : "USD",
-        method: body.method || "bank_transfer",
-        status: body.status || "confirmed",
-        reference_no: body.reference_no || null,
-        paid_at: body.status === "confirmed" ? new Date().toISOString() : null,
-      })
-      .select("*")
-      .single();
-
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
-
-    if (body.new_payment_status) {
-      await auth.supabase
-        .from("enquiries")
-        .update({ payment_status: body.new_payment_status })
-        .eq("id", enquiryId);
+    if (error) {
+      console.error("[POST /api/admin/enquiries/[id]:comm]", error.code);
+      return NextResponse.json(
+        { error: "Unable to save communication log." },
+        { status: 400 }
+      );
     }
-
     return NextResponse.json(data);
   }
 
-  return NextResponse.json({ error: "Unsupported action" }, { status: 400 });
+  // Recording financial payment records requires administrator privileges
+  if (auth.profile.role !== "admin") {
+    return NextResponse.json(
+      { error: "Forbidden: only administrators may record payments." },
+      { status: 403 }
+    );
+  }
+
+  const { data, error } = await auth.supabase
+    .from("payment_records")
+    .insert({
+      enquiry_id: enquiryId,
+      amount: payload.amount,
+      currency: payload.currency,
+      method: payload.method,
+      status: payload.status,
+      reference_no: payload.reference_no || null,
+      paid_at: payload.status === "confirmed" ? new Date().toISOString() : null,
+    })
+    .select("*")
+    .single();
+
+  if (error) {
+    console.error("[POST /api/admin/enquiries/[id]:payment]", error.code);
+    return NextResponse.json(
+      { error: "Unable to record payment." },
+      { status: 400 }
+    );
+  }
+
+  if (payload.new_payment_status) {
+    await auth.supabase
+      .from("enquiries")
+      .update({ payment_status: payload.new_payment_status })
+      .eq("id", enquiryId);
+  }
+
+  return NextResponse.json(data);
 }

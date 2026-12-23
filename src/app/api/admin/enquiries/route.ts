@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { requireStaff } from "@/lib/supabase/require-staff";
 
 export async function GET(request: NextRequest) {
-  const auth = await requireStaff();
+  const auth = await requireStaff(request);
   if (!auth.ok) return auth.response;
 
   const { searchParams } = request.nextUrl;
@@ -25,13 +25,19 @@ export async function GET(request: NextRequest) {
 
   const { data, error } = await query;
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error("[GET /api/admin/enquiries]", error.code);
+    return NextResponse.json(
+      { error: "Unable to load enquiries." },
+      { status: 500 }
+    );
   }
 
   let rows = data ?? [];
   if (search) {
     rows = rows.filter((r) => {
-      const cust = r.customers as { full_name?: string; email?: string; phone?: string } | null;
+      const cust = r.customers as
+        | { full_name?: string; email?: string; phone?: string }
+        | null;
       return (
         r.booking_ref.toLowerCase().includes(search) ||
         cust?.full_name?.toLowerCase().includes(search) ||

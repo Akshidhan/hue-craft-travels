@@ -22,6 +22,7 @@ import {
 } from "@/components/motion/MotionPrimitives";
 import { useSubmitEnquiryMutation } from "@/hooks/queries/use-catalog";
 import { siteConfig } from "@/i18n/en";
+import { safeExternalHref } from "@/lib/validation/admin";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import type { VisaCountry } from "@/types/domain";
 
@@ -107,7 +108,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
               className="mt-6 flex flex-wrap items-center gap-3"
             >
               <a
-                href={country.official_website_url}
+                href={safeExternalHref(country.official_website_url, "/visa-services")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="press-feedback inline-flex items-center gap-2 rounded-full bg-[#C6973F] px-5 py-2.5 text-xs font-bold text-[#0B3B2E] hover:bg-[#d8aa50]"

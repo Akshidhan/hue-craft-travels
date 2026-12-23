@@ -83,6 +83,7 @@ export function AdminShell({
           <Link
             href="/"
             target="_blank"
+            rel="noopener noreferrer"
             className="flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium text-[#FAF7F2]/80 transition-colors hover:bg-[#125442]"
           >
             <ExternalLink className="h-3.5 w-3.5 text-[#E0B764]" />

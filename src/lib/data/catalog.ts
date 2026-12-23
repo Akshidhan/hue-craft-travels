@@ -20,6 +20,28 @@ import type {
   VisaRegion,
 } from "@/types/domain";
 
+// Explicit public column projections — never expose internal foreign keys (e.g. supplier_id)
+const PUBLIC_TOUR_COLUMNS =
+  "id, slug, title, tour_type, destination, categories, duration_days, duration_nights, starting_price, currency, travel_dates_info, accommodation_summary, transport_info, itinerary, inclusions, exclusions, terms_conditions, images, is_featured, is_published";
+
+const PUBLIC_VISA_COLUMNS =
+  "id, slug, country_name, region, flag_code, overview, official_website_url, supported_categories, application_process, document_checklist, government_fees_info, appointment_info, processing_time_info, faqs, bg_image_url, subject_image_url, is_published";
+
+const PUBLIC_VEHICLE_COLUMNS =
+  "id, slug, name, category, seating_capacity, luggage_capacity, facilities, driver_options, rental_conditions, daily_rate_lkr, images, supplier_confirmed_available, is_published";
+
+const PUBLIC_EXPERIENCE_COLUMNS =
+  "id, slug, title, category, location, duration, summary, description, highlights, image_url, is_featured, is_published";
+
+const PUBLIC_TESTIMONIAL_COLUMNS =
+  "id, customer_name, origin_country, trip_type, rating, quote, is_approved, created_at";
+
+const PUBLIC_FAQ_COLUMNS =
+  "id, category, question, answer, sort_order, is_published";
+
+const PUBLIC_FEATURED_DESTINATION_COLUMNS =
+  "id, slug, name, region, highlight, href, bg_image_url, subject_image_url, is_large, sort_order, is_published";
+
 export interface TourFilters {
   tourType?: TourType | string;
   destination?: string;
@@ -35,7 +57,7 @@ export async function fetchTours(filters?: TourFilters): Promise<TourPackage[]> 
       const supabase = await createClient();
       let query = supabase
         .from("tour_packages")
-        .select("*")
+        .select(PUBLIC_TOUR_COLUMNS)
         .eq("is_published", true)
         .order("is_featured", { ascending: false })
         .order("id", { ascending: true });
@@ -85,7 +107,7 @@ export async function fetchTourBySlug(slug: string): Promise<TourPackage | null>
       const supabase = await createClient();
       const { data, error } = await supabase
         .from("tour_packages")
-        .select("*")
+        .select(PUBLIC_TOUR_COLUMNS)
         .eq("slug", slug)
         .eq("is_published", true)
         .maybeSingle();
@@ -111,7 +133,7 @@ export async function fetchVisaCountries(filters?: {
       const supabase = await createClient();
       const { data, error } = await supabase
         .from("visa_countries")
-        .select("*")
+        .select(PUBLIC_VISA_COLUMNS)
         .eq("is_published", true)
         .order("id", { ascending: true });
 
@@ -150,7 +172,7 @@ export async function fetchVisaCountryBySlug(
       const supabase = await createClient();
       const { data, error } = await supabase
         .from("visa_countries")
-        .select("*")
+        .select(PUBLIC_VISA_COLUMNS)
         .eq("slug", slug)
         .eq("is_published", true)
         .maybeSingle();
@@ -168,14 +190,16 @@ export async function fetchVisaCountryBySlug(
 export async function fetchVehicles(filters?: {
   category?: string;
 }): Promise<Vehicle[]> {
-  let rows: Vehicle[] = SEED_VEHICLES;
+  let rows: Vehicle[] = SEED_VEHICLES.map(
+    ({ supplier_id: _omitted, ...publicFields }) => publicFields
+  );
 
   if (isSupabaseServerConfigured()) {
     try {
       const supabase = await createClient();
       const { data, error } = await supabase
         .from("vehicles")
-        .select("*")
+        .select(PUBLIC_VEHICLE_COLUMNS)
         .eq("is_published", true)
         .order("id", { ascending: true });
 
@@ -204,7 +228,7 @@ export async function fetchExperiences(filters?: {
       const supabase = await createClient();
       const { data, error } = await supabase
         .from("experiences")
-        .select("*")
+        .select(PUBLIC_EXPERIENCE_COLUMNS)
         .eq("is_published", true)
         .order("is_featured", { ascending: false })
         .order("id", { ascending: true });
@@ -236,7 +260,7 @@ export async function fetchTestimonials(): Promise<Testimonial[]> {
       const supabase = await createClient();
       const { data, error } = await supabase
         .from("testimonials")
-        .select("*")
+        .select(PUBLIC_TESTIMONIAL_COLUMNS)
         .eq("is_approved", true)
         .order("created_at", { ascending: false });
 
@@ -258,7 +282,7 @@ export async function fetchFaqs(category?: string): Promise<SiteFaq[]> {
       const supabase = await createClient();
       const { data, error } = await supabase
         .from("faqs")
-        .select("*")
+        .select(PUBLIC_FAQ_COLUMNS)
         .eq("is_published", true)
         .order("sort_order", { ascending: true });
 
@@ -286,7 +310,7 @@ export async function fetchFeaturedDestinations(): Promise<
       const supabase = await createClient();
       const { data, error } = await supabase
         .from("featured_destinations")
-        .select("*")
+        .select(PUBLIC_FEATURED_DESTINATION_COLUMNS)
         .eq("is_published", true)
         .order("sort_order", { ascending: true })
         .order("id", { ascending: true });

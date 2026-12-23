@@ -101,7 +101,7 @@ export interface Vehicle {
   rental_conditions: string;
   daily_rate_lkr: number;
   images: string[];
-  supplier_id: number | null;
+  supplier_id?: number | null;
   supplier_confirmed_available: boolean;
   is_published: boolean;
 }

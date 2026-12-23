@@ -1,8 +1,8 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { requireStaff } from "@/lib/supabase/require-staff";
 
-export async function GET() {
-  const auth = await requireStaff();
+export async function GET(request: NextRequest) {
+  const auth = await requireStaff(request);
   if (!auth.ok) return auth.response;
 
   const { supabase } = auth;

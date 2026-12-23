@@ -4,6 +4,7 @@ import { SectionHeading } from "@/components/common/SectionHeading";
 import { PopOutDestinationCard } from "@/components/common/PopOutDestinationCard";
 import { useFeaturedDestinationsQuery } from "@/hooks/queries/use-catalog";
 import { SEED_FEATURED_DESTINATIONS } from "@/data/featured-destinations";
+import { safeInternalHref } from "@/lib/validation/admin";
 import type { FeaturedDestination } from "@/types/domain";
 
 interface FeaturedDestinationsGridProps {
@@ -45,7 +46,7 @@ export function FeaturedDestinationsGrid({
             return (
               <div key={item.slug || item.id} className={`${spanClass} overflow-visible`}>
                 <PopOutDestinationCard
-                  href={item.href || "/sri-lanka-tours"}
+                  href={safeInternalHref(item.href, "/sri-lanka-tours")}
                   title={item.name}
                   badge={item.region}
                   subtitle={item.highlight}

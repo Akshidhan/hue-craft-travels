@@ -1,6 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+const STAFF_ROLES = new Set(["admin", "staff", "ticketing", "visa_agent"]);
+
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
     request,
@@ -43,14 +45,35 @@ export async function updateSession(request: NextRequest) {
   if (isAdminRoute && !isAdminLogin && !claims) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/admin/login";
-    loginUrl.searchParams.set("next", pathname);
+    loginUrl.search = "";
     return NextResponse.redirect(loginUrl);
   }
 
-  if (isAdminLogin && claims) {
-    const adminUrl = request.nextUrl.clone();
-    adminUrl.pathname = "/admin";
-    return NextResponse.redirect(adminUrl);
+  if (isAdminRoute && claims) {
+    const userId = typeof claims.sub === "string" ? claims.sub : null;
+    const { data: profile } = userId
+      ? await supabase
+          .from("profiles")
+          .select("role")
+          .eq("id", userId)
+          .maybeSingle()
+      : { data: null };
+
+    const isStaff = Boolean(profile && STAFF_ROLES.has(profile.role));
+
+    if (!isAdminLogin && !isStaff) {
+      const homeUrl = request.nextUrl.clone();
+      homeUrl.pathname = "/";
+      homeUrl.search = "";
+      return NextResponse.redirect(homeUrl);
+    }
+
+    if (isAdminLogin && isStaff) {
+      const adminUrl = request.nextUrl.clone();
+      adminUrl.pathname = "/admin";
+      adminUrl.search = "";
+      return NextResponse.redirect(adminUrl);
+    }
   }
 
   return supabaseResponse;

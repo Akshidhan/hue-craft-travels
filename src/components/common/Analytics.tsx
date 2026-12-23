@@ -3,8 +3,11 @@
 import Script from "next/script";
 import { useEffect, useState } from "react";
 
+const GA4_ID_PATTERN = /^G-[A-Z0-9]{4,20}$/i;
+
 export function Analytics() {
-  const gaId = process.env.NEXT_PUBLIC_GA_ID;
+  const rawGaId = process.env.NEXT_PUBLIC_GA_ID?.trim() || "";
+  const gaId = GA4_ID_PATTERN.test(rawGaId) ? rawGaId : "";
   const [allowed, setAllowed] = useState(false);
 
   useEffect(() => {
@@ -30,7 +33,7 @@ export function Analytics() {
   return (
     <>
       <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+        src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`}
         strategy="afterInteractive"
       />
       <Script id="ga4-init" strategy="afterInteractive">
@@ -38,7 +41,7 @@ export function Analytics() {
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', '${gaId}', { anonymize_ip: true });
+          gtag('config', ${JSON.stringify(gaId)}, { anonymize_ip: true });
         `}
       </Script>
     </>

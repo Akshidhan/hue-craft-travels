@@ -1,5 +1,6 @@
+import { randomUUID } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
-import { requireStaff } from "@/lib/supabase/require-staff";
+import { MANAGER_ROLES, requireStaff } from "@/lib/supabase/require-staff";
 import { processDestinationPopOutImage } from "@/lib/media/extract-subject";
 
 export const runtime = "nodejs";
@@ -12,33 +13,47 @@ const ALLOWED_TYPES = new Set([
   "image/avif",
 ]);
 
+const ALLOWED_FOLDERS = new Set([
+  "featured-destinations",
+  "visa-countries",
+  "uploads",
+]);
+
 const MAX_BYTES = 10 * 1024 * 1024; // 10 MB (matches media bucket limit)
 
 export async function POST(request: NextRequest) {
-  const auth = await requireStaff();
+  const auth = await requireStaff(request, { allowedRoles: MANAGER_ROLES });
   if (!auth.ok) return auth.response;
 
   try {
     const formData = await request.formData();
     const file = formData.get("file") as File | null;
-    const rawFolder = String(formData.get("folder") || "featured-destinations");
-    const folder = rawFolder.replace(/[^a-z0-9-_]/gi, "") || "featured-destinations";
+    const rawFolder = String(formData.get("folder") || "featured-destinations").trim();
+    const folder = ALLOWED_FOLDERS.has(rawFolder)
+      ? rawFolder
+      : "featured-destinations";
     const softBlurBg = String(formData.get("softBlurBg") ?? "true") !== "false";
 
     if (!file) {
-      return NextResponse.json({ error: "No image file provided." }, { status: 400 });
-    }
-
-    if (file.type && !ALLOWED_TYPES.has(file.type)) {
       return NextResponse.json(
-        { error: "Unsupported image format. Please upload JPG, PNG, WebP, or AVIF." },
+        { error: "No image file provided." },
         { status: 400 }
       );
     }
 
-    if (file.size > MAX_BYTES) {
+    if (file.type && !ALLOWED_TYPES.has(file.type)) {
       return NextResponse.json(
-        { error: "Image exceeds the 10 MB upload limit." },
+        {
+          error:
+            "Unsupported image format. Please upload JPG, PNG, WebP, or AVIF.",
+        },
+        { status: 400 }
+      );
+    }
+
+    if (file.size === 0 || file.size > MAX_BYTES) {
+      return NextResponse.json(
+        { error: "Image must be between 1 byte and 10 MB." },
         { status: 400 }
       );
     }
@@ -49,39 +64,27 @@ export async function POST(request: NextRequest) {
       model: "medium",
     });
 
-    const baseName = file.name
-      .replace(/\.[^.]+$/, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9-_]+/g, "-")
-      .replace(/^-+|-+$/g, "")
-      .slice(0, 48) || "destination";
-
-    const stamp = Date.now();
-    const bgPath = `${folder}/${stamp}-${baseName}-bg.webp`;
-    const subjectPath = `${folder}/${stamp}-${baseName}-subject.png`;
+    const assetId = randomUUID();
+    const bgPath = `${folder}/${assetId}-bg.webp`;
+    const subjectPath = `${folder}/${assetId}-subject.png`;
 
     const [bgUpload, subjectUpload] = await Promise.all([
       auth.supabase.storage.from("media").upload(bgPath, processed.bgBuffer, {
         contentType: processed.bgMimeType,
-        upsert: true,
+        upsert: false,
       }),
       auth.supabase.storage
         .from("media")
         .upload(subjectPath, processed.subjectBuffer, {
           contentType: processed.subjectMimeType,
-          upsert: true,
+          upsert: false,
         }),
     ]);
 
-    if (bgUpload.error) {
+    if (bgUpload.error || subjectUpload.error) {
+      console.error("[POST /api/admin/process-subject] Storage upload failed.");
       return NextResponse.json(
-        { error: `Background upload failed: ${bgUpload.error.message}` },
-        { status: 400 }
-      );
-    }
-    if (subjectUpload.error) {
-      return NextResponse.json(
-        { error: `Subject cutout upload failed: ${subjectUpload.error.message}` },
+        { error: "Unable to upload processed image layers." },
         { status: 400 }
       );
     }
@@ -103,10 +106,19 @@ export async function POST(request: NextRequest) {
       subjectCoverage: processed.subjectCoverage,
     });
   } catch (error) {
-    const message =
-      error instanceof Error
-        ? error.message
-        : "Failed to identify and extract subject from image.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    const isUserFacingSubjectError =
+      error instanceof Error &&
+      error.message.includes("Could not detect a clear foreground subject");
+    if (!isUserFacingSubjectError) {
+      console.error("[POST /api/admin/process-subject] Processing failed.");
+    }
+    return NextResponse.json(
+      {
+        error: isUserFacingSubjectError
+          ? error.message
+          : "Unable to process destination image.",
+      },
+      { status: isUserFacingSubjectError ? 422 : 500 }
+    );
   }
 }

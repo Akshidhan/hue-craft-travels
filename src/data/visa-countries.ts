@@ -221,7 +221,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     flag_code: "CN",
     overview:
       "Sri Lankan travellers visiting Mainland China for tourism (L visa), business (M visa), study (X visa), or family visits (Q/S visa) must complete the online COVA application and submit biometrics where required at the Embassy of the People's Republic of China in Colombo.",
-    official_website_url: "http://lk.china-embassy.gov.cn/eng/",
+    official_website_url: "https://lk.china-embassy.gov.cn/eng/",
     application_process: [
       { step: 1, title: "Online COVA Form Completion", description: "Complete the China Online Visa Application (COVA) accurately matching passport bio-data." },
       { step: 2, title: "Supporting Document Audit", description: "Prepare round-trip bookings, hotel confirmations or official Chinese invitation letter, and financial records." },

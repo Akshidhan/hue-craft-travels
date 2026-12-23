@@ -25,8 +25,23 @@ export const enquirySubmissionSchema = z.object({
   whatsapp: z.string().trim().max(40).optional().or(z.literal("")),
   nationality: z.string().trim().max(80).optional().or(z.literal("")),
   preferred_currency: z.enum(["USD", "LKR"]).optional().default("USD"),
-  source_page: z.string().trim().max(200).optional(),
-  details: z.record(z.string(), z.unknown()).default({}),
+  source_page: z
+    .string()
+    .trim()
+    .max(200)
+    .refine(
+      (val) => val === "" || (val.startsWith("/") && !val.startsWith("//")),
+      "Invalid source page"
+    )
+    .optional(),
+  details: z
+    .record(z.string().max(80), z.unknown())
+    .default({})
+    .refine((obj) => Object.keys(obj).length <= 30, "Too many detail fields")
+    .refine(
+      (obj) => JSON.stringify(obj).length <= 8192,
+      "Enquiry details exceed maximum allowed size"
+    ),
   // Anti-spam honeypot field — must stay empty for real visitors
   website: z.string().optional().default(""),
   // Retained as optional telemetry field without silently dropping fast autofill users
