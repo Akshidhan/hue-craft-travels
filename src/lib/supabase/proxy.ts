@@ -42,37 +42,49 @@ export async function updateSession(request: NextRequest) {
   const isAdminRoute = pathname.startsWith("/admin");
   const isAdminLogin = pathname === "/admin/login";
 
+  const redirectWithCookies = (url: URL) => {
+    const redirectResponse = NextResponse.redirect(url);
+    supabaseResponse.cookies.getAll().forEach((cookie) => {
+      redirectResponse.cookies.set(cookie);
+    });
+    return redirectResponse;
+  };
+
   if (isAdminRoute && !isAdminLogin && !claims) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/admin/login";
     loginUrl.search = "";
-    return NextResponse.redirect(loginUrl);
+    return redirectWithCookies(loginUrl);
   }
 
   if (isAdminRoute && claims) {
     const userId = typeof claims.sub === "string" ? claims.sub : null;
-    const { data: profile } = userId
+    const { data: profile, error: profileError } = userId
       ? await supabase
           .from("profiles")
           .select("role")
           .eq("id", userId)
           .maybeSingle()
-      : { data: null };
+      : { data: null, error: null };
+
+    if (profileError && process.env.NODE_ENV !== "production") {
+      console.error("[proxy] Failed to load staff profile:", profileError.message);
+    }
 
     const isStaff = Boolean(profile && STAFF_ROLES.has(profile.role));
 
     if (!isAdminLogin && !isStaff) {
-      const homeUrl = request.nextUrl.clone();
-      homeUrl.pathname = "/";
-      homeUrl.search = "";
-      return NextResponse.redirect(homeUrl);
+      const loginUrl = request.nextUrl.clone();
+      loginUrl.pathname = "/admin/login";
+      loginUrl.search = "?reason=unauthorized";
+      return redirectWithCookies(loginUrl);
     }
 
     if (isAdminLogin && isStaff) {
       const adminUrl = request.nextUrl.clone();
       adminUrl.pathname = "/admin";
       adminUrl.search = "";
-      return NextResponse.redirect(adminUrl);
+      return redirectWithCookies(adminUrl);
     }
   }
 

@@ -1,14 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Lock, LogIn } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { createClient } from "@/lib/supabase/client";
 
-export default function AdminLoginPage() {
-  const router = useRouter();
+const STAFF_ROLES = new Set(["admin", "staff", "ticketing", "visa_agent"]);
+
+function AdminLoginForm() {
+  const searchParams = useSearchParams();
+  const unauthorizedNotice = searchParams.get("reason") === "unauthorized";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -20,16 +23,40 @@ export default function AdminLoginPage() {
     setLoading(true);
     try {
       const supabase = createClient();
-      const { error: signInError } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
-      if (signInError) {
-        setError(signInError.message);
-      } else {
-        router.push("/admin");
-        router.refresh();
+      const { data: authData, error: signInError } =
+        await supabase.auth.signInWithPassword({
+          email,
+          password,
+        });
+      if (signInError || !authData.user) {
+        setError(signInError?.message || "Could not sign in.");
+        return;
       }
+
+      const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", authData.user.id)
+        .maybeSingle();
+
+      if (profileError) {
+        await supabase.auth.signOut();
+        setError(
+          `Signed in, but could not verify staff permissions (${profileError.message}).`
+        );
+        return;
+      }
+
+      if (!profile || !STAFF_ROLES.has(profile.role)) {
+        await supabase.auth.signOut();
+        setError(
+          `This account has role "${profile?.role ?? "none"}" and does not have staff portal access. Promote it to "admin" in public.profiles.`
+        );
+        return;
+      }
+
+      // Full navigation guarantees fresh Supabase cookies are sent cleanly to src/proxy.ts
+      window.location.assign("/admin");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not sign in.");
     } finally {
@@ -55,6 +82,14 @@ export default function AdminLoginPage() {
             quotations, customers, suppliers, and packages.
           </p>
         </div>
+
+        {unauthorizedNotice && !error && (
+          <p className="mt-5 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-xs font-medium text-amber-900">
+            Your current session does not have staff/admin access. Sign in with
+            an authorised staff account (role: admin, staff, ticketing, or
+            visa_agent).
+          </p>
+        )}
 
         <form onSubmit={handleLogin} className="mt-6 space-y-4">
           <div>
@@ -110,5 +145,13 @@ export default function AdminLoginPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function AdminLoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#0B3B2E]" />}>
+      <AdminLoginForm />
+    </Suspense>
   );
 }

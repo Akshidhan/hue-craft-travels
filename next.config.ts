@@ -11,7 +11,7 @@ const cspDirectives = [
   "img-src 'self' https://qdlhmbfxfzazlghpcind.supabase.co data: blob:",
   "font-src 'self'",
   "style-src 'self' 'unsafe-inline'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"} https://www.googletagmanager.com`,
   "connect-src 'self' https://qdlhmbfxfzazlghpcind.supabase.co wss://qdlhmbfxfzazlghpcind.supabase.co https://www.google-analytics.com https://region1.google-analytics.com",
   ...(isProd ? ["upgrade-insecure-requests"] : []),
 ].join("; ");
