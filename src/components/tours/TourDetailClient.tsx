@@ -15,18 +15,22 @@ import {
   ShieldCheck,
   X as XIcon,
 } from "lucide-react";
+import { PriceDisplay } from "@/components/common/PriceDisplay";
 import { QuickEnquiryModal } from "@/components/common/QuickEnquiryModal";
 import {
   HeroChoreography,
   SettleIn,
   StaggerGrid,
 } from "@/components/motion/MotionPrimitives";
-import { buildWhatsAppUrl, cn, formatCurrency } from "@/lib/utils";
+import { useCurrency } from "@/components/providers/CurrencyProvider";
+import { siteConfig } from "@/i18n/en";
+import { buildWhatsAppUrl, cn } from "@/lib/utils";
 import type { EnquiryType, TourPackage } from "@/types/domain";
 
 export function TourDetailClient({ tour }: { tour: TourPackage }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [openDay, setOpenDay] = useState<number>(1);
+  const { currency, formatPrice } = useCurrency();
 
   const enquiryType: EnquiryType =
     tour.tour_type === "international"
@@ -35,15 +39,16 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
         ? "tour_inbound"
         : "tour_domestic";
 
+  const formattedCurrent = formatPrice(tour.starting_price, tour.currency);
   const whatsappUrl = buildWhatsAppUrl(
-    `Hello Hue Craft, I'm interested in the package "${tour.title}" (${tour.duration_days}D/${tour.duration_nights}N, starting ${formatCurrency(tour.starting_price, tour.currency)}).`
+    `Hello ${siteConfig.brandName}, I'm interested in "${tour.title}" (${tour.duration_days}D/${tour.duration_nights}N, starting ${formattedCurrent}).`
   );
 
   return (
     <>
       {/* Hero Banner */}
       <HeroChoreography>
-        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
+        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#F7F5E9]">
           <div data-hero-bg className="absolute inset-0">
             <Image
               src={tour.images[0] || "/images/hero-sri-lanka.jpg"}
@@ -54,29 +59,29 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
               className="object-cover opacity-40"
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#082B21] via-[#0B3B2E]/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B3B2E] via-[#0B3B2E]/65 to-transparent" />
           <div className="section-container relative z-10">
             <div
               data-hero-support
-              className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#E0B764]"
+              className="flex flex-wrap items-center gap-2 text-[15px] font-medium text-[#E3B85C]"
             >
               <span>
                 {tour.tour_type === "international"
-                  ? "International Holiday"
+                  ? "Trip abroad"
                   : tour.tour_type === "inbound"
-                    ? "Sri Lanka Inbound Tour"
-                    : "Domestic Package (LKR)"}
+                    ? "Sri Lanka tour"
+                    : "Local tour"}
               </span>
               <span>·</span>
               <span className="inline-flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />{" "}
+                <MapPin className="h-4 w-4" aria-hidden="true" />{" "}
                 {tour.destination}
               </span>
             </div>
 
             <h1
               data-hero-lead
-              className="mt-3 max-w-4xl font-display text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl"
+              className="mt-3 max-w-4xl font-display text-[44px] font-normal leading-[1.06] sm:text-[60px] lg:text-[72px]"
             >
               {tour.title}
             </h1>
@@ -85,7 +90,7 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
               {tour.categories.map((cat) => (
                 <span
                   key={cat}
-                  className="rounded-full border border-[#FAF7F2]/25 bg-white/10 px-3.5 py-1 text-xs font-medium backdrop-blur-xs"
+                  className="rounded-full border border-[#F7F5E9]/25 bg-white/10 px-4 py-1.5 text-[14px] font-medium backdrop-blur-xs"
                 >
                   {cat}
                 </span>
@@ -102,33 +107,33 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
           <div className="space-y-10 lg:col-span-8">
             {/* Key Overview Cards */}
             <StaggerGrid className="grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-[#E3D9C8] bg-white p-5">
-                <Calendar className="h-5 w-5 text-[#C6973F]" aria-hidden="true" />
-                <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#4E5D57]">
-                  Duration &amp; Dates
+              <div className="rounded-2xl border border-[#C9D6CE] bg-white p-5">
+                <Calendar className="h-5 w-5 text-[#0B3B2E]" aria-hidden="true" />
+                <p className="mt-2.5 text-[14px] font-medium text-[#14231C]/70">
+                  Duration &amp; dates
                 </p>
-                <p className="mt-1 text-sm font-bold text-[#0B3B2E]">
-                  {tour.duration_days} Days / {tour.duration_nights} Nights
+                <p className="mt-1 text-[16px] font-bold text-[#0B3B2E]">
+                  {tour.duration_days} days / {tour.duration_nights} nights
                 </p>
-                <p className="mt-1 text-xs text-[#4E5D57]">
+                <p className="mt-1 text-[14px] text-[#14231C]/75">
                   {tour.travel_dates_info}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#E3D9C8] bg-white p-5">
-                <Hotel className="h-5 w-5 text-[#C6973F]" aria-hidden="true" />
-                <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#4E5D57]">
+              <div className="rounded-2xl border border-[#C9D6CE] bg-white p-5">
+                <Hotel className="h-5 w-5 text-[#0B3B2E]" aria-hidden="true" />
+                <p className="mt-2.5 text-[14px] font-medium text-[#14231C]/70">
                   Accommodation
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#17211E]">
+                <p className="mt-1 text-[14px] leading-relaxed text-[#14231C]">
                   {tour.accommodation_summary}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#E3D9C8] bg-white p-5">
-                <CarFront className="h-5 w-5 text-[#C6973F]" aria-hidden="true" />
-                <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#4E5D57]">
+              <div className="rounded-2xl border border-[#C9D6CE] bg-white p-5">
+                <CarFront className="h-5 w-5 text-[#0B3B2E]" aria-hidden="true" />
+                <p className="mt-2.5 text-[14px] font-medium text-[#14231C]/70">
                   Transport
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#17211E]">
+                <p className="mt-1 text-[14px] leading-relaxed text-[#14231C]">
                   {tour.transport_info}
                 </p>
               </div>
@@ -136,19 +141,19 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
 
             {/* Daily Itinerary Accordion */}
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C6973F]">
-                Day-by-Day Schedule
+              <p className="text-[14px] font-medium text-[#0B3B2E]">
+                Day-by-day route
               </p>
-              <h2 className="mt-1 font-display text-3xl font-semibold text-[#0B3B2E]">
-                Daily Itinerary
+              <h2 className="mt-1 font-display text-[34px] font-normal leading-[1.1] text-[#0B3B2E] sm:text-[44px]">
+                Daily <em className="italic">itinerary</em>
               </h2>
-              <div className="mt-5 space-y-3">
+              <div className="mt-6 space-y-3">
                 {tour.itinerary.map((item) => {
                   const isOpen = openDay === item.day;
                   return (
                     <div
                       key={item.day}
-                      className="overflow-hidden rounded-2xl border border-[#E3D9C8] bg-white"
+                      className="overflow-hidden rounded-2xl border border-[#C9D6CE] bg-white"
                     >
                       <button
                         type="button"
@@ -156,15 +161,15 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
                         className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
                       >
                         <div className="flex items-center gap-3.5">
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0B3B2E] text-xs font-bold text-[#E0B764]">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B3B2E] text-xs font-bold text-[#E3B85C]">
                             D{item.day}
                           </span>
                           <div>
-                            <h3 className="text-sm font-semibold text-[#0B3B2E] sm:text-base">
+                            <h3 className="font-sans text-[18px] font-bold text-[#0B3B2E]">
                               {item.title}
                             </h3>
                             {(item.overnight || item.meals) && (
-                              <p className="mt-0.5 text-xs text-[#4E5D57]">
+                              <p className="mt-0.5 text-[14px] text-[#14231C]/70">
                                 {item.overnight ? `Overnight: ${item.overnight}` : ""}
                                 {item.overnight && item.meals ? " · " : ""}
                                 {item.meals ? `Meals: ${item.meals}` : ""}
@@ -175,7 +180,7 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
                         <ChevronDown
                           aria-hidden="true"
                           className={cn(
-                            "h-5 w-5 shrink-0 text-[#4E5D57] transition-transform duration-200 ease-[var(--ease-out)]",
+                            "h-5 w-5 shrink-0 text-[#14231C]/70 transition-transform duration-200 ease-[var(--ease-out)]",
                             isOpen && "rotate-180 text-[#0B3B2E]"
                           )}
                         />
@@ -184,7 +189,7 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
                         <SettleIn
                           scale={1}
                           y={4}
-                          className="border-t border-[#F1EAE0] px-5 py-4 text-sm leading-relaxed text-[#4E5D57]"
+                          className="border-t border-[#DCE6DF] px-5 py-4 text-[16px] leading-relaxed text-[#14231C]/85"
                         >
                           {item.description}
                         </SettleIn>
@@ -197,27 +202,27 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
 
             {/* Included & Excluded Services */}
             <div className="grid gap-6 md:grid-cols-2">
-              <div className="rounded-2xl border border-[#E3D9C8] bg-white p-6">
-                <h3 className="font-display text-2xl font-semibold text-[#0B3B2E]">
-                  Included Services
+              <div className="rounded-2xl border border-[#C9D6CE] bg-white p-6">
+                <h3 className="font-sans text-[22px] font-bold text-[#0B3B2E]">
+                  What&apos;s included
                 </h3>
-                <ul className="mt-4 space-y-2.5 text-sm text-[#17211E]">
+                <ul className="mt-4 space-y-2.5 text-[15px] text-[#14231C]">
                   {tour.inclusions.map((inc) => (
                     <li key={inc} className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-[#0B3B2E]" />
                       <span>{inc}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="rounded-2xl border border-[#E3D9C8] bg-white p-6">
-                <h3 className="font-display text-2xl font-semibold text-[#0B3B2E]">
-                  Excluded Services
+              <div className="rounded-2xl border border-[#C9D6CE] bg-white p-6">
+                <h3 className="font-sans text-[22px] font-bold text-[#0B3B2E]">
+                  Not included
                 </h3>
-                <ul className="mt-4 space-y-2.5 text-sm text-[#4E5D57]">
+                <ul className="mt-4 space-y-2.5 text-[15px] text-[#14231C]/80">
                   {tour.exclusions.map((exc) => (
                     <li key={exc} className="flex items-start gap-2.5">
-                      <XIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#B45B3E]" />
+                      <XIcon className="mt-1 h-4 w-4 shrink-0 text-[#14231C]/60" />
                       <span>{exc}</span>
                     </li>
                   ))}
@@ -226,12 +231,12 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
             </div>
 
             {/* Terms & Conditions */}
-            <div className="rounded-2xl border border-[#E3D9C8] bg-[#F1EAE0]/70 p-6">
-              <div className="flex items-center gap-2 text-sm font-semibold text-[#0B3B2E]">
-                <ShieldCheck className="h-4 w-4 text-[#C6973F]" />
-                Package Terms &amp; Conditions
+            <div className="rounded-2xl border border-[#C9D6CE] bg-[#DCE6DF]/70 p-6">
+              <div className="flex items-center gap-2 text-[15px] font-bold text-[#0B3B2E]">
+                <ShieldCheck className="h-4 w-4 text-[#0B3B2E]" />
+                Package terms &amp; conditions
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-[#4E5D57]">
+              <p className="mt-2 text-[14px] leading-relaxed text-[#14231C]/80">
                 {tour.terms_conditions}
               </p>
             </div>
@@ -239,47 +244,51 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
 
           {/* Sticky Booking Card */}
           <aside className="lg:col-span-4">
-            <div className="sticky top-28 rounded-3xl border border-[#E3D9C8] bg-white p-6 shadow-lg sm:p-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6973F]">
-                Starting Package Rate
+            <div className="sticky top-28 rounded-3xl border border-[#C9D6CE] bg-white p-6 shadow-lg sm:p-7">
+              <p className="text-[14px] font-medium text-[#14231C]/70">
+                Starting from
               </p>
-              <p className="mt-1 font-display text-4xl font-semibold text-[#0B3B2E]">
-                {formatCurrency(tour.starting_price, tour.currency)}
+              <p className="mt-1">
+                <PriceDisplay
+                  amount={tour.starting_price}
+                  baseCurrency={tour.currency}
+                  className="font-sans text-[32px] font-bold text-[#0B3B2E]"
+                />
               </p>
-              <p className="mt-1 text-xs text-[#4E5D57]">
-                Per person indicative starting rate · 100% customisable
+              <p className="mt-1 text-[14px] text-[#14231C]/75">
+                Per person indicative rate · 100% customisable
               </p>
 
               <div className="mt-6 space-y-3">
                 <button
                   type="button"
                   onClick={() => setModalOpen(true)}
-                  className="press-feedback w-full rounded-full bg-[#0B3B2E] px-6 py-3.5 text-sm font-semibold text-[#FAF7F2] hover:bg-[#125442]"
+                  className="btn-special w-full"
                 >
-                  Book / Enquire About This Tour
+                  Enquire about this trip
                 </button>
                 <Link
                   href={`/customise-trip?ref=${encodeURIComponent(tour.title)}`}
-                  className="press-feedback flex w-full items-center justify-center gap-2 rounded-full border border-[#0B3B2E]/25 bg-[#FAF7F2] px-6 py-3 text-sm font-semibold text-[#0B3B2E] hover:border-[#0B3B2E]"
+                  className="btn-main w-full"
                 >
-                  <Compass className="h-4 w-4 text-[#C6973F]" aria-hidden="true" />
-                  Customise This Itinerary
+                  <Compass className="h-4 w-4 text-[#E3B85C]" aria-hidden="true" />
+                  Customise this route
                 </Link>
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="press-feedback flex w-full items-center justify-center gap-2 rounded-full border border-[#15803D]/35 px-6 py-3 text-sm font-semibold text-[#15803D] hover:bg-[#E6F0EC]"
+                  className="btn-quiet w-full"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   Discuss on WhatsApp
                 </a>
               </div>
 
-              <div className="mt-6 space-y-2 border-t border-[#F1EAE0] pt-5 text-xs text-[#4E5D57]">
-                <p>✓ Instant unique booking reference (`HC-YYYY-XXXX`)</p>
-                <p>✓ Flights, hotels &amp; visa support bundled on request</p>
-                <p>✓ Dedicated Sri Lanka travel specialist</p>
+              <div className="mt-6 space-y-2 border-t border-[#DCE6DF] pt-5 text-[14px] text-[#14231C]/80">
+                <p>✓ Instant reference number (`EW-YYYY-XXXX`)</p>
+                <p>✓ Flights, hotels &amp; visa help bundled on request</p>
+                <p>✓ One dedicated specialist in Colombo</p>
               </div>
             </div>
           </aside>
@@ -292,12 +301,12 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
         enquiryType={enquiryType}
         subjectTitle={tour.title}
         sourcePage={`/tours/${tour.slug}`}
-        defaultCurrency={tour.currency}
+        defaultCurrency={currency}
         extraDetails={{
           package_slug: tour.slug,
           destination: tour.destination,
           duration: `${tour.duration_days}D/${tour.duration_nights}N`,
-          starting_price: `${tour.currency} ${tour.starting_price}`,
+          starting_price: formattedCurrent,
         }}
       />
     </>

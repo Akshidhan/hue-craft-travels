@@ -120,15 +120,15 @@ export function SubjectPopUploader({
   }
 
   return (
-    <div className="grid gap-6 rounded-2xl border border-[#E3D9C8] bg-[#FAF7F2] p-5 lg:grid-cols-12">
+    <div className="grid gap-6 rounded-2xl border border-[#C9D6CE] bg-[#F7F5E9] p-5 lg:grid-cols-12">
       {/* Controls */}
       <div className="space-y-4 lg:col-span-7">
         <div>
-          <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#73531C]">
-            <Sparkles className="h-3.5 w-3.5 text-[#C6973F]" aria-hidden="true" />
+          <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B3B2E]">
+            <Sparkles className="h-3.5 w-3.5 text-[#0B3B2E]" aria-hidden="true" />
             Automated Subject Identification &amp; Cutout Pipeline
           </p>
-          <p className="mt-1 text-xs leading-relaxed text-[#4E5D57]">
+          <p className="mt-1 text-xs leading-relaxed text-[#14231C]/75">
             Upload any destination photograph. Our backend processor identifies
             the primary landmark or wildlife subject, isolates it into a
             transparent PNG, trims bounds for vertical overflow, and uploads
@@ -136,23 +136,23 @@ export function SubjectPopUploader({
           </p>
         </div>
 
-        <label className="flex items-center gap-2 text-xs text-[#17211E]">
+        <label className="flex items-center gap-2 text-xs text-[#14231C]">
           <input
             type="checkbox"
             checked={softBlurBg}
             onChange={(e) => setSoftBlurBg(e.target.checked)}
-            className="h-4 w-4 rounded border-[#8D8679] accent-[#0B3B2E]"
+            className="h-4 w-4 rounded border-[#C9D6CE] accent-[#0B3B2E]"
           />
           Apply gentle depth-of-field softening to background plate (enhances 3D
           pop-out separation)
         </label>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <label className="press-feedback inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[#0B3B2E] px-5 py-2.5 text-xs font-semibold text-[#FAF7F2] hover:bg-[#125442]">
+          <label className="press-feedback inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[#0B3B2E] px-5 py-2.5 text-xs font-semibold text-[#F7F5E9] hover:bg-[#125442]">
             {processing ? (
-              <Loader2 className="h-4 w-4 animate-spin text-[#E0B764]" />
+              <Loader2 className="h-4 w-4 animate-spin text-[#E3B85C]" />
             ) : (
-              <Sparkles className="h-4 w-4 text-[#E0B764]" />
+              <Sparkles className="h-4 w-4 text-[#E3B85C]" />
             )}
             {processing
               ? "Identifying subject & extracting cutout..."
@@ -166,7 +166,7 @@ export function SubjectPopUploader({
             />
           </label>
 
-          <label className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#E3D9C8] bg-white px-3.5 py-2 text-[11px] font-semibold text-[#4E5D57] hover:border-[#0B3B2E] hover:text-[#0B3B2E]">
+          <label className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#C9D6CE] bg-white px-3.5 py-2 text-[11px] font-semibold text-[#14231C]/80 hover:border-[#0B3B2E] hover:text-[#0B3B2E]">
             <Upload className="h-3.5 w-3.5" />
             Override BG
             <input
@@ -178,7 +178,7 @@ export function SubjectPopUploader({
             />
           </label>
 
-          <label className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#E3D9C8] bg-white px-3.5 py-2 text-[11px] font-semibold text-[#4E5D57] hover:border-[#0B3B2E] hover:text-[#0B3B2E]">
+          <label className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#C9D6CE] bg-white px-3.5 py-2 text-[11px] font-semibold text-[#14231C]/80 hover:border-[#0B3B2E] hover:text-[#0B3B2E]">
             <Upload className="h-3.5 w-3.5" />
             Override Subject PNG
             <input
@@ -201,7 +201,7 @@ export function SubjectPopUploader({
         )}
 
         {meta && (
-          <p className="tabular-nums text-[11px] font-medium text-emerald-800">
+          <p className="tabular-nums text-[11px] font-medium text-[#0B3B2E]">
             Extracted subject ready
             {meta.width && meta.height ? ` (${meta.width}×${meta.height}px)` : ""}
             {typeof meta.subjectCoverage === "number"
@@ -212,11 +212,11 @@ export function SubjectPopUploader({
 
         {/* Layer thumbnails */}
         <div className="grid grid-cols-2 gap-3 pt-1">
-          <div className="rounded-xl border border-[#E3D9C8] bg-white p-2.5">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#4E5D57]">
+          <div className="rounded-xl border border-[#C9D6CE] bg-white p-2.5">
+            <p className="text-xs font-semibold text-[#14231C]/75">
               1. Background Plate
             </p>
-            <div className="mt-1.5 relative h-24 w-full overflow-hidden rounded-lg bg-[#082B21]">
+            <div className="mt-1.5 relative h-24 w-full overflow-hidden rounded-lg bg-[#0B3B2E]">
               {bgImageUrl ? (
                 <img
                   src={bgImageUrl}
@@ -224,15 +224,15 @@ export function SubjectPopUploader({
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex h-full items-center justify-center text-[11px] text-[#FAF7F2]/60">
+                <div className="flex h-full items-center justify-center text-[11px] text-[#F7F5E9]/70">
                   No background yet
                 </div>
               )}
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#E3D9C8] bg-white p-2.5">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-[#4E5D57]">
+          <div className="rounded-xl border border-[#C9D6CE] bg-white p-2.5">
+            <p className="text-xs font-semibold text-[#14231C]/75">
               2. Isolated Subject Cutout
             </p>
             <div
@@ -251,7 +251,7 @@ export function SubjectPopUploader({
                   className="max-h-full max-w-full object-contain"
                 />
               ) : (
-                <div className="flex h-full items-center justify-center text-[11px] text-[#4E5D57]">
+                <div className="flex h-full items-center justify-center text-[11px] text-[#14231C]/70">
                   Auto-extracted on upload
                 </div>
               )}
@@ -262,7 +262,7 @@ export function SubjectPopUploader({
 
       {/* Live Homepage Pop-Out Card Preview */}
       <div className="flex flex-col justify-between lg:col-span-5">
-        <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#0B3B2E]">
+        <p className="mb-2 text-xs font-semibold text-[#0B3B2E]">
           Live Homepage Pop-Out Preview
         </p>
         <div className="mx-auto w-full max-w-[300px]">

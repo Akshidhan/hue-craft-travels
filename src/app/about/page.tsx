@@ -20,19 +20,19 @@ import { siteConfig } from "@/i18n/en";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About Us",
+  title: "About us",
   description:
-    "Meet Hue Craft Travels & Tourism in Colombo, Sri Lanka — specialists in Sri Lanka inbound journeys, global holidays, 22-country visa support & private fleets.",
+    "Meet elsewhere Travels & Tours in Colombo, Sri Lanka — specialists in private Sri Lanka tours, trips abroad, 22-country visa help & private vehicles.",
   path: "/about",
   image: "/images/sri-lanka-culture.jpg",
-  imageAlt: "Hue Craft Travels & Tourism Sri Lanka heritage",
+  imageAlt: "elsewhere Travels & Tours Sri Lanka heritage",
 });
 
 export default function AboutPage() {
   return (
     <SiteShell>
       <HeroChoreography>
-        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
+        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#F7F5E9]">
           <div data-hero-bg className="absolute inset-0">
             <Image
               src="/images/sri-lanka-culture.jpg"
@@ -47,24 +47,24 @@ export default function AboutPage() {
             <Breadcrumbs
               items={[
                 { label: "Home", href: "/" },
-                { label: "About Us", href: "/about" },
+                { label: "About us", href: "/about" },
               ]}
             />
             <p
               data-hero-support
-              className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]"
+              className="text-[15px] font-medium text-[#E3B85C]"
             >
-              Our Brand &amp; Vision
+              Our story &amp; craft
             </p>
             <h1
               data-hero-lead
-              className="mt-3 font-display text-4xl font-semibold sm:text-5xl lg:text-6xl"
+              className="mt-2 font-display text-[44px] font-normal leading-[1.04] sm:text-[64px] lg:text-[76px]"
             >
               {siteConfig.brandName}
             </h1>
             <p
               data-hero-support
-              className="mt-3 font-display text-2xl italic text-[#E0B764]"
+              className="mt-3 font-display text-2xl font-normal italic text-[#E3B85C] sm:text-3xl"
             >
               &ldquo;{siteConfig.tagline}&rdquo;
             </p>
@@ -72,31 +72,27 @@ export default function AboutPage() {
         </section>
       </HeroChoreography>
 
-      <section className="section-container space-y-16 py-16">
+      <section className="section-container space-y-16 py-20">
         <ScrollReveal className="grid items-center gap-12 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C6973F]">
-              Who We Are
-            </p>
-            <h2 className="font-display text-4xl font-semibold text-[#0B3B2E]">
-              A Complete Travel Service Platform — Not an Ordinary Agency
+            <p className="text-[14px] font-medium text-[#0B3B2E]">Who we are</p>
+            <h2 className="font-display text-[34px] font-normal leading-[1.08] text-[#0B3B2E] sm:text-[44px] lg:text-[52px]">
+              One Colombo team for journeys{" "}
+              <em className="italic">everywhere</em>
             </h2>
-            <p className="text-sm leading-relaxed text-[#4E5D57] sm:text-base">
-              Founded in Sri Lanka, <strong>{siteConfig.brandName}</strong> was
-              created with a clear purpose: to unite international standards of
-              service with genuine Sri Lankan warmth, reliability, and insider
-              access.
+            <p className="text-[17px] leading-relaxed text-[#14231C]/85">
+              Founded in Sri Lanka, <strong>{siteConfig.brandName}</strong>{" "}
+              brings together international travel standards with genuine Sri
+              Lankan warmth, clear pricing, and local insider access.
             </p>
-            <p className="text-sm leading-relaxed text-[#4E5D57] sm:text-base">
-              We serve two interconnected worlds with equal care — guiding Sri
-              Lankan residents seamlessly across global destinations (with visa
-              documentation support, flight ticketing, and curated holidays)
-              while welcoming foreign visitors to experience the authentic
-              culture, wilderness, tea country, and rural communities of Sri
+            <p className="text-[17px] leading-relaxed text-[#14231C]/85">
+              We guide Sri Lankan travellers across global destinations — with
+              visa checklists, flight ticketing, and curated holidays — while
+              welcoming visitors from around the world to meet the real Sri
               Lanka.
             </p>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-[#E3D9C8] bg-[#0B3B2E] shadow-lg lg:col-span-6">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-[#C9D6CE] bg-[#0B3B2E] shadow-lg lg:col-span-6">
             <Image
               src="/images/sri-lanka-tea.jpg"
               alt="Misty emerald Ceylon tea estates in Sri Lanka's central highlands"
@@ -111,36 +107,36 @@ export default function AboutPage() {
           {[
             {
               icon: Globe2,
-              title: "Dual Expertise",
-              text: "Dedicated Sri Lanka Inbound, Sri Lanka Domestic (LKR), and Global Outbound specialists.",
+              title: "Dual expertise",
+              text: "Dedicated Sri Lanka inbound, local island breaks, and international outbound specialists.",
             },
             {
               icon: ShieldCheck,
-              title: "Ethical & Compliant",
-              text: "Honest visa guidance anchored in official embassy sources and supplier-confirmed fleet commitments.",
+              title: "Honest & compliant",
+              text: "Clear visa checklists anchored in official embassy sources and supplier-confirmed vehicles.",
             },
             {
               icon: HeartHandshake,
-              title: "Community First",
-              text: "Through Discover Sri Lanka Differently, we channel tourism revenue directly into rural Sri Lankan families.",
+              title: "Community first",
+              text: "Small local experiences that channel tourism income directly into Sri Lankan village families.",
             },
             {
               icon: Compass,
-              title: "Built to Grow With You",
-              text: "Modern booking management with personal human care — engineered for international scale.",
+              title: "Personal care",
+              text: "One dedicated specialist stays with you on WhatsApp from first idea to flight home.",
             },
           ].map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className="rounded-2xl border border-[#E3D9C8] bg-white p-6"
+                className="rounded-2xl border border-[#C9D6CE] bg-white p-6"
               >
-                <Icon className="h-6 w-6 text-[#C6973F]" aria-hidden="true" />
-                <h3 className="mt-4 font-display text-2xl font-semibold text-[#0B3B2E]">
+                <Icon className="h-6 w-6 text-[#0B3B2E]" aria-hidden="true" />
+                <h3 className="mt-4 font-sans text-[22px] font-bold text-[#0B3B2E]">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#4E5D57]">
+                <p className="mt-2 text-[15px] leading-relaxed text-[#14231C]/80">
                   {item.text}
                 </p>
               </div>
@@ -148,20 +144,17 @@ export default function AboutPage() {
           })}
         </StaggerGrid>
 
-        <ScrollReveal className="flex flex-col items-center justify-between gap-6 rounded-3xl bg-[#0B3B2E] p-8 text-[#FAF7F2] sm:flex-row sm:p-10">
+        <ScrollReveal className="flex flex-col items-center justify-between gap-6 rounded-3xl bg-[#0B3B2E] p-8 text-[#F7F5E9] sm:flex-row sm:p-12">
           <div>
-            <h2 className="font-display text-3xl font-semibold">
-              Ready to Craft Your Next Journey?
+            <h2 className="font-display text-[34px] font-normal leading-[1.08] sm:text-[44px]">
+              So, <em className="italic text-[#E3B85C]">where else?</em>
             </h2>
-            <p className="mt-1 text-sm text-[#FAF7F2]/80">
-              Speak directly with our Colombo travel specialists today.
+            <p className="mt-2 text-[17px] text-[#F7F5E9]/85">
+              Tell us your idea and our Colombo team will plan the rest.
             </p>
           </div>
-          <Link
-            href="/customise-trip"
-            className="press-feedback inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-[#C6973F] px-6 py-3.5 text-sm font-bold text-[#0B3B2E] hover:bg-[#d8aa50]"
-          >
-            Plan My Trip <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <Link href="/customise-trip" className="btn-special shrink-0">
+            Plan my trip <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </ScrollReveal>
       </section>

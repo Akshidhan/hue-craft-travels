@@ -28,6 +28,7 @@ export const SEED_VEHICLES: Vehicle[] = [
     driver_options: ["With English-Speaking Tourist Driver", "Chauffeur-Driven (Point-to-Point)", "Self-Drive (Subject to Licence Verification)"],
     rental_conditions:
       "Includes 100 km/day allowance on daily charters; excess mileage billed transparently per km. Highway tolls and parking billed at actuals unless included in a package quote.",
+    daily_rate_usd: 65,
     daily_rate_lkr: 19500,
     images: ["/images/vehicle-fleet.jpg"],
     supplier_id: 1,
@@ -45,6 +46,7 @@ export const SEED_VEHICLES: Vehicle[] = [
     driver_options: ["With SLTDA Chauffeur Guide", "Chauffeur-Driven Only"],
     rental_conditions:
       "Ideal for Sri Lanka hill-country estates, wildlife park approaches, and executive business travel. Chauffeur accommodation arranged separately or included in multi-day tour quotes.",
+    daily_rate_usd: 147,
     daily_rate_lkr: 44000,
     images: ["/images/vehicle-fleet.jpg"],
     supplier_id: 1,
@@ -62,6 +64,7 @@ export const SEED_VEHICLES: Vehicle[] = [
     driver_options: ["With Experienced Tourist Driver", "Chauffeur-Driven Multi-Day"],
     rental_conditions:
       "Popular choice for families and small groups exploring Colombo, Kandy, Ella, and the South Coast. Confirmed directly with vetted fleet partners.",
+    daily_rate_usd: 88,
     daily_rate_lkr: 26500,
     images: ["/images/vehicle-fleet.jpg"],
     supplier_id: 2,
@@ -79,6 +82,7 @@ export const SEED_VEHICLES: Vehicle[] = [
     driver_options: ["With English-Speaking Chauffeur Guide", "With Dedicated Driver"],
     rental_conditions:
       "Sri Lanka's benchmark touring vehicle for families and international small groups. Strict safety inspection before every departure.",
+    daily_rate_usd: 103,
     daily_rate_lkr: 31000,
     images: ["/images/vehicle-fleet.jpg"],
     supplier_id: 2,
@@ -96,6 +100,7 @@ export const SEED_VEHICLES: Vehicle[] = [
     driver_options: ["Driver + Helper Team", "With Licensed National Guide"],
     rental_conditions:
       "Tailored for corporate outings, school holiday groups, wedding parties, and international group series. Advance confirmation required.",
+    daily_rate_usd: 180,
     daily_rate_lkr: 54000,
     images: ["/images/vehicle-fleet.jpg"],
     supplier_id: 2,
@@ -113,6 +118,7 @@ export const SEED_VEHICLES: Vehicle[] = [
     driver_options: ["Uniformed VIP Chauffeur Only"],
     rental_conditions:
       "Designed for luxury honeymoons, diplomatic delegations, and C-suite arrivals. Availability is strictly confirmed with our luxury fleet partner upon enquiry.",
+    daily_rate_usd: 260,
     daily_rate_lkr: 78000,
     images: ["/images/vehicle-fleet.jpg"],
     supplier_id: 1,
@@ -130,6 +136,7 @@ export const SEED_VEHICLES: Vehicle[] = [
     driver_options: ["Dedicated 24/7 Airport Chauffeur"],
     rental_conditions:
       "Fixed transparent rates from Bandaranaike International Airport (CMB) to Colombo, Negombo, Kandy, Galle, Sigiriya, and Ella with live flight-delay monitoring.",
+    daily_rate_usd: 48,
     daily_rate_lkr: 14500,
     images: ["/images/vehicle-fleet.jpg"],
     supplier_id: 1,
@@ -388,7 +395,7 @@ export const SEED_TESTIMONIALS: Testimonial[] = [
     trip_type: "10-Day Luxury Sri Lanka Honeymoon",
     rating: 5,
     quote:
-      "Hue Craft designed the most extraordinary honeymoon across Sigiriya, Hatton tea estates, and Galle. Every boutique stay, train ticket, and our wonderful chauffeur-guide ran like clockwork.",
+      "elsewhere designed the most extraordinary honeymoon across Sigiriya, Hatton tea estates, and Galle. Every boutique stay, train ticket, and our wonderful chauffeur-guide ran like clockwork.",
     is_approved: true,
   },
   {
@@ -398,7 +405,7 @@ export const SEED_TESTIMONIALS: Testimonial[] = [
     trip_type: "Japan Family Holiday & Visa Guidance",
     rating: 5,
     quote:
-      "From auditing our Japan visa checklist to booking flights, Shinkansen passes, and Tokyo–Kyoto hotels, the Hue Craft team took all the stress out of our first family trip to Japan.",
+      "From auditing our Japan visa checklist to booking flights, Shinkansen passes, and Tokyo–Kyoto hotels, the elsewhere team took all the stress out of our first family trip to Japan.",
     is_approved: true,
   },
   {
@@ -418,7 +425,7 @@ export const SEED_TESTIMONIALS: Testimonial[] = [
     trip_type: "Corporate Outing & KDH Fleet Charter",
     rating: 5,
     quote:
-      "We booked our 40-person corporate retreat to Sigiriya and two KDH vans with Hue Craft. Transparent LKR pricing, punctual vehicles, and instant WhatsApp coordination throughout.",
+      "We booked our 40-person corporate retreat to Sigiriya and two KDH vans with elsewhere. Transparent pricing, punctual vehicles, and instant WhatsApp coordination throughout.",
     is_approved: true,
   },
 ];
@@ -427,16 +434,16 @@ export const SEED_FAQS: SiteFaq[] = [
   {
     id: 1,
     category: "General",
-    question: "Can Hue Craft Travels & Tourism handle flights, visas, hotels, and tours together?",
+    question: "Can elsewhere Travels & Tours handle flights, visas, hotels, and tours together?",
     answer:
-      "Yes. Hue Craft is built as a complete one-company travel platform. Whether you are a Sri Lankan resident planning an international holiday or an overseas visitor exploring Sri Lanka, one dedicated travel specialist coordinates your flights, visa documentation guidance, hotels, transfers, and bespoke itinerary.",
+      "Yes. elsewhere is built as a complete one-company travel platform. Whether you are a Sri Lankan resident planning an international holiday or an overseas visitor exploring Sri Lanka, one dedicated travel specialist coordinates your flights, visa documentation guidance, hotels, transfers, and bespoke itinerary.",
     sort_order: 1,
     is_published: true,
   },
   {
     id: 2,
     category: "Visa Services",
-    question: "Does Hue Craft Travels & Tourism guarantee visa approval?",
+    question: "Does elsewhere Travels & Tours guarantee visa approval?",
     answer:
       "No. In strict adherence to international immigration law, no travel agency can guarantee visa approval. All final visa decisions rest exclusively with the respective embassy, consulate, or immigration authority. Our role is to maximise your application's clarity, completeness, and accuracy within legally permitted and authorised scopes.",
     sort_order: 2,
@@ -454,9 +461,9 @@ export const SEED_FAQS: SiteFaq[] = [
   {
     id: 4,
     category: "Domestic Tours",
-    question: "Are domestic Sri Lanka tours available in LKR for local families and corporate teams?",
+    question: "Can I view domestic Sri Lanka tour prices in LKR or USD?",
     answer:
-      "Yes! Our Domestic Tourism section features curated family, honeymoon, weekend, senior citizen, adventure, and corporate outing packages priced transparently in Sri Lankan Rupees (LKR), with both private and group departure options.",
+      "Yes! Use the USD | LKR currency switcher in the top navigation bar at any time to view live-converted Sri Lankan Rupee (LKR) or US Dollar (USD) pricing across all domestic, Sri Lanka inbound, international tour, and vehicle rental listings.",
     sort_order: 4,
     is_published: true,
   },
@@ -474,7 +481,7 @@ export const SEED_FAQS: SiteFaq[] = [
     category: "Bookings",
     question: "How do I track my enquiry or customised trip request?",
     answer:
-      "Immediately after submitting any enquiry form on our website, our central management system generates a unique booking reference (for example, HC-2026-1001) and routes your request to our specialist desk for a personalised itinerary and quotation.",
+      "Immediately after submitting any enquiry form on our website, our central management system generates a unique booking reference (for example, EW-2026-1001) and routes your request to our specialist desk for a personalised itinerary and quotation.",
     sort_order: 6,
     is_published: true,
   },

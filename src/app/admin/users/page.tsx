@@ -322,13 +322,13 @@ export default function AdminUsersPage() {
               label: "Email Verified",
               value: stats.verified,
               icon: CheckCircle2,
-              accent: "text-emerald-700",
+              accent: "text-[#0B3B2E]",
             },
             {
               label: "Unverified Emails",
               value: stats.unverified,
               icon: Clock,
-              accent: stats.unverified > 0 ? "text-amber-700" : "text-[#4E5D57]",
+              accent: stats.unverified > 0 ? "text-amber-700" : "text-[#14231C]/70",
             },
             {
               label: "Authorised Staff",
@@ -341,17 +341,17 @@ export default function AdminUsersPage() {
             return (
               <div
                 key={kpi.label}
-                className="rounded-2xl border border-[#E3D9C8] bg-white p-5 shadow-xs"
+                className="rounded-2xl border border-[#C9D6CE] bg-white p-5 shadow-xs"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#4E5D57]">
+                  <span className="text-xs font-semibold text-[#14231C]/75">
                     {kpi.label}
                   </span>
-                  <Icon className="h-5 w-5 text-[#C6973F]" />
+                  <Icon className="h-5 w-5 text-[#0B3B2E]" />
                 </div>
                 <p
                   className={cn(
-                    "mt-3 font-display text-4xl font-semibold",
+                    "mt-3 font-sans text-3xl font-bold tabular-nums",
                     kpi.accent
                   )}
                 >
@@ -377,32 +377,32 @@ export default function AdminUsersPage() {
           {/* Create New User Account Form */}
           <form
             onSubmit={handleCreateUser}
-            className="h-fit space-y-4 rounded-2xl border border-[#E3D9C8] bg-white p-6 lg:col-span-4"
+            className="h-fit space-y-4 rounded-2xl border border-[#C9D6CE] bg-white p-6 lg:col-span-4"
           >
             <div>
-              <h2 className="font-display text-2xl font-semibold text-[#0B3B2E]">
+              <h2 className="font-sans text-lg font-bold text-[#0B3B2E]">
                 Create User Account
               </h2>
-              <p className="mt-1 text-xs text-[#4E5D57]">
+              <p className="mt-1 text-xs text-[#14231C]/70">
                 Create a ready-to-use login directly from the admin panel without
                 opening Supabase.
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#17211E]">
+              <label className="block text-xs font-semibold text-[#14231C]">
                 Full Name
               </label>
               <input
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Nimal Perera"
-                className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs outline-none focus:border-[#0B3B2E]"
+                className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C] outline-none focus:border-[#0B3B2E]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#17211E]">
+              <label className="block text-xs font-semibold text-[#14231C]">
                 Email Address *
               </label>
               <input
@@ -411,13 +411,13 @@ export default function AdminUsersPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="staff@huecrafttravels.com"
-                className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs outline-none focus:border-[#0B3B2E]"
+                className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C] outline-none focus:border-[#0B3B2E]"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between">
-                <label className="block text-xs font-semibold text-[#17211E]">
+                <label className="block text-xs font-semibold text-[#14231C]">
                   Password *
                 </label>
                 <div className="flex items-center gap-2">
@@ -425,11 +425,11 @@ export default function AdminUsersPage() {
                     <button
                       type="button"
                       onClick={handleCopyPassword}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0B3B2E] hover:text-[#C6973F]"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0B3B2E] hover:underline"
                     >
                       {copiedPassword ? (
                         <>
-                          <Check className="h-3 w-3 text-emerald-700" />
+                          <Check className="h-3 w-3 text-[#0B3B2E]" />
                           Copied
                         </>
                       ) : (
@@ -443,7 +443,7 @@ export default function AdminUsersPage() {
                   <button
                     type="button"
                     onClick={handleGeneratePassword}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0B3B2E] hover:text-[#C6973F]"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0B3B2E] hover:underline"
                   >
                     <RefreshCw className="h-3 w-3" />
                     Generate
@@ -458,13 +458,13 @@ export default function AdminUsersPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Min 12 chars (letters & numbers)"
-                  className="w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] py-2 pl-3 pr-9 text-xs font-mono outline-none focus:border-[#0B3B2E]"
+                  className="w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] py-2 pl-3 pr-9 text-xs font-mono text-[#14231C] outline-none focus:border-[#0B3B2E]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#4E5D57] hover:text-[#0B3B2E]"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#14231C]/65 hover:text-[#0B3B2E]"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -473,19 +473,19 @@ export default function AdminUsersPage() {
                   )}
                 </button>
               </div>
-              <p className="mt-1 text-[11px] text-[#4E5D57]">
+              <p className="mt-1 text-[11px] text-[#14231C]/70">
                 Must be at least 12 characters with both letters and numbers.
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#17211E]">
+              <label className="block text-xs font-semibold text-[#14231C]">
                 Account Role *
               </label>
               <select
                 value={role}
                 onChange={(e) => setRole(e.target.value as UserRole)}
-                className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs outline-none focus:border-[#0B3B2E]"
+                className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C] outline-none focus:border-[#0B3B2E]"
               >
                 {ROLE_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -493,21 +493,21 @@ export default function AdminUsersPage() {
                   </option>
                 ))}
               </select>
-              <p className="mt-1 text-[11px] text-[#4E5D57]">{selectedRoleHint}</p>
+              <p className="mt-1 text-[11px] text-[#14231C]/70">{selectedRoleHint}</p>
             </div>
 
-            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] p-3">
+            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] p-3">
               <input
                 type="checkbox"
                 checked={autoVerifyEmail}
                 onChange={(e) => setAutoVerifyEmail(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-[#C6973F] accent-[#0B3B2E]"
+                className="mt-0.5 h-4 w-4 rounded border-[#C9D6CE] accent-[#0B3B2E]"
               />
               <span className="text-xs">
                 <span className="block font-semibold text-[#0B3B2E]">
                   Automatically verify email
                 </span>
-                <span className="mt-0.5 block text-[11px] text-[#4E5D57]">
+                <span className="mt-0.5 block text-[11px] text-[#14231C]/70">
                   {autoVerifyEmail
                     ? "Account is immediately marked Verified and ready to sign in right away."
                     : "Account will be created as Unverified until you click Verify Email."}
@@ -520,7 +520,7 @@ export default function AdminUsersPage() {
                 className={cn(
                   "rounded-xl px-3.5 py-2.5 text-xs font-medium",
                   formNotice.type === "success"
-                    ? "border border-emerald-200 bg-emerald-50 text-emerald-800"
+                    ? "border border-[#C9D6CE] bg-[#DCE6DF]/65 text-[#0B3B2E]"
                     : "border border-red-200 bg-red-50 text-red-700"
                 )}
               >
@@ -533,7 +533,7 @@ export default function AdminUsersPage() {
               disabled={create.isPending}
               className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0B3B2E] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#125442] disabled:opacity-60"
             >
-              <UserPlus className="h-4 w-4 text-[#C6973F]" />
+              <UserPlus className="h-4 w-4 text-[#E3B85C]" />
               {create.isPending ? "Creating Account..." : "Create User Account"}
             </button>
           </form>
@@ -541,20 +541,20 @@ export default function AdminUsersPage() {
           {/* All User Accounts Directory */}
           <div className="space-y-4 lg:col-span-8">
             {/* Filters */}
-            <div className="grid gap-3 rounded-2xl border border-[#E3D9C8] bg-white p-4 sm:grid-cols-3">
+            <div className="grid gap-3 rounded-2xl border border-[#C9D6CE] bg-white p-4 sm:grid-cols-3">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4E5D57]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#14231C]/60" />
                 <input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search name or email..."
-                  className="w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] py-2 pl-9 pr-3 text-xs outline-none focus:border-[#0B3B2E]"
+                  className="w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] py-2 pl-9 pr-3 text-xs text-[#14231C] outline-none focus:border-[#0B3B2E]"
                 />
               </div>
               <select
                 value={roleFilter}
                 onChange={(e) => setRoleFilter(e.target.value)}
-                className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs outline-none focus:border-[#0B3B2E]"
+                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C] outline-none focus:border-[#0B3B2E]"
               >
                 <option value="all">All Roles</option>
                 {ROLE_OPTIONS.map((opt) => (
@@ -566,7 +566,7 @@ export default function AdminUsersPage() {
               <select
                 value={verifiedFilter}
                 onChange={(e) => setVerifiedFilter(e.target.value)}
-                className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs outline-none focus:border-[#0B3B2E]"
+                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C] outline-none focus:border-[#0B3B2E]"
               >
                 <option value="all">All Email Statuses</option>
                 <option value="verified">Email Verified</option>
@@ -579,7 +579,7 @@ export default function AdminUsersPage() {
                 className={cn(
                   "rounded-xl px-4 py-3 text-xs font-medium",
                   actionNotice.type === "success"
-                    ? "border border-emerald-200 bg-emerald-50 text-emerald-800"
+                    ? "border border-[#C9D6CE] bg-[#DCE6DF]/65 text-[#0B3B2E]"
                     : "border border-red-200 bg-red-50 text-red-700"
                 )}
               >
@@ -592,12 +592,12 @@ export default function AdminUsersPage() {
                 {[1, 2, 3].map((n) => (
                   <div
                     key={n}
-                    className="h-28 animate-pulse rounded-2xl bg-[#E3D9C8]/40"
+                    className="h-28 animate-pulse rounded-2xl bg-[#DCE6DF]/55"
                   />
                 ))}
               </div>
             ) : filteredUsers.length === 0 ? (
-              <div className="rounded-2xl border border-[#E3D9C8] bg-white p-10 text-center text-sm text-[#4E5D57]">
+              <div className="rounded-2xl border border-[#C9D6CE] bg-white p-10 text-center text-sm text-[#14231C]/70">
                 No user accounts match the current filters.
               </div>
             ) : (
@@ -614,17 +614,17 @@ export default function AdminUsersPage() {
                         "rounded-2xl border bg-white p-5 transition-colors",
                         user.is_suspended
                           ? "border-red-200 bg-red-50/20"
-                          : "border-[#E3D9C8]"
+                          : "border-[#C9D6CE]"
                       )}
                     >
                       <div className="flex flex-wrap items-start justify-between gap-4">
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <h3 className="font-display text-xl font-semibold text-[#0B3B2E]">
+                            <h3 className="font-sans text-lg font-bold text-[#0B3B2E]">
                               {user.full_name || user.email.split("@")[0]}
                             </h3>
                             {user.is_current_user && (
-                              <span className="rounded-full bg-[#0B3B2E] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#E0B764]">
+                              <span className="rounded-full bg-[#0B3B2E] px-2.5 py-0.5 text-[11px] font-semibold text-[#E3B85C]">
                                 You
                               </span>
                             )}
@@ -635,7 +635,7 @@ export default function AdminUsersPage() {
                                     ? `Verified on ${formatShortDate(user.email_confirmed_at)}`
                                     : "Email verified"
                                 }
-                                className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800 ring-1 ring-emerald-200"
+                                className="inline-flex items-center gap-1 rounded-full bg-[#DCE6DF] px-2.5 py-0.5 text-[11px] font-semibold text-[#0B3B2E]"
                               >
                                 <CheckCircle2 className="h-3 w-3" />
                                 Email Verified
@@ -654,10 +654,10 @@ export default function AdminUsersPage() {
                             )}
                           </div>
 
-                          <p className="mt-1 text-xs font-medium text-[#17211E]">
+                          <p className="mt-1 text-xs font-medium text-[#14231C]">
                             {user.email}
                           </p>
-                          <p className="mt-1 text-[11px] text-[#4E5D57]">
+                          <p className="mt-1 text-[11px] text-[#14231C]/70">
                             Created {formatShortDate(user.created_at)} · Last
                             sign in: {formatShortDate(user.last_sign_in_at)}
                             {user.email_confirmed_at
@@ -680,7 +680,7 @@ export default function AdminUsersPage() {
                                 `Updated ${user.email} role to "${nextRole}".`
                               );
                             }}
-                            className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-1.5 text-xs font-semibold text-[#0B3B2E] outline-none focus:border-[#0B3B2E] disabled:cursor-not-allowed disabled:opacity-60"
+                            className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-1.5 text-xs font-semibold text-[#0B3B2E] outline-none focus:border-[#0B3B2E] disabled:cursor-not-allowed disabled:opacity-60"
                           >
                             {ROLE_OPTIONS.map((opt) => (
                               <option key={opt.value} value={opt.value}>
@@ -692,7 +692,7 @@ export default function AdminUsersPage() {
                       </div>
 
                       {/* Quick Action Toolbar */}
-                      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#F1EAE0] pt-3">
+                      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#DCE6DF] pt-3">
                         {!user.email_verified && (
                           <button
                             type="button"
@@ -704,9 +704,9 @@ export default function AdminUsersPage() {
                                 `Verified email address for ${user.email}.`
                               )
                             }
-                            className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-800 disabled:opacity-60"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-[#0B3B2E] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#125442] disabled:opacity-60"
                           >
-                            <MailCheck className="h-3.5 w-3.5" />
+                            <MailCheck className="h-3.5 w-3.5 text-[#E3B85C]" />
                             Verify Email Now
                           </button>
                         )}
@@ -715,9 +715,9 @@ export default function AdminUsersPage() {
                           type="button"
                           disabled={isBusy}
                           onClick={() => openEditPanel(user)}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-1.5 text-xs font-semibold text-[#0B3B2E] transition-colors hover:border-[#0B3B2E] disabled:opacity-60"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-1.5 text-xs font-semibold text-[#0B3B2E] transition-colors hover:border-[#0B3B2E] disabled:opacity-60"
                         >
-                          <KeyRound className="h-3.5 w-3.5 text-[#C6973F]" />
+                          <KeyRound className="h-3.5 w-3.5 text-[#0B3B2E]" />
                           {isEditing ? "Close Edit" : "Edit Name / Reset Password"}
                         </button>
 
@@ -737,7 +737,7 @@ export default function AdminUsersPage() {
                             className={cn(
                               "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors disabled:opacity-60",
                               user.is_suspended
-                                ? "border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+                                ? "border-[#C9D6CE] bg-[#DCE6DF] text-[#0B3B2E] hover:bg-[#c8d8ce]"
                                 : "border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100"
                             )}
                           >
@@ -763,7 +763,7 @@ export default function AdminUsersPage() {
                               setConfirmDeleteId(user.id);
                               setEditingUserId(null);
                             }}
-                            className="ml-auto inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-[#4E5D57] transition-colors hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
+                            className="ml-auto inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-[#14231C]/70 transition-colors hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                             Delete
@@ -787,7 +787,7 @@ export default function AdminUsersPage() {
                               type="button"
                               disabled={isBusy}
                               onClick={() => setConfirmDeleteId(null)}
-                              className="rounded-full border border-[#E3D9C8] px-3 py-1 text-xs font-semibold text-[#4E5D57] hover:bg-[#FAF7F2]"
+                              className="rounded-full border border-[#C9D6CE] px-3 py-1 text-xs font-semibold text-[#14231C]/75 hover:bg-[#F7F5E9]"
                             >
                               Cancel
                             </button>
@@ -797,21 +797,21 @@ export default function AdminUsersPage() {
 
                       {/* Inline Edit Name / Reset Password Drawer */}
                       {isEditing && (
-                        <div className="mt-4 grid gap-3 rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] p-4 sm:grid-cols-2">
+                        <div className="mt-4 grid gap-3 rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] p-4 sm:grid-cols-2">
                           <div>
-                            <label className="block text-[11px] font-semibold text-[#17211E]">
+                            <label className="block text-[11px] font-semibold text-[#14231C]">
                               Full Name
                             </label>
                             <input
                               value={editFullName}
                               onChange={(e) => setEditFullName(e.target.value)}
                               placeholder="Staff display name"
-                              className="mt-1 w-full rounded-lg border border-[#E3D9C8] bg-white px-3 py-1.5 text-xs outline-none focus:border-[#0B3B2E]"
+                              className="mt-1 w-full rounded-lg border border-[#C9D6CE] bg-white px-3 py-1.5 text-xs text-[#14231C] outline-none focus:border-[#0B3B2E]"
                             />
                           </div>
                           <div>
                             <div className="flex items-center justify-between">
-                              <label className="block text-[11px] font-semibold text-[#17211E]">
+                              <label className="block text-[11px] font-semibold text-[#14231C]">
                                 New Password (optional)
                               </label>
                               <button
@@ -819,7 +819,7 @@ export default function AdminUsersPage() {
                                 onClick={() =>
                                   setEditPassword(generateStrongPassword(14))
                                 }
-                                className="text-[11px] font-semibold text-[#0B3B2E] hover:text-[#C6973F]"
+                                className="text-[11px] font-semibold text-[#0B3B2E] hover:underline"
                               >
                                 Generate
                               </button>
@@ -829,7 +829,7 @@ export default function AdminUsersPage() {
                               value={editPassword}
                               onChange={(e) => setEditPassword(e.target.value)}
                               placeholder="Leave blank to keep existing"
-                              className="mt-1 w-full rounded-lg border border-[#E3D9C8] bg-white px-3 py-1.5 font-mono text-xs outline-none focus:border-[#0B3B2E]"
+                              className="mt-1 w-full rounded-lg border border-[#C9D6CE] bg-white px-3 py-1.5 font-mono text-xs text-[#14231C] outline-none focus:border-[#0B3B2E]"
                             />
                           </div>
                           <div className="flex items-center gap-2 sm:col-span-2">
@@ -848,7 +848,7 @@ export default function AdminUsersPage() {
                                 setEditingUserId(null);
                                 setEditPassword("");
                               }}
-                              className="rounded-full border border-[#E3D9C8] bg-white px-4 py-1.5 text-xs font-semibold text-[#4E5D57] hover:bg-[#FAF7F2]"
+                              className="rounded-full border border-[#C9D6CE] bg-white px-4 py-1.5 text-xs font-semibold text-[#14231C]/75 hover:bg-[#F7F5E9]"
                             >
                               Cancel
                             </button>

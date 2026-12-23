@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Cancellation & Refund Policy",
   description:
-    "Clear cancellation tiers, airline ticket rules, visa fee terms, and refund timelines for bookings arranged with Hue Craft Travels & Tourism.",
+    "Clear cancellation tiers, airline ticket rules, visa fee terms, and refund timelines for bookings arranged with elsewhere Travels & Tours.",
   path: "/legal/cancellation-refund-policy",
 });
 

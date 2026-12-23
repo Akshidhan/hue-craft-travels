@@ -15,9 +15,9 @@ export function WhatsAppFloat() {
       const custom = event as CustomEvent<{ open?: boolean }>;
       setBannerOpen(Boolean(custom.detail?.open));
     }
-    window.addEventListener("huecraft:cookie-banner", onBannerEvent);
+    window.addEventListener("elsewhere:cookie-banner", onBannerEvent);
     return () =>
-      window.removeEventListener("huecraft:cookie-banner", onBannerEvent);
+      window.removeEventListener("elsewhere:cookie-banner", onBannerEvent);
   }, []);
 
   if (pathname.startsWith("/admin")) return null;
@@ -29,16 +29,16 @@ export function WhatsAppFloat() {
       href={buildWhatsAppUrl(message)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with Hue Craft on WhatsApp"
+      aria-label="Chat with elsewhere Travels & Tours on WhatsApp"
       className={cn(
-        "fixed bottom-5 right-5 z-40 inline-flex min-h-11 items-center gap-2.5 rounded-full bg-[#15803D] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0B3B2E]/20 transition-[transform,background-color] duration-[240ms] ease-[var(--ease-out)] hover:bg-[#166534] active:scale-[0.97] motion-reduce:transition-none",
+        "fixed bottom-5 right-5 z-40 inline-flex min-h-11 items-center gap-2.5 rounded-full bg-[#0B3B2E] px-5 py-3 text-[15px] font-semibold text-[#F7F5E9] shadow-lg shadow-[#0B3B2E]/25 ring-1 ring-[#E3B85C]/40 transition-[transform,background-color] duration-[240ms] ease-[var(--ease-out)] hover:bg-[#0e4a3a] active:scale-[0.97] motion-reduce:transition-none",
         bannerOpen
           ? "-translate-y-52 sm:-translate-y-32 lg:translate-y-0"
           : "translate-y-0"
       )}
     >
-      <MessageCircle className="h-5 w-5" aria-hidden="true" />
-      <span className="hidden sm:inline">WhatsApp Desk</span>
+      <MessageCircle className="h-5 w-5 text-[#E3B85C]" aria-hidden="true" />
+      <span className="hidden sm:inline">WhatsApp</span>
     </a>
   );
 }

@@ -1,9 +1,10 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 interface SectionHeadingProps {
   eyebrow?: string;
-  title: string;
+  title: ReactNode;
   subtitle?: string;
   actionHref?: string;
   actionLabel?: string;
@@ -27,7 +28,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "flex flex-col gap-4",
+        "flex flex-col gap-5",
         align === "center"
           ? "items-center text-center"
           : "md:flex-row md:items-end md:justify-between",
@@ -39,7 +40,7 @@ export function SectionHeading({
           <p
             className={cn(
               "text-sm font-medium",
-              isDark ? "text-[#E0B764]" : "text-[#73531C]"
+              isDark ? "text-[#E3B85C]" : "text-[#0B3B2E]"
             )}
           >
             {eyebrow}
@@ -47,8 +48,8 @@ export function SectionHeading({
         )}
         <h2
           className={cn(
-            "mt-1.5 font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]",
-            isDark ? "text-[#FAF7F2]" : "text-[#0B3B2E]"
+            "mt-1.5 font-display text-[34px] font-normal leading-[1.08] tracking-[-0.015em] sm:text-[44px] lg:text-[52px]",
+            isDark ? "text-[#F7F5E9]" : "text-[#0B3B2E]"
           )}
         >
           {title}
@@ -56,8 +57,8 @@ export function SectionHeading({
         {subtitle && (
           <p
             className={cn(
-              "mt-3 text-sm leading-relaxed sm:text-base",
-              isDark ? "text-[#FAF7F2]/80" : "text-[#4E5D57]"
+              "mt-3.5 text-[17px] leading-relaxed",
+              isDark ? "text-[#F7F5E9]/85" : "text-[#14231C]/80"
             )}
           >
             {subtitle}
@@ -69,10 +70,8 @@ export function SectionHeading({
         <Link
           href={actionHref}
           className={cn(
-            "press-feedback inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border px-5 py-2.5 text-sm font-semibold",
-            isDark
-              ? "border-[#E0B764]/60 text-[#FAF7F2] hover:bg-[#C6973F] hover:text-[#0B3B2E]"
-              : "border-[#0B3B2E]/25 bg-white text-[#0B3B2E] hover:border-[#0B3B2E] hover:bg-[#0B3B2E] hover:text-white"
+            "shrink-0",
+            isDark ? "btn-quiet-dark" : "btn-quiet"
           )}
         >
           {actionLabel}

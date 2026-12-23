@@ -9,9 +9,9 @@ import { FlightBookingClient } from "@/components/flights/FlightBookingClient";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "International Flight Ticket Booking",
+  title: "International Flight Booking",
   description:
-    "Request competitive one-way, return, and multi-city flight quotations from Colombo and worldwide with Hue Craft Travels & Tourism's ticketing desk.",
+    "Request one-way, return, and multi-city flight quotations from Colombo and worldwide with elsewhere Travels & Tours' ticketing desk.",
   path: "/flights",
   image: "/images/intl-asia.jpg",
   imageAlt: "International flight booking desk in Colombo, Sri Lanka",
@@ -21,7 +21,7 @@ export default function FlightsPage() {
   return (
     <SiteShell>
       <HeroChoreography>
-        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
+        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#F7F5E9]">
           <div data-hero-bg className="absolute inset-0">
             <Image
               src="/images/intl-asia.jpg"
@@ -36,28 +36,28 @@ export default function FlightsPage() {
             <Breadcrumbs
               items={[
                 { label: "Home", href: "/" },
-                { label: "Flight Booking", href: "/flights" },
+                { label: "Flights", href: "/flights" },
               ]}
             />
             <p
               data-hero-support
-              className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]"
+              className="text-[15px] font-medium text-[#E3B85C]"
             >
-              Dedicated Ticketing Desk
+              Dedicated Colombo ticketing desk
             </p>
             <h1
               data-hero-lead
-              className="mt-3 font-display text-4xl font-semibold sm:text-5xl lg:text-6xl"
+              className="mt-2 font-display text-[44px] font-normal leading-[1.04] sm:text-[64px] lg:text-[76px]"
             >
-              International Flight Ticket Booking
+              Flights with <em className="italic text-[#E3B85C]">human</em> care
             </h1>
             <p
               data-hero-support
-              className="mt-4 text-sm leading-relaxed text-[#FAF7F2]/85 sm:text-base"
+              className="mt-4 text-[17px] leading-relaxed text-[#F7F5E9]/88"
             >
               Reliable airline ticketing for Sri Lankan outbound travellers and
-              international visitors — with human routing advice, clear baggage
-              rules, and visa-aligned reservations.
+              international visitors — with clear routing advice, baggage rules,
+              and visa-aligned reservations.
             </p>
           </div>
         </section>
@@ -65,7 +65,7 @@ export default function FlightsPage() {
 
       <Suspense
         fallback={
-          <div className="section-container py-16 text-sm text-[#4E5D57]">
+          <div className="section-container py-16 text-[15px] text-[#14231C]/75">
             Loading flight enquiry form...
           </div>
         }

@@ -9,19 +9,19 @@ import { CustomiseTripClient } from "@/components/customise/CustomiseTripClient"
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Customise Your Trip — Bespoke Itinerary Builder",
+  title: "Plan My Trip — Custom Itinerary Builder",
   description:
-    "Design your bespoke Sri Lanka inbound, international, or domestic holiday with Hue Craft Travels & Tourism and receive a tailored itinerary and quote.",
+    "Tell us your idea and elsewhere Travels & Tours will plan a bespoke Sri Lanka or international route with a clear day-by-day quotation.",
   path: "/customise-trip",
   image: "/images/sri-lanka-tea.jpg",
-  imageAlt: "Customise your Sri Lanka or global trip with Hue Craft",
+  imageAlt: "Plan your custom Sri Lanka or global trip with elsewhere Travels & Tours",
 });
 
 export default function CustomiseTripPage() {
   return (
     <SiteShell>
       <HeroChoreography>
-        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
+        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#F7F5E9]">
           <div data-hero-bg className="absolute inset-0">
             <Image
               src="/images/sri-lanka-tea.jpg"
@@ -36,28 +36,27 @@ export default function CustomiseTripPage() {
             <Breadcrumbs
               items={[
                 { label: "Home", href: "/" },
-                { label: "Customise Your Trip", href: "/customise-trip" },
+                { label: "Plan my trip", href: "/customise-trip" },
               ]}
             />
             <p
               data-hero-support
-              className="text-sm font-medium text-[#E0B764]"
+              className="text-[15px] font-medium text-[#E3B85C]"
             >
-              Bespoke Travel Planning
+              Tailor-made travel planning
             </p>
             <h1
               data-hero-lead
-              className="mt-2 font-display text-4xl font-semibold sm:text-5xl lg:text-6xl"
+              className="mt-2 font-display text-[44px] font-normal leading-[1.04] sm:text-[64px] lg:text-[76px]"
             >
-              Customise Your Trip
+              Plan <em className="italic text-[#E3B85C]">your</em> trip
             </h1>
             <p
               data-hero-support
-              className="mt-4 text-sm leading-relaxed text-[#FAF7F2]/90 sm:text-base"
+              className="mt-4 text-[17px] leading-relaxed text-[#F7F5E9]/88"
             >
-              Share your destinations, travel dates, budget, accommodation
-              style, transport preference, and favourite activities, and our
-              team will reply with a tailored itinerary and written quotation.
+              Tell us where, when, how many people, and what you love — our
+              Colombo team will reply with a day-by-day route and clear price.
             </p>
           </div>
         </section>
@@ -65,8 +64,8 @@ export default function CustomiseTripPage() {
 
       <Suspense
         fallback={
-          <div className="section-container py-16 text-sm text-[#4E5D57]">
-            Loading trip customiser...
+          <div className="section-container py-16 text-[15px] text-[#14231C]/75">
+            Loading trip planner...
           </div>
         }
       >

@@ -61,9 +61,9 @@ export default function AdminSuppliersPage() {
         {isAdmin && (
           <form
             onSubmit={handleAdd}
-            className="h-fit space-y-3 rounded-2xl border border-[#E3D9C8] bg-white p-6 lg:col-span-4"
+            className="h-fit space-y-3 rounded-2xl border border-[#C9D6CE] bg-white p-6 lg:col-span-4"
           >
-          <h2 className="font-display text-2xl font-semibold text-[#0B3B2E]">
+          <h2 className="font-sans text-lg font-bold text-[#0B3B2E]">
             Add Partner Supplier
           </h2>
           <input
@@ -71,14 +71,14 @@ export default function AdminSuppliersPage() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Supplier / Company Name *"
-            className="w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
+            className="w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
           />
           <select
             value={category}
             onChange={(e) =>
               setCategory(e.target.value as typeof category)
             }
-            className="w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
+            className="w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
           >
             <option value="vehicle">Vehicle Provider</option>
             <option value="hotel">Hotel / Villa Partner</option>
@@ -90,40 +90,40 @@ export default function AdminSuppliersPage() {
             value={contactPerson}
             onChange={(e) => setContactPerson(e.target.value)}
             placeholder="Contact Person"
-            className="w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
+            className="w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
           />
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Email"
-            className="w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
+            className="w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
           />
           <input
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="Phone / WhatsApp"
-            className="w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
+            className="w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
           />
           <input
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             placeholder="Location (e.g., Colombo, Ella)"
-            className="w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
+            className="w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
           />
           <textarea
             rows={2}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Contract notes or fleet terms..."
-            className="w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
+            className="w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
           />
           <button
             type="submit"
             disabled={create.isPending}
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#0B3B2E] px-5 py-2.5 text-xs font-semibold text-white"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#0B3B2E] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#125442]"
           >
-            <Plus className="h-4 w-4 text-[#C6973F]" />
+            <Plus className="h-4 w-4 text-[#E3B85C]" />
             {create.isPending ? "Saving..." : "Add Supplier"}
           </button>
         </form>
@@ -137,7 +137,7 @@ export default function AdminSuppliersPage() {
         >
           <h2 className="sr-only">Partner Suppliers Directory</h2>
           {!isAdmin && me && (
-            <div className="rounded-xl border border-[#E3D9C8] bg-white px-4 py-2.5 text-xs text-[#4E5D57]">
+            <div className="rounded-xl border border-[#C9D6CE] bg-white px-4 py-2.5 text-xs text-[#14231C]/75">
               Viewing partner suppliers in read-only mode. Only Administrators
               can add or remove suppliers.
             </div>
@@ -147,27 +147,27 @@ export default function AdminSuppliersPage() {
               {error.message}
             </div>
           ) : isLoading ? (
-            <p className="text-sm text-[#4E5D57]">Loading suppliers...</p>
+            <p className="text-sm text-[#14231C]/70">Loading suppliers...</p>
           ) : (
             suppliers.map((s) => (
               <div
                 key={s.id}
-                className="flex items-start justify-between gap-4 rounded-2xl border border-[#E3D9C8] bg-white p-5"
+                className="flex items-start justify-between gap-4 rounded-2xl border border-[#C9D6CE] bg-white p-5"
               >
                 <div>
-                  <span className="rounded-full bg-[#E6F0EC] px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#0B3B2E]">
+                  <span className="rounded-full bg-[#DCE6DF] px-2.5 py-0.5 text-xs font-semibold capitalize text-[#0B3B2E]">
                     {s.category.replace("_", " ")}
                   </span>
-                  <h3 className="mt-1.5 font-display text-2xl font-semibold text-[#0B3B2E]">
+                  <h3 className="mt-1.5 font-sans text-lg font-bold text-[#0B3B2E]">
                     {s.name}
                   </h3>
-                  <p className="mt-1 text-xs text-[#4E5D57]">
+                  <p className="mt-1 text-xs text-[#14231C]/70">
                     {s.contact_person ? `${s.contact_person} · ` : ""}
                     {s.phone || "—"} · {s.email || "—"}
                     {s.location ? ` · ${s.location}` : ""}
                   </p>
                   {s.notes && (
-                    <p className="mt-2 text-xs text-[#17211E]/80">{s.notes}</p>
+                    <p className="mt-2 text-xs text-[#14231C]/80">{s.notes}</p>
                   )}
                 </div>
                 {isAdmin && (
@@ -175,7 +175,7 @@ export default function AdminSuppliersPage() {
                     type="button"
                     onClick={() => remove.mutate(s.id)}
                     aria-label="Delete supplier"
-                    className="rounded-lg p-2 text-[#4E5D57] transition-colors hover:bg-red-50 hover:text-red-700"
+                    className="rounded-lg p-2 text-[#14231C]/65 transition-colors hover:bg-red-50 hover:text-red-700"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>

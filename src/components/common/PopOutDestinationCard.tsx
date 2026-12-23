@@ -18,23 +18,10 @@ export interface PopOutDestinationCardProps {
   size?: "large" | "medium" | "compact";
   sizes?: string;
   className?: string;
-  /** Disable ScrollTrigger when rendered inside an interactive Admin preview box. */
   preview?: boolean;
-  /** Optional corner label (e.g. country flag code). */
   topRightTag?: string;
 }
 
-/**
- * 3D Overflowing Pop-Out Destination Card:
- * - Outer wrapper keeps `overflow-visible` with dedicated top headroom so the
- *   extracted subject cutout physically breaks past the card's upper border.
- * - Background plate (`bgImageUrl`) stays framed inside the rounded card body.
- * - Foreground transparent subject PNG (`subjectImageUrl`) pops upward on scroll
- *   entry via GSAP ScrollTrigger and lifts with pointer-fine 3D depth parallax.
- * - Separate outer (scroll entrance) and inner (hover quickTo) transform wrappers
- *   prevent any transform collision, and `prefers-reduced-motion: reduce` collapses
- *   movement cleanly while preserving the overflowing layered silhouette.
- */
 export function PopOutDestinationCard({
   href,
   title,
@@ -74,7 +61,6 @@ export function PopOutDestinationCard({
       const subjectHover = subjectHoverRef.current;
       const bgHover = bgHoverRef.current;
 
-      // 1. Scroll pop-out entrance (skipped in Admin live preview)
       if (!preview && subjectEnter) {
         gsap.fromTo(
           subjectEnter,
@@ -95,7 +81,6 @@ export function PopOutDestinationCard({
         );
       }
 
-      // 2. Pointer-fine 3D diorama lift & opposite-plane cursor parallax
       if (
         window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
         (subjectHover || bgHover)
@@ -229,10 +214,9 @@ export function PopOutDestinationCard({
         className
       )}
     >
-      {/* Inner Card Frame holding Background Plate + Top Badges + Bottom Text */}
       <div
         className={cn(
-          "relative flex flex-1 flex-col justify-between overflow-visible rounded-2xl border border-[#0B3B2E]/15 bg-[#0B3B2E] shadow-lg shadow-[#082B21]/14 transition-colors duration-200 group-hover:border-[#C6973F]/75",
+          "relative flex flex-1 flex-col justify-between overflow-visible rounded-2xl border border-[#0B3B2E]/20 bg-[#0B3B2E] shadow-lg shadow-[#0B3B2E]/14 transition-colors duration-200 group-hover:border-[#E3B85C]/80",
           frameHeight
         )}
       >
@@ -252,33 +236,31 @@ export function PopOutDestinationCard({
             />
           </div>
 
-          {/* Warm golden-emerald rim highlight behind subject */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center_60%,rgba(224,183,100,0.22)_0%,rgba(8,43,33,0.16)_52%,rgba(8,43,33,0.48)_100%)]"
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center_60%,rgba(227,184,92,0.2)_0%,rgba(11,59,46,0.18)_52%,rgba(11,59,46,0.52)_100%)]"
           />
 
-          {/* Subtle top sheen for badge contrast */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#082B21]/55 to-transparent"
+            className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#0B3B2E]/60 to-transparent"
           />
         </div>
 
-        {/* Top Badges inside Card Frame (z-10, sits behind overflowing tall spires cleanly) */}
+        {/* Top Badges inside Card Frame */}
         <div className="relative z-10 flex items-start justify-between gap-2 p-4">
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#FAF7F2]/20 bg-[#082B21]/75 px-3 py-1 text-[11px] font-semibold text-[#E0B764] backdrop-blur-xs">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#F7F5E9]/20 bg-[#0B3B2E]/80 px-3 py-1 text-xs font-medium text-[#E3B85C] backdrop-blur-xs">
             <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
             {badge}
           </span>
           {topRightTag && (
-            <span className="rounded-lg border border-[#FAF7F2]/20 bg-[#082B21]/75 px-2.5 py-1 font-mono text-[11px] font-bold tracking-wider text-[#FAF7F2] backdrop-blur-xs">
+            <span className="rounded-lg border border-[#F7F5E9]/20 bg-[#0B3B2E]/80 px-2.5 py-1 font-mono text-xs font-bold tracking-wider text-[#F7F5E9] backdrop-blur-xs">
               {topRightTag}
             </span>
           )}
         </div>
 
-        {/* OVERFLOWING 3D POP-OUT SUBJECT LAYER (breaks past top border!) */}
+        {/* Overflowing 3D Pop-Out Subject Layer */}
         {hasSubject && (
           <div
             ref={subjectEnterRef}
@@ -304,40 +286,38 @@ export function PopOutDestinationCard({
                 fill
                 unoptimized={isUnoptimizedSubject}
                 sizes={sizes}
-                className="object-contain object-bottom drop-shadow-[0_18px_24px_rgba(8,43,33,0.58)]"
+                className="object-contain object-bottom drop-shadow-[0_18px_24px_rgba(11,59,46,0.58)]"
               />
             </div>
           </div>
         )}
 
-        {/* Bottom Grounding Scrim (clamped inside rounded card edge, ABOVE subject base) */}
+        {/* Bottom Grounding Scrim */}
         <div
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute inset-x-0 bottom-0 z-[25] rounded-b-2xl bg-gradient-to-t from-[#082B21]/96 via-[#082B21]/72 to-transparent",
+            "pointer-events-none absolute inset-x-0 bottom-0 z-[25] rounded-b-2xl bg-gradient-to-t from-[#0B3B2E]/96 via-[#0B3B2E]/74 to-transparent",
             size === "large" ? "h-[46%]" : "h-[54%]"
           )}
         />
 
-        {/* Foreground Typography Layer (z-30, always legible above subject base) */}
-        <div className="relative z-30 mt-auto p-5 text-[#FAF7F2]">
+        {/* Foreground Typography Layer — Figtree Bold 22px+ on cards (never bold Instrument Serif) */}
+        <div className="relative z-30 mt-auto p-5 text-[#F7F5E9]">
           <h3
             className={cn(
-              "font-display font-semibold leading-tight text-[#FAF7F2] drop-shadow-[0_2px_10px_rgba(8,43,33,0.7)]",
+              "font-sans font-bold leading-snug text-[#F7F5E9] drop-shadow-[0_2px_10px_rgba(11,59,46,0.75)]",
               size === "large"
-                ? "text-3xl sm:text-4xl"
-                : size === "compact"
-                  ? "text-xl sm:text-2xl"
-                  : "text-2xl sm:text-3xl"
+                ? "text-2xl sm:text-3xl"
+                : "text-[22px]"
             )}
           >
             {title}
           </h3>
-          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#FAF7F2]/88">
+          <p className="mt-1 line-clamp-2 text-[14px] leading-relaxed text-[#F7F5E9]/88">
             {subtitle}
           </p>
           {actionLabel && (
-            <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#E0B764] underline-offset-4 group-hover:underline">
+            <span className="mt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-[#E3B85C] underline-offset-4 group-hover:underline">
               {actionLabel}
               <ArrowUpRight
                 className="h-3.5 w-3.5 transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

@@ -20,12 +20,12 @@ import { queryKeys } from "@/lib/query-keys";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Sri Lanka Inbound Tour Packages",
+  title: "Sri Lanka Tours",
   description:
-    "Explore Sri Lanka with local chauffeur-guides — Cultural, Wildlife, Beach, Honeymoon, Luxury, Tea Country, Wellness, Village & Family tours.",
+    "Explore Sri Lanka with local chauffeur-guides — cultural kingdoms, wildlife safaris, tea country, beaches, wellness, village life, and family tours.",
   path: "/sri-lanka-tours",
   image: "/images/hero-sri-lanka.jpg",
-  imageAlt: "Curated Sri Lanka inbound tour packages across Sigiriya, Ella, Yala and Mirissa",
+  imageAlt: "Private Sri Lanka tour packages across Sigiriya, Ella, Yala and Mirissa",
 });
 
 export const revalidate = 60;
@@ -39,9 +39,8 @@ export default async function SriLankaToursPage() {
 
   return (
     <SiteShell>
-      {/* Hero */}
       <HeroChoreography>
-        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
+        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#F7F5E9]">
           <div data-hero-bg className="absolute inset-0">
             <Image
               src="/images/hero-sri-lanka.jpg"
@@ -56,28 +55,29 @@ export default async function SriLankaToursPage() {
             <Breadcrumbs
               items={[
                 { label: "Home", href: "/" },
-                { label: "Sri Lanka Tours", href: "/sri-lanka-tours" },
+                { label: "Sri Lanka tours", href: "/sri-lanka-tours" },
               ]}
             />
             <p
               data-hero-support
-              className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]"
+              className="text-[15px] font-medium text-[#E3B85C]"
             >
-              Sri Lanka Inbound Department
+              Sri Lanka Inbound Desk
             </p>
             <h1
               data-hero-lead
-              className="mt-3 font-display text-4xl font-semibold sm:text-5xl lg:text-6xl"
+              className="mt-2 font-display text-[44px] font-normal leading-[1.04] sm:text-[64px] lg:text-[76px]"
             >
-              Curated Sri Lanka Tours for International Visitors
+              See the island{" "}
+              <em className="italic text-[#E3B85C]">properly</em>
             </h1>
             <p
               data-hero-support
-              className="mt-4 text-sm leading-relaxed text-[#FAF7F2]/85 sm:text-base"
+              className="mt-4 text-[17px] leading-relaxed text-[#F7F5E9]/88"
             >
-              From ancient UNESCO kingdoms and leopard safaris to Ceylon tea
-              bungalows, Ayurvedic sanctuaries, and palm-fringed coasts — crafted
-              with private chauffeur-guides and handpicked stays.
+              Private trips with a local guide across ancient UNESCO kingdoms,
+              leopard safaris, emerald Ceylon tea estates, Ayurvedic retreats,
+              and palm-fringed coasts.
             </p>
           </div>
         </section>
@@ -90,28 +90,27 @@ export default async function SriLankaToursPage() {
           filterOptions={SRI_LANKA_INBOUND_CATEGORIES}
           enquiryType="tour_inbound"
           defaultCurrency="USD"
-          customCtaTitle="Design Your Personalised Sri Lanka Journey"
-          customCtaSubtitle="Combine any of our 12 tour themes — Wildlife Photography, Honeymoon Luxury, Wellness, Tea Country, or Village Life — into a bespoke island itinerary."
+          customCtaTitle="Design your personalised Sri Lanka journey"
+          customCtaSubtitle="Combine any of our 12 tour themes — wildlife photography, honeymoon luxury, wellness, tea country, or village life — into a bespoke route."
         />
       </HydrationBoundary>
 
-      {/* Featured 12 Sri Lanka Destinations */}
-      <section className="border-t border-[#E3D9C8] bg-[#F1EAE0] py-20">
+      <section className="border-t border-[#C9D6CE] bg-[#DCE6DF] py-20">
         <div className="section-container">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C6973F]">
-            Island Highlights
+          <p className="text-[14px] font-medium text-[#0B3B2E]">
+            Island highlights
           </p>
-          <h2 className="mt-2 font-display text-3xl font-semibold text-[#0B3B2E] sm:text-4xl">
-            12 Featured Sri Lanka Destinations
+          <h2 className="mt-1.5 font-display text-[34px] font-normal leading-[1.08] text-[#0B3B2E] sm:text-[44px] lg:text-[52px]">
+            12 Sri Lanka <em className="italic">destinations</em>
           </h2>
           <StaggerGrid
             batch
-            className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+            className="mt-10 grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
           >
             {SRI_LANKA_DESTINATIONS.map((dest) => (
               <div
                 key={dest.name}
-                className="overflow-hidden rounded-2xl border border-[#E3D9C8] bg-white shadow-xs"
+                className="overflow-hidden rounded-2xl border border-[#C9D6CE] bg-white"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#0B3B2E]">
                   <Image
@@ -122,15 +121,15 @@ export default async function SriLankaToursPage() {
                     className="object-cover"
                   />
                 </div>
-                <div className="p-4">
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#C6973F]">
-                    <MapPin className="h-3 w-3" aria-hidden="true" />{" "}
+                <div className="p-5">
+                  <span className="inline-flex items-center gap-1 text-[13px] font-medium text-[#0B3B2E]">
+                    <MapPin className="h-3.5 w-3.5 text-[#C6923C]" aria-hidden="true" />{" "}
                     {dest.region}
                   </span>
-                  <h3 className="mt-1 font-display text-2xl font-semibold text-[#0B3B2E]">
+                  <h3 className="mt-1 font-sans text-[22px] font-bold text-[#0B3B2E]">
                     {dest.name}
                   </h3>
-                  <p className="mt-1 text-xs text-[#4E5D57]">
+                  <p className="mt-1 text-[14px] text-[#14231C]/75">
                     {dest.highlight}
                   </p>
                 </div>

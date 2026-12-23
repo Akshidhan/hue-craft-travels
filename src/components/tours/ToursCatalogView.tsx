@@ -45,40 +45,40 @@ export function ToursCatalogView({
   return (
     <div className="section-container py-14">
       {showPrivateGroupToggle && (
-        <div className="mb-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#E3D9C8] bg-white p-5 sm:flex-row sm:items-center">
+        <div className="mb-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#C9D6CE] bg-white p-6 sm:flex-row sm:items-center">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6973F]">
-              Sri Lankan Resident Options (LKR)
+            <p className="text-[14px] font-medium text-[#0B3B2E]">
+              Local Sri Lanka options · Switch USD / LKR anytime above
             </p>
-            <p className="mt-1 text-sm font-medium text-[#0B3B2E]">
-              Enquire for either a Private Family/Corporate Tour or a Scheduled
-              Group Departure.
+            <p className="mt-1 text-[16px] font-semibold text-[#0B3B2E]">
+              Enquire for either a private family or corporate tour, or a
+              scheduled group departure.
             </p>
           </div>
-          <div className="inline-flex shrink-0 rounded-full bg-[#FAF7F2] p-1 border border-[#E3D9C8]">
+          <div className="inline-flex shrink-0 rounded-full border border-[#C9D6CE] bg-[#DCE6DF] p-1">
             <button
               type="button"
               onClick={() => setDepartureStyle("private")}
               className={cn(
-                "press-feedback min-h-10 rounded-full px-4 py-2 text-xs font-semibold",
+                "press-feedback min-h-10 rounded-full px-4 py-2 text-[14px] font-semibold",
                 departureStyle === "private"
-                  ? "bg-[#0B3B2E] text-[#FAF7F2]"
-                  : "text-[#4E5D57]"
+                  ? "bg-[#0B3B2E] text-[#F7F5E9]"
+                  : "text-[#14231C]/80"
               )}
             >
-              Private Tour
+              Private tour
             </button>
             <button
               type="button"
               onClick={() => setDepartureStyle("group")}
               className={cn(
-                "press-feedback min-h-10 rounded-full px-4 py-2 text-xs font-semibold",
+                "press-feedback min-h-10 rounded-full px-4 py-2 text-[14px] font-semibold",
                 departureStyle === "group"
-                  ? "bg-[#0B3B2E] text-[#FAF7F2]"
-                  : "text-[#4E5D57]"
+                  ? "bg-[#0B3B2E] text-[#F7F5E9]"
+                  : "text-[#14231C]/80"
               )}
             >
-              Group Departure
+              Group departure
             </button>
           </div>
         </div>
@@ -92,13 +92,13 @@ export function ToursCatalogView({
           type="button"
           onClick={() => setSelected("all")}
           className={cn(
-            "press-feedback min-h-11 rounded-full px-4 py-2.5 text-xs font-semibold",
+            "press-feedback min-h-11 rounded-full px-5 py-2.5 text-[14px] font-medium",
             selected === "all"
-              ? "bg-[#0B3B2E] text-[#FAF7F2]"
-              : "border border-[#E3D9C8] bg-white text-[#4E5D57] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
+              ? "bg-[#0B3B2E] text-[#F7F5E9]"
+              : "border border-[#C9D6CE] bg-white text-[#14231C] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
           )}
         >
-          All {filterMode === "destination" ? "Destinations" : "Categories"}
+          All {filterMode === "destination" ? "destinations" : "categories"}
         </button>
         {filterOptions.map((option) => (
           <button
@@ -106,10 +106,10 @@ export function ToursCatalogView({
             type="button"
             onClick={() => setSelected(option)}
             className={cn(
-              "press-feedback min-h-11 rounded-full px-4 py-2.5 text-xs font-semibold",
+              "press-feedback min-h-11 rounded-full px-5 py-2.5 text-[14px] font-medium",
               selected === option
-                ? "bg-[#0B3B2E] text-[#FAF7F2]"
-                : "border border-[#E3D9C8] bg-white text-[#4E5D57] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
+                ? "bg-[#0B3B2E] text-[#F7F5E9]"
+                : "border border-[#C9D6CE] bg-white text-[#14231C] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
             )}
           >
             {option}
@@ -123,34 +123,33 @@ export function ToursCatalogView({
           {[1, 2, 3].map((n) => (
             <div
               key={n}
-              className="h-96 animate-pulse rounded-2xl bg-[#E3D9C8]/40"
+              className="h-96 animate-pulse rounded-2xl bg-[#DCE6DF]"
             />
           ))}
         </div>
       ) : tours.length === 0 ? (
-        <div className="mt-10 rounded-3xl border border-[#E3D9C8] bg-white p-10 text-center">
-          <p className="font-display text-2xl font-semibold text-[#0B3B2E]">
-            Bespoke Packages Available for &ldquo;{selected}&rdquo;
+        <div className="mt-10 rounded-3xl border border-[#C9D6CE] bg-white p-10 text-center">
+          <p className="font-display text-[32px] font-normal text-[#0B3B2E]">
+            Bespoke packages available for &ldquo;{selected}&rdquo;
           </p>
-          <p className="mx-auto mt-2 max-w-lg text-sm text-[#4E5D57]">
-            Our travel specialists tailor itineraries on demand for this
-            category. Send a quick request or use our trip customiser for a
-            personalised quotation.
+          <p className="mx-auto mt-2 max-w-lg text-[16px] text-[#14231C]/80">
+            Our Colombo specialists tailor routes on demand for this category.
+            Send a quick request or use our trip planner for a clear quotation.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="rounded-full bg-[#0B3B2E] px-6 py-2.5 text-sm font-semibold text-[#FAF7F2]"
+              className="btn-main"
             >
-              Request Tailored Quote
+              Request tailored quote
             </button>
             <button
               type="button"
               onClick={() => setSelected("all")}
-              className="rounded-full border border-[#E3D9C8] px-6 py-2.5 text-sm font-semibold text-[#0B3B2E]"
+              className="btn-quiet"
             >
-              Show All Packages
+              Show all packages
             </button>
           </div>
         </div>
@@ -163,17 +162,17 @@ export function ToursCatalogView({
       )}
 
       {/* Custom Package Banner */}
-      <div className="mt-16 rounded-3xl border border-[#C6973F]/35 bg-[#0B3B2E] p-8 text-[#FAF7F2] sm:p-10">
+      <div className="mt-16 rounded-3xl bg-[#0B3B2E] p-8 text-[#F7F5E9] sm:p-12">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#E0B764]">
-              <Sparkles className="h-3.5 w-3.5" />
-              Tailor-Made Options
+            <p className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#E3B85C]">
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              Tailor-made options
             </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold">
+            <h2 className="mt-2 font-display text-[34px] font-normal leading-[1.1] sm:text-[42px]">
               {customCtaTitle}
             </h2>
-            <p className="mt-2 text-sm text-[#FAF7F2]/80">
+            <p className="mt-3 text-[16px] leading-relaxed text-[#F7F5E9]/85">
               {customCtaSubtitle}
             </p>
           </div>
@@ -181,17 +180,14 @@ export function ToursCatalogView({
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="press-feedback inline-flex items-center gap-2 rounded-full bg-[#C6973F] px-6 py-3 text-sm font-bold text-[#0B3B2E] hover:bg-[#d8aa50]"
+              className="btn-special"
             >
-              Quick Enquiry
+              Quick enquiry
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
-            <Link
-              href="/customise-trip"
-              className="press-feedback inline-flex items-center gap-2 rounded-full border border-[#FAF7F2]/30 px-6 py-3 text-sm font-semibold text-[#FAF7F2] hover:bg-white/10"
-            >
-              <Compass className="h-4 w-4 text-[#E0B764]" />
-              Full Trip Builder
+            <Link href="/customise-trip" className="btn-quiet-dark">
+              <Compass className="h-4 w-4 text-[#E3B85C]" aria-hidden="true" />
+              Plan my trip
             </Link>
           </div>
         </div>

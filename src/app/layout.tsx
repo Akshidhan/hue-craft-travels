@@ -1,28 +1,39 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { QueryProvider } from "@/components/providers/QueryProvider";
+import { CurrencyProvider } from "@/components/providers/CurrencyProvider";
 import { TravelAgencyJsonLd, WebSiteJsonLd } from "@/components/seo/JsonLd";
 import { Analytics } from "@/components/common/Analytics";
 import { siteConfig } from "@/i18n/en";
 import { getSiteUrl } from "@/lib/seo";
 import "./globals.css";
 
-const fraunces = localFont({
-  src: "./fonts/fraunces-latin-wght-normal.woff2",
-  weight: "100 900",
+const instrumentSerif = localFont({
+  src: [
+    {
+      path: "./fonts/instrument-serif-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/instrument-serif-latin-400-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
   variable: "--font-display",
   display: "swap",
 });
 
-const plusJakartaSans = localFont({
-  src: "./fonts/plus-jakarta-sans-latin-wght-normal.woff2",
-  weight: "200 800",
+const figtree = localFont({
+  src: "./fonts/figtree-latin-wght-normal.woff2",
+  weight: "300 900",
   variable: "--font-sans",
   display: "swap",
 });
 
 const DEFAULT_DESCRIPTION =
-  "Sri Lanka's full-service travel platform for bespoke inbound tours, global holidays, 22-country visa guidance, international flights, hotels & chauffeur fleets.";
+  "Private tours across Sri Lanka, international holidays, 22-country visa guidance, flight booking, curated hotels & private chauffeur vehicles — planned by one team in Colombo.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -73,14 +84,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${plusJakartaSans.variable}`}
+      className={`${instrumentSerif.variable} ${figtree.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen overflow-x-clip bg-[#FAF7F2] font-sans text-[#17211E] antialiased selection:bg-[#C6973F]/25 selection:text-[#0B3B2E]">
+      <body className="min-h-screen overflow-x-clip bg-[#F7F5E9] font-sans text-[17px] text-[#14231C] antialiased selection:bg-[#C6923C]/25 selection:text-[#0B3B2E]">
         <TravelAgencyJsonLd />
         <WebSiteJsonLd />
         <Analytics />
-        <QueryProvider>{children}</QueryProvider>
+        <QueryProvider>
+          <CurrencyProvider>{children}</CurrencyProvider>
+        </QueryProvider>
       </body>
     </html>
   );

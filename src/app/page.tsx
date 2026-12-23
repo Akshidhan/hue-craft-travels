@@ -27,9 +27,9 @@ import {
 } from "@/lib/data/catalog";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Hue Craft Travels & Tourism | Sri Lanka & Global Tours, Visas & Fleet",
+  title: "elsewhere Travels & Tours | Private Sri Lanka Tours, Trips Abroad & Visas",
   description:
-    "Sri Lanka's full-service travel platform for bespoke inbound tours, global holidays, 22-country visa guidance, international flights, hotels & chauffeur fleets.",
+    "Private tours across Sri Lanka, holidays around the world, 22-country visa guidance, flight booking, curated hotels & private chauffeur vehicles — planned by one team in Colombo.",
   path: "/",
   absoluteTitle: true,
 });

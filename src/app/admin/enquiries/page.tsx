@@ -43,18 +43,18 @@ export default function AdminEnquiriesPage() {
       }
     >
       {/* Filters */}
-      <div className="mb-6 grid gap-3 rounded-2xl border border-[#E3D9C8] bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-6 grid gap-3 rounded-2xl border border-[#C9D6CE] bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4E5D57]" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#14231C]/60" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search HC-2026-... or customer"
-            className="w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] py-2 pl-9 pr-3 text-xs outline-none focus:border-[#0B3B2E]"
+            placeholder="Search EW-2026-... or customer"
+            className="w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] py-2 pl-9 pr-3 text-xs text-[#14231C] outline-none focus:border-[#0B3B2E]"
           />
         </div>
         {scopedType ? (
-          <div className="flex items-center rounded-xl border border-[#E3D9C8] bg-[#E6F0EC]/70 px-3 py-2 text-xs font-semibold text-[#0B3B2E]">
+          <div className="flex items-center rounded-xl border border-[#C9D6CE] bg-[#DCE6DF]/80 px-3 py-2 text-xs font-semibold text-[#0B3B2E]">
             {scopedType === "visa"
               ? "Department: Visa Assistance Only"
               : "Department: Flight Booking Only"}
@@ -63,7 +63,7 @@ export default function AdminEnquiriesPage() {
           <select
             value={type}
             onChange={(e) => setType(e.target.value)}
-            className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
+            className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
           >
             <option value="all">All Enquiry Types</option>
             <option value="custom_trip">Custom Trip</option>
@@ -71,7 +71,7 @@ export default function AdminEnquiriesPage() {
             <option value="flight">Flight Booking</option>
             <option value="tour_international">International Tour</option>
             <option value="tour_inbound">Sri Lanka Inbound</option>
-            <option value="tour_domestic">Domestic Tour (LKR)</option>
+            <option value="tour_domestic">Domestic Tour</option>
             <option value="vehicle">Vehicle Rental</option>
             <option value="hotel">Hotel &amp; Accommodation</option>
             <option value="experience">Travel Experience</option>
@@ -81,7 +81,7 @@ export default function AdminEnquiriesPage() {
         <select
           value={status}
           onChange={(e) => setStatus(e.target.value)}
-          className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
+          className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
         >
           <option value="all">All Statuses</option>
           <option value="new">New</option>
@@ -94,7 +94,7 @@ export default function AdminEnquiriesPage() {
         <select
           value={paymentStatus}
           onChange={(e) => setPaymentStatus(e.target.value)}
-          className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
+          className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
         >
           <option value="all">All Payment Statuses</option>
           <option value="unpaid">Unpaid</option>
@@ -109,10 +109,10 @@ export default function AdminEnquiriesPage() {
           {error.message}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-[#E3D9C8] bg-white">
+        <div className="overflow-hidden rounded-2xl border border-[#C9D6CE] bg-white">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#FAF7F2] uppercase text-[#4E5D57]">
+              <thead className="bg-[#DCE6DF]/55 font-semibold text-[#0B3B2E]">
                 <tr>
                   <th className="px-5 py-3">Booking Ref</th>
                   <th className="px-5 py-3">Customer</th>
@@ -123,45 +123,45 @@ export default function AdminEnquiriesPage() {
                   <th className="px-5 py-3">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F1EAE0]">
+              <tbody className="divide-y divide-[#DCE6DF]">
                 {isLoading ? (
                   <tr>
-                    <td colSpan={7} className="px-5 py-8 text-center text-[#4E5D57]">
+                    <td colSpan={7} className="px-5 py-8 text-center text-[#14231C]/70">
                       Loading enquiries...
                     </td>
                   </tr>
                 ) : enquiries.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-5 py-10 text-center text-[#4E5D57]">
+                    <td colSpan={7} className="px-5 py-10 text-center text-[#14231C]/70">
                       No enquiries match these filters.
                     </td>
                   </tr>
                 ) : (
                   enquiries.map((e) => (
-                    <tr key={e.id} className="hover:bg-[#FAF7F2]/60">
+                    <tr key={e.id} className="hover:bg-[#F7F5E9]/70">
                       <td className="px-5 py-3.5 font-mono font-bold text-[#0B3B2E]">
                         {e.booking_ref}
                       </td>
                       <td className="px-5 py-3.5">
-                        <div className="font-semibold text-[#17211E]">
+                        <div className="font-semibold text-[#14231C]">
                           {e.customers?.full_name}
                         </div>
-                        <div className="text-[#4E5D57]">
+                        <div className="text-[#14231C]/70">
                           {e.customers?.email} · {e.customers?.phone}
                         </div>
                       </td>
-                      <td className="px-5 py-3.5 capitalize">
+                      <td className="px-5 py-3.5 capitalize text-[#14231C]">
                         {e.enquiry_type.replace("_", " ")}
                       </td>
                       <td className="px-5 py-3.5">
-                        <span className="rounded-full bg-[#E6F0EC] px-2.5 py-0.5 font-semibold capitalize text-[#0B3B2E]">
+                        <span className="rounded-full bg-[#DCE6DF] px-2.5 py-0.5 font-semibold capitalize text-[#0B3B2E]">
                           {e.status}
                         </span>
                       </td>
-                      <td className="px-5 py-3.5 capitalize">
+                      <td className="px-5 py-3.5 capitalize text-[#14231C]">
                         {e.payment_status.replace("_", " ")}
                       </td>
-                      <td className="px-5 py-3.5 text-[#4E5D57]">
+                      <td className="px-5 py-3.5 text-[#14231C]/70">
                         {new Date(e.created_at).toLocaleDateString()}
                       </td>
                       <td className="px-5 py-3.5">

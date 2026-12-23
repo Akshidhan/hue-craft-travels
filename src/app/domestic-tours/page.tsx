@@ -13,12 +13,12 @@ import { queryKeys } from "@/lib/query-keys";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Domestic Sri Lanka Tours (LKR)",
+  title: "Local Sri Lanka Tours",
   description:
-    "Sri Lanka holiday packages priced in LKR for local families, couples, honeymooners, school holidays, seniors, corporate outings, and weekend escapes.",
+    "Sri Lanka holiday packages for families, couples, honeymooners, school holidays, seniors, corporate outings, and weekend escapes — switch easily between USD and LKR.",
   path: "/domestic-tours",
   image: "/images/sri-lanka-ella.jpg",
-  imageAlt: "Domestic Sri Lanka holiday packages priced in LKR",
+  imageAlt: "Local Sri Lanka holiday packages across Ella, Galle, Sigiriya and Yala",
 });
 
 export const revalidate = 60;
@@ -33,7 +33,7 @@ export default async function DomesticToursPage() {
   return (
     <SiteShell>
       <HeroChoreography>
-        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
+        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#F7F5E9]">
           <div data-hero-bg className="absolute inset-0">
             <Image
               src="/images/sri-lanka-ella.jpg"
@@ -48,28 +48,29 @@ export default async function DomesticToursPage() {
             <Breadcrumbs
               items={[
                 { label: "Home", href: "/" },
-                { label: "Domestic Tours (LKR)", href: "/domestic-tours" },
+                { label: "Local tours", href: "/domestic-tours" },
               ]}
             />
             <p
               data-hero-support
-              className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]"
+              className="text-[15px] font-medium text-[#E3B85C]"
             >
-              Exclusively for Sri Lankan Customers · LKR Rates
+              Sri Lanka local breaks · USD &amp; LKR
             </p>
             <h1
               data-hero-lead
-              className="mt-3 font-display text-4xl font-semibold sm:text-5xl lg:text-6xl"
+              className="mt-2 font-display text-[44px] font-normal leading-[1.04] sm:text-[64px] lg:text-[76px]"
             >
-              Domestic Tourism Packages
+              Local breaks across the{" "}
+              <em className="italic text-[#E3B85C]">island</em>
             </h1>
             <p
               data-hero-support
-              className="mt-4 text-sm leading-relaxed text-[#FAF7F2]/85 sm:text-base"
+              className="mt-4 text-[17px] leading-relaxed text-[#F7F5E9]/88"
             >
-              Discover your own island in comfort — family breaks, couples&apos;
-              escapes, honeymoon suites, school holiday adventures, senior citizen
-              comfort tours, one-day thrills, and corporate outings priced in LKR.
+              Family getaways, couples&apos; retreats, honeymoon suites, school
+              holiday breaks, senior comfort trips, and corporate outings across
+              Sri Lanka.
             </p>
           </div>
         </section>
@@ -83,8 +84,8 @@ export default async function DomesticToursPage() {
           enquiryType="tour_domestic"
           defaultCurrency="LKR"
           showPrivateGroupToggle
-          customCtaTitle="Plan a Private Family Trip or Corporate Outing in LKR"
-          customCtaSubtitle="Need a weekend villa break, school holiday bus tour, or a 100-person company retreat? Request a fast LKR proposal for private or group departures."
+          customCtaTitle="Plan a private family trip or corporate outing"
+          customCtaSubtitle="Need a weekend villa break, school holiday coach trip, or a 100-person office retreat? Request a clear quote in USD or LKR."
         />
       </HydrationBoundary>
 

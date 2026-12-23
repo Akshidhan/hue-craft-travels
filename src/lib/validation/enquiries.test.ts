@@ -73,8 +73,8 @@ describe("Anti-Spam, Booking Ref & Vehicle Availability Business Rules", () => {
     expect(isLikelySpam({ website: "", form_loaded_at: Date.now() - 5000 })).toBe(false);
   });
 
-  it("formats Hue Craft booking references cleanly", () => {
-    expect(formatBookingReferencePreview(1001, 2026)).toBe("HC-2026-1001");
+  it("formats elsewhere booking references cleanly", () => {
+    expect(formatBookingReferencePreview(1001, 2026)).toBe("EW-2026-1001");
   });
 
   it("enforces strict supplier-confirmed vehicle availability display", () => {
@@ -88,7 +88,7 @@ describe("Anti-Spam, Booking Ref & Vehicle Availability Business Rules", () => {
   });
 });
 
-describe("Hue Craft Requirements Catalog Integrity", () => {
+describe("elsewhere Requirements Catalog Integrity", () => {
   it("includes all 22 required Visa Countries across 4 regions", () => {
     expect(SEED_VISA_COUNTRIES).toHaveLength(22);
     const regions = new Set(SEED_VISA_COUNTRIES.map((c) => c.region));
@@ -106,11 +106,15 @@ describe("Hue Craft Requirements Catalog Integrity", () => {
     }
   });
 
-  it("prices all Domestic tours in Sri Lankan Rupees (LKR)", () => {
+  it("stores all tours in canonical USD for live USD/LKR conversion", () => {
     const domestic = SEED_TOURS.filter((t) => t.tour_type === "domestic");
     expect(domestic.length).toBeGreaterThanOrEqual(6);
-    for (const tour of domestic) {
-      expect(tour.currency).toBe("LKR");
+    for (const tour of SEED_TOURS) {
+      expect(tour.currency).toBe("USD");
+      expect(tour.starting_price).toBeGreaterThan(0);
+    }
+    for (const vehicle of SEED_VEHICLES) {
+      expect(vehicle.daily_rate_usd).toBeGreaterThan(0);
     }
   });
 

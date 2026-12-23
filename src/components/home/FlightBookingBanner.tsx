@@ -23,32 +23,33 @@ export function FlightBookingBanner() {
   }
 
   return (
-    <section className="bg-[#0B3B2E] py-16 text-[#FAF7F2]">
+    <section className="bg-[#0B3B2E] py-16 text-[#F7F5E9] lg:py-20">
       <div className="section-container">
-        <ScrollReveal className="rounded-3xl border border-[#C6973F]/30 bg-[#0F4939] p-6 shadow-xl sm:p-10">
+        <ScrollReveal className="rounded-3xl border border-[#F7F5E9]/15 bg-[#072B21] p-6 shadow-xl sm:p-10">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="inline-flex items-center gap-2 text-sm font-medium text-[#E0B764]">
+              <p className="inline-flex items-center gap-2 text-sm font-medium text-[#E3B85C]">
                 <PlaneTakeoff className="h-4 w-4" aria-hidden="true" />
-                International Flight Booking Desk
+                International flight desk
               </p>
-              <h2 className="mt-1.5 font-display text-3xl font-semibold sm:text-4xl">
-                Competitive Airfares With Human Ticketing Support
+              <h2 className="mt-1.5 font-display text-[34px] font-normal leading-[1.08] text-[#F7F5E9] sm:text-[44px] lg:text-[52px]">
+                Airfares with <em className="italic text-[#E3B85C]">human</em>{" "}
+                support
               </h2>
             </div>
             <div
               role="group"
               aria-label="Flight trip type"
-              className="inline-flex rounded-full bg-[#082E24] p-1 text-xs"
+              className="inline-flex rounded-full border border-[#F7F5E9]/20 bg-[#0B3B2E] p-1 text-sm"
             >
               <button
                 type="button"
                 aria-pressed={tripType === "return"}
                 onClick={() => setTripType("return")}
-                className={`press-feedback min-h-11 rounded-full px-4 py-2 font-semibold ${
+                className={`press-feedback min-h-11 rounded-full px-5 py-2 font-semibold ${
                   tripType === "return"
-                    ? "bg-[#C6973F] text-[#0B3B2E]"
-                    : "text-[#FAF7F2]/85 hover:text-white"
+                    ? "bg-[#C6923C] text-[#14231C]"
+                    : "text-[#F7F5E9]/85 hover:text-white"
                 }`}
               >
                 Return
@@ -57,13 +58,13 @@ export function FlightBookingBanner() {
                 type="button"
                 aria-pressed={tripType === "one-way"}
                 onClick={() => setTripType("one-way")}
-                className={`press-feedback min-h-11 rounded-full px-4 py-2 font-semibold ${
+                className={`press-feedback min-h-11 rounded-full px-5 py-2 font-semibold ${
                   tripType === "one-way"
-                    ? "bg-[#C6973F] text-[#0B3B2E]"
-                    : "text-[#FAF7F2]/85 hover:text-white"
+                    ? "bg-[#C6923C] text-[#14231C]"
+                    : "text-[#F7F5E9]/85 hover:text-white"
                 }`}
               >
-                One-Way
+                One-way
               </button>
             </div>
           </div>
@@ -75,7 +76,7 @@ export function FlightBookingBanner() {
             <div>
               <label
                 htmlFor="fb-from"
-                className="mb-1 block text-xs font-medium text-[#FAF7F2]/85"
+                className="mb-1.5 block text-[14px] font-medium text-[#F7F5E9]/85"
               >
                 Departure city
               </label>
@@ -86,13 +87,13 @@ export function FlightBookingBanner() {
                 value={from}
                 onChange={(e) => setFrom(e.target.value)}
                 placeholder="Colombo (CMB)"
-                className="w-full rounded-xl border border-[#FAF7F2]/25 bg-[#082E24] px-4 py-3 text-base text-white placeholder:text-[#FAF7F2]/55 focus:border-[#E0B764] sm:text-sm"
+                className="w-full rounded-xl border border-[#F7F5E9]/25 bg-[#0B3B2E] px-4 py-3 text-base text-[#F7F5E9] placeholder:text-[#F7F5E9]/55 focus:border-[#E3B85C]"
               />
             </div>
             <div>
               <label
                 htmlFor="fb-to"
-                className="mb-1 block text-xs font-medium text-[#FAF7F2]/85"
+                className="mb-1.5 block text-[14px] font-medium text-[#F7F5E9]/85"
               >
                 Destination city
               </label>
@@ -103,13 +104,13 @@ export function FlightBookingBanner() {
                 value={to}
                 onChange={(e) => setTo(e.target.value)}
                 placeholder="e.g., Tokyo, London"
-                className="w-full rounded-xl border border-[#FAF7F2]/25 bg-[#082E24] px-4 py-3 text-base text-white placeholder:text-[#FAF7F2]/55 focus:border-[#E0B764] sm:text-sm"
+                className="w-full rounded-xl border border-[#F7F5E9]/25 bg-[#0B3B2E] px-4 py-3 text-base text-[#F7F5E9] placeholder:text-[#F7F5E9]/55 focus:border-[#E3B85C]"
               />
             </div>
             <div>
               <label
                 htmlFor="fb-date"
-                className="mb-1 block text-xs font-medium text-[#FAF7F2]/85"
+                className="mb-1.5 block text-[14px] font-medium text-[#F7F5E9]/85"
               >
                 Departure date
               </label>
@@ -119,13 +120,13 @@ export function FlightBookingBanner() {
                 type="date"
                 value={departureDate}
                 onChange={(e) => setDepartureDate(e.target.value)}
-                className="w-full rounded-xl border border-[#FAF7F2]/35 bg-[#082E24] px-4 py-3 text-base text-white [color-scheme:dark] focus:border-[#E0B764] sm:text-sm"
+                className="w-full rounded-xl border border-[#F7F5E9]/30 bg-[#0B3B2E] px-4 py-3 text-base text-[#F7F5E9] [color-scheme:dark] focus:border-[#E3B85C]"
               />
             </div>
             <div>
               <label
                 htmlFor="fb-class"
-                className="mb-1 block text-xs font-medium text-[#FAF7F2]/85"
+                className="mb-1.5 block text-[14px] font-medium text-[#F7F5E9]/85"
               >
                 Cabin class
               </label>
@@ -134,7 +135,7 @@ export function FlightBookingBanner() {
                 name="travelClass"
                 value={travelClass}
                 onChange={(e) => setTravelClass(e.target.value)}
-                className="w-full rounded-xl border border-[#FAF7F2]/35 bg-[#082E24] px-4 py-3 text-base text-white [color-scheme:dark] focus:border-[#E0B764] sm:text-sm"
+                className="w-full rounded-xl border border-[#F7F5E9]/30 bg-[#0B3B2E] px-4 py-3 text-base text-[#F7F5E9] [color-scheme:dark] focus:border-[#E3B85C]"
               >
                 <option value="Economy">Economy Class</option>
                 <option value="Premium Economy">Premium Economy</option>
@@ -142,11 +143,8 @@ export function FlightBookingBanner() {
                 <option value="First">First Class</option>
               </select>
             </div>
-            <button
-              type="submit"
-              className="press-feedback inline-flex min-h-12 items-center justify-center rounded-full bg-[#C6973F] px-5 py-3 text-sm font-bold text-[#0B3B2E] hover:bg-[#d8aa50]"
-            >
-              Request Fare Quote
+            <button type="submit" className="btn-special w-full">
+              Request quote
             </button>
           </form>
         </ScrollReveal>

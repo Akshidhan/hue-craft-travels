@@ -9,9 +9,6 @@ interface BreadcrumbsProps {
   className?: string;
 }
 
-/**
- * Accessible breadcrumb trail + matching schema.org BreadcrumbList JSON-LD.
- */
 export function Breadcrumbs({
   items,
   variant = "light",
@@ -23,7 +20,7 @@ export function Breadcrumbs({
     <>
       <BreadcrumbJsonLd items={items} />
       <nav aria-label="Breadcrumb" className={cn("mb-4", className)}>
-        <ol className="flex flex-wrap items-center gap-1.5 text-xs">
+        <ol className="flex flex-wrap items-center gap-1.5 text-[14px]">
           {items.map((item, idx) => {
             const isLast = idx === items.length - 1;
             return (
@@ -32,7 +29,7 @@ export function Breadcrumbs({
                   <ChevronRight
                     className={cn(
                       "h-3.5 w-3.5 shrink-0",
-                      isLight ? "text-[#FAF7F2]/50" : "text-[#4E5D57]/60"
+                      isLight ? "text-[#F7F5E9]/50" : "text-[#14231C]/50"
                     )}
                     aria-hidden="true"
                   />
@@ -43,8 +40,8 @@ export function Breadcrumbs({
                     className={cn(
                       "inline-flex min-h-8 items-center rounded px-1 font-medium transition-colors",
                       isLight
-                        ? "text-[#FAF7F2]/80 hover:text-[#E0B764]"
-                        : "text-[#4E5D57] hover:text-[#0B3B2E]"
+                        ? "text-[#F7F5E9]/80 hover:text-[#E3B85C]"
+                        : "text-[#14231C]/75 hover:text-[#0B3B2E]"
                     )}
                   >
                     {item.label}
@@ -54,7 +51,7 @@ export function Breadcrumbs({
                     aria-current={isLast ? "page" : undefined}
                     className={cn(
                       "inline-flex min-h-8 items-center px-1 font-semibold",
-                      isLight ? "text-[#E0B764]" : "text-[#0B3B2E]"
+                      isLight ? "text-[#E3B85C]" : "text-[#0B3B2E]"
                     )}
                   >
                     {item.label}

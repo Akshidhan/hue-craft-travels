@@ -12,7 +12,9 @@ export function Analytics() {
 
   useEffect(() => {
     try {
-      const consent = window.localStorage.getItem("huecraft_cookie_consent_v1");
+      const consent =
+        window.localStorage.getItem("elsewhere_cookie_consent_v1") ||
+        window.localStorage.getItem("huecraft_cookie_consent_v1");
       if (consent === "accepted") setAllowed(true);
     } catch {
       // Ignore
@@ -23,9 +25,12 @@ export function Analytics() {
       setAllowed(custom.detail?.choice === "accepted");
     }
 
+    window.addEventListener("elsewhere:cookie-consent", onConsent);
     window.addEventListener("huecraft:cookie-consent", onConsent);
-    return () =>
+    return () => {
+      window.removeEventListener("elsewhere:cookie-consent", onConsent);
       window.removeEventListener("huecraft:cookie-consent", onConsent);
+    };
   }, []);
 
   if (!gaId || !allowed) return null;

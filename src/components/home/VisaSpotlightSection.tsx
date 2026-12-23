@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ShieldAlert } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { PopOutDestinationCard } from "@/components/common/PopOutDestinationCard";
 import { useVisaCountriesQuery } from "@/hooks/queries/use-catalog";
@@ -33,7 +33,6 @@ export function VisaSpotlightSection({
     refetch,
   } = useVisaCountriesQuery({ region });
 
-  // Surface countries that already have extracted 3D pop-out subjects first in each region tab
   const orderedCountries = [...countries].sort((a, b) => {
     const aHasSubj = a.subject_image_url?.trim() ? 1 : 0;
     const bHasSubj = b.subject_image_url?.trim() ? 1 : 0;
@@ -42,14 +41,18 @@ export function VisaSpotlightSection({
   });
 
   return (
-    <section className="overflow-visible bg-[#FAF7F2] py-20">
+    <section className="overflow-visible bg-[#F7F5E9] py-20 lg:py-24">
       <div className="section-container">
         <SectionHeading
-          eyebrow="Global Visa Assistance"
-          title={`Visa Guidance for ${totalCountries} Destinations`}
-          subtitle="Official immigration links, document checklists, published government fees, appointment processes, and application support across Asia, the Middle East, Europe, and beyond."
+          title={
+            <>
+              Visa help for {totalCountries}{" "}
+              <em className="italic">countries</em>
+            </>
+          }
+          subtitle="Clear checklists and careful form checks. The embassy always makes the final decision."
           actionHref="/visa-services"
-          actionLabel={`View all ${totalCountries} countries`}
+          actionLabel="See all countries"
         />
 
         <div
@@ -64,10 +67,10 @@ export function VisaSpotlightSection({
               aria-pressed={region === r}
               onClick={() => setRegion(r)}
               className={cn(
-                "press-feedback min-h-11 rounded-full px-5 py-2 text-sm font-medium",
+                "press-feedback min-h-11 rounded-full px-5 py-2 text-[15px] font-medium",
                 region === r
-                  ? "bg-[#0B3B2E] text-[#FAF7F2]"
-                  : "border border-[#8D8679] bg-white text-[#4E5D57] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
+                  ? "bg-[#0B3B2E] text-[#F7F5E9]"
+                  : "border border-[#0B3B2E]/20 bg-[#DCE6DF] text-[#14231C] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
               )}
             >
               {r}
@@ -87,7 +90,7 @@ export function VisaSpotlightSection({
             <button
               type="button"
               onClick={() => refetch()}
-              className="press-feedback min-h-11 shrink-0 rounded-full bg-[#0B3B2E] px-5 py-2 text-xs font-semibold text-white hover:bg-[#125442]"
+              className="btn-main !px-5 !py-2.5 text-sm"
             >
               Retry
             </button>
@@ -101,19 +104,19 @@ export function VisaSpotlightSection({
             {Array.from({ length: 4 }).map((_, idx) => (
               <div
                 key={idx}
-                className="flex h-60 flex-col justify-between rounded-2xl border border-[#E3D9C8] bg-white p-5"
+                className="flex h-60 flex-col justify-between rounded-2xl border border-[#C9D6CE] bg-white p-5"
               >
                 <div className="space-y-3">
-                  <div className="h-5 w-16 rounded-full bg-[#F1EAE0]" />
-                  <div className="h-6 w-32 rounded bg-[#F1EAE0]" />
-                  <div className="h-3 w-full rounded bg-[#FAF7F2]" />
+                  <div className="h-5 w-16 rounded-full bg-[#DCE6DF]" />
+                  <div className="h-6 w-32 rounded bg-[#DCE6DF]" />
+                  <div className="h-3 w-full rounded bg-[#F7F5E9]" />
                 </div>
-                <div className="h-3 w-28 rounded bg-[#F1EAE0]" />
+                <div className="h-3 w-28 rounded bg-[#DCE6DF]" />
               </div>
             ))}
           </div>
         ) : orderedCountries.length === 0 ? (
-          <p className="mt-7 rounded-2xl border border-[#E3D9C8] bg-white p-6 text-sm text-[#4E5D57]">
+          <p className="mt-7 rounded-2xl border border-[#C9D6CE] bg-white p-6 text-[15px] text-[#14231C]/75">
             No published visa guides found for {region}.
           </p>
         ) : (
@@ -138,9 +141,9 @@ export function VisaSpotlightSection({
           </div>
         )}
 
-        <div className="mt-10 flex items-start gap-3 rounded-2xl border border-[#C6973F]/40 bg-[#FFFDF8] p-4 text-xs leading-relaxed text-[#4E5D57]">
-          <ShieldAlert
-            className="mt-0.5 h-4 w-4 shrink-0 text-[#B45B3E]"
+        <div className="mt-10 flex items-start gap-3 rounded-2xl border border-[#C9D6CE] bg-[#DCE6DF]/70 p-4 text-[14px] leading-relaxed text-[#14231C]/85">
+          <ShieldCheck
+            className="mt-0.5 h-4 w-4 shrink-0 text-[#0B3B2E]"
             aria-hidden="true"
           />
           <p>{siteConfig.legal.visaDisclaimer}</p>

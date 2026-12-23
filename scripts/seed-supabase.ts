@@ -57,7 +57,7 @@ const INITIAL_SUPPLIERS = [
 ];
 
 async function run() {
-  console.log("Seeding Hue Craft Travels & Tourism catalog into Supabase...");
+  console.log("Seeding elsewhere Travels & Tours catalog into Supabase...");
 
   // 1. Suppliers (idempotent check by name)
   const { data: existingSuppliers } = await supabase

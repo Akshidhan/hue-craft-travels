@@ -23,17 +23,20 @@ export function FeaturedDestinationsGrid({
         : SEED_FEATURED_DESTINATIONS;
 
   return (
-    <section className="overflow-visible bg-[#FAF7F2] py-20">
+    <section className="overflow-visible bg-[#F7F5E9] py-20 lg:py-24">
       <div className="section-container">
         <SectionHeading
-          eyebrow="Featured Destinations"
-          title="Iconic Places Across Sri Lanka & The World"
+          title={
+            <>
+              Places worth travelling <em className="italic">for</em>
+            </>
+          }
           subtitle="From Sigiriya's sky palace, Ella's mountain bridges, and Yala's wilderness to Kyoto, the Swiss Alps, and the turquoise Maldives."
           actionHref="/sri-lanka-tours"
-          actionLabel="All Sri Lanka Tours"
+          actionLabel="All Sri Lanka tours"
         />
 
-        <div className="mt-10 grid gap-x-5 gap-y-8 overflow-visible sm:grid-cols-2 lg:grid-cols-12">
+        <div className="mt-12 grid gap-x-5 gap-y-8 overflow-visible sm:grid-cols-2 lg:grid-cols-12">
           {destinations.map((item, idx) => {
             const isLarge = item.is_large || (idx === 0 && destinations.length >= 5);
             const spanClass = isLarge

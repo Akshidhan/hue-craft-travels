@@ -16,75 +16,84 @@ export function ToursShowcaseSections({
 }: ToursShowcaseSectionsProps) {
   return (
     <>
-      {/* Section 6: International Holiday Packages */}
-      <section className="bg-[#FAF7F2] py-20">
+      {/* Sri Lanka Inbound Tours */}
+      <section className="bg-[#F7F5E9] py-20 lg:py-24">
         <div className="section-container">
           <SectionHeading
-            eyebrow="International Holidays"
-            title="Outbound Holidays From Sri Lanka"
-            subtitle="Holidays across Japan, Singapore, Malaysia, Thailand, India, Maldives, Dubai, Europe, and Australia, with flights, hotels, and visa guidance aligned."
-            actionHref="/international-tours"
-            actionLabel="All International Tours"
-          />
-          {international.length > 0 ? (
-            <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {international.slice(0, 3).map((tour) => (
-                <TourCard key={tour.slug} tour={tour} />
-              ))}
-            </StaggerGrid>
-          ) : (
-            <p className="mt-10 text-sm text-[#4E5D57]">
-              International holiday packages are currently being updated. Contact
-              our travel desk for custom departures.
-            </p>
-          )}
-        </div>
-      </section>
-
-      {/* Section 7: Sri Lanka Inbound Tourism Packages */}
-      <section className="border-y border-[#E3D9C8] bg-[#F1EAE0] py-20">
-        <div className="section-container">
-          <SectionHeading
-            eyebrow="Sri Lanka Inbound Tourism"
-            title="Sri Lanka Itineraries With Local Guides"
-            subtitle="Designed for international travellers seeking Sri Lanka's cultural kingdoms, leopard safaris, emerald tea trails, golden beaches, luxury honeymoons, and wellness retreats."
+            title={
+              <>
+                See the island <em className="italic">properly</em>
+              </>
+            }
+            subtitle="Private trips with a local guide, planned around the way you like to travel."
             actionHref="/sri-lanka-tours"
-            actionLabel="All Sri Lanka Tours"
+            actionLabel="All Sri Lanka tours"
           />
           {inbound.length > 0 ? (
-            <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <StaggerGrid className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {inbound.slice(0, 3).map((tour) => (
                 <TourCard key={tour.slug} tour={tour} />
               ))}
             </StaggerGrid>
           ) : (
-            <p className="mt-10 text-sm text-[#4E5D57]">
-              Sri Lanka inbound itineraries are currently being updated. Use our
-              trip customiser for a tailored route.
+            <p className="mt-10 text-[15px] text-[#14231C]/75">
+              Sri Lanka itineraries are currently being updated. Plan your trip
+              with our Colombo desk for a custom route.
             </p>
           )}
         </div>
       </section>
 
-      {/* Section 8: Sri Lanka Domestic Tourism Packages (LKR) */}
-      <section className="bg-[#FAF7F2] py-20">
+      {/* International Trips Abroad */}
+      <section className="border-y border-[#C9D6CE] bg-[#DCE6DF] py-20 lg:py-24">
         <div className="section-container">
           <SectionHeading
-            eyebrow="Domestic Tourism in LKR"
-            title="Memorable Island Breaks for Sri Lankan Residents"
-            subtitle="Family holidays, couples' getaways, school holiday tours, senior citizen comfort tours, adventure day-trips, and corporate outings priced transparently in Sri Lankan Rupees."
+            title={
+              <>
+                Go <em className="italic">further</em> from home
+              </>
+            }
+            subtitle="Flights, hotels and visa help, all planned by one team in Colombo."
+            actionHref="/international-tours"
+            actionLabel="All trips abroad"
+          />
+          {international.length > 0 ? (
+            <StaggerGrid className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {international.slice(0, 3).map((tour) => (
+                <TourCard key={tour.slug} tour={tour} />
+              ))}
+            </StaggerGrid>
+          ) : (
+            <p className="mt-10 text-[15px] text-[#14231C]/75">
+              International holidays are currently being updated. Contact our
+              desk for custom departures.
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* Local / Domestic Island Breaks */}
+      <section className="bg-[#F7F5E9] py-20 lg:py-24">
+        <div className="section-container">
+          <SectionHeading
+            title={
+              <>
+                Local breaks across the <em className="italic">island</em>
+              </>
+            }
+            subtitle="Curated stays for families, couples, senior travellers, and office groups — view rates in USD or LKR."
             actionHref="/domestic-tours"
-            actionLabel="All Domestic Packages"
+            actionLabel="All local tours"
           />
           {domestic.length > 0 ? (
-            <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <StaggerGrid className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {domestic.slice(0, 3).map((tour) => (
                 <TourCard key={tour.slug} tour={tour} />
               ))}
             </StaggerGrid>
           ) : (
-            <p className="mt-10 text-sm text-[#4E5D57]">
-              Domestic LKR packages are currently being updated. Message us on
+            <p className="mt-10 text-[15px] text-[#14231C]/75">
+              Local tour packages are currently being updated. Message us on
               WhatsApp for weekend rates.
             </p>
           )}

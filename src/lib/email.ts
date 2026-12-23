@@ -76,6 +76,7 @@ export async function sendEnquiryNotifications(
   const safeRef = escapeHtml(params.bookingRef);
   const safeDesk = escapeHtml(desk);
   const safeType = escapeHtml(params.enquiryType);
+  const safeBrand = escapeHtml(siteConfig.brandName);
   const safeTagline = escapeHtml(siteConfig.tagline);
   const safeSupportEmail = escapeHtml(siteConfig.contact.email);
   const serializedDetails = JSON.stringify(params.details, null, 2).slice(
@@ -88,29 +89,29 @@ export async function sendEnquiryNotifications(
   const safeSubjectName = sanitizeEmailHeader(params.customerName, 80);
 
   const customerHtml = `
-    <div style="font-family: sans-serif; color: #17211E; max-width: 600px; margin: 0 auto;">
-      <div style="background: #0B3B2E; color: #FAF7F2; padding: 24px; border-radius: 12px 12px 0 0;">
-        <h2 style="margin: 0; font-size: 22px;">Hue Craft Travels &amp; Tourism</h2>
-        <p style="margin: 6px 0 0; color: #C6973F; font-size: 13px;">${safeTagline}</p>
+    <div style="font-family: 'Figtree', system-ui, -apple-system, sans-serif; color: #14231C; max-width: 600px; margin: 0 auto;">
+      <div style="background: #0B3B2E; color: #F7F5E9; padding: 24px; border-radius: 12px 12px 0 0;">
+        <h2 style="margin: 0; font-size: 22px; font-weight: 600;">${safeBrand}</h2>
+        <p style="margin: 6px 0 0; color: #E3B85C; font-size: 14px; font-style: italic;">${safeTagline}</p>
       </div>
-      <div style="border: 1px solid #E3D9C8; border-top: none; padding: 24px; border-radius: 0 0 12px 12px;">
+      <div style="background: #FFFFFF; border: 1px solid #C9D6CE; border-top: none; padding: 24px; border-radius: 0 0 12px 12px;">
         <p>Dear ${safeName},</p>
-        <p>Thank you for contacting <strong>Hue Craft Travels &amp; Tourism</strong>. We have received your enquiry and routed it to our <strong>${safeDesk}</strong>.</p>
-        <p style="background: #FAF7F2; padding: 14px; border-left: 4px solid #C6973F; border-radius: 6px;">
+        <p>Thank you for contacting <strong>${safeBrand}</strong>. We have received your enquiry and routed it to our <strong>${safeDesk}</strong>.</p>
+        <p style="background: #DCE6DF; padding: 14px; border-left: 4px solid #0B3B2E; border-radius: 8px; color: #14231C;">
           <strong>Your Booking Reference:</strong> ${safeRef}
         </p>
-        <p>One of our travel specialists will review your details and reply shortly with a personalised itinerary and quotation.</p>
-        <p style="font-size: 12px; color: #4E5D57; margin-top: 24px;">Need urgent assistance? Message our 24/7 WhatsApp desk or reply directly to ${safeSupportEmail}.</p>
+        <p>One of our travel specialists will review your details and reply shortly with a personalised day-by-day route and clear quotation.</p>
+        <p style="font-size: 13px; color: #14231C; opacity: 0.75; margin-top: 24px;">Need urgent assistance? Message our 24/7 WhatsApp desk or reply directly to ${safeSupportEmail}.</p>
       </div>
     </div>
   `;
 
   const teamHtml = `
-    <div style="font-family: sans-serif; color: #17211E;">
+    <div style="font-family: system-ui, sans-serif; color: #14231C;">
       <h3>New ${safeDesk} Enquiry — ${safeRef}</h3>
       <p><strong>Customer:</strong> ${safeName} (${safeEmail} | ${safePhone})</p>
       <p><strong>Type:</strong> ${safeType}</p>
-      <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; white-space: pre-wrap;">${safeDetails}</pre>
+      <pre style="background: #F7F5E9; border: 1px solid #C9D6CE; padding: 12px; border-radius: 6px; white-space: pre-wrap;">${safeDetails}</pre>
     </div>
   `;
 
@@ -125,7 +126,7 @@ export async function sendEnquiryNotifications(
         body: JSON.stringify({
           from,
           to: [params.customerEmail],
-          subject: `We received your travel enquiry (${safeSubjectRef}) — Hue Craft Travels`,
+          subject: `We received your travel enquiry (${safeSubjectRef}) — elsewhere Travels & Tours`,
           html: customerHtml,
         }),
       }),

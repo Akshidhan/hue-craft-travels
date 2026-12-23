@@ -6,6 +6,12 @@ interface LogoProps {
   className?: string;
 }
 
+/**
+ * Official elsewhere Travels & Tours vector brand mark.
+ * Uses outlined-path SVG assets exported from the brand suite (zero font dependency):
+ * - variant="dark"  -> Forest green (#0B3B2E) + Gold pin (#C6923C) for Cream/White surfaces
+ * - variant="light" -> Cream (#F7F5E9) + Sun gold (#E3B85C) for Forest green (#0B3B2E) surfaces
+ */
 export function Logo({
   variant = "dark",
   compact = false,
@@ -13,64 +19,30 @@ export function Logo({
 }: LogoProps) {
   const isLight = variant === "light";
 
-  return (
-    <div className={cn("inline-flex items-center gap-3", className)}>
-      <svg
-        width="40"
-        height="40"
-        viewBox="0 0 44 44"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className="shrink-0"
-      >
-        <rect
-          x="1.5"
-          y="1.5"
-          width="41"
-          height="41"
-          rx="12"
-          fill={isLight ? "#125442" : "#0B3B2E"}
-          stroke="#C6973F"
-          strokeWidth="1.5"
-        />
-        {/* Compass-Lotus Emblem representing Sri Lanka & Global Journeys */}
-        <path
-          d="M22 8.5L25.4 18.6L35.5 22L25.4 25.4L22 35.5L18.6 25.4L8.5 22L18.6 18.6L22 8.5Z"
-          stroke="#C6973F"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
-        <circle cx="22" cy="22" r="3.2" fill="#C6973F" />
-        <path
-          d="M15.2 15.2L19.5 19.5M28.8 15.2L24.5 19.5M15.2 28.8L19.5 24.5M28.8 28.8L24.5 24.5"
-          stroke={isLight ? "#FAF7F2" : "#E6F0EC"}
-          strokeWidth="1.2"
-          strokeLinecap="round"
-          opacity="0.7"
-        />
-      </svg>
+  if (compact) {
+    return (
+      <img
+        src={isLight ? "/brand/icon-cream.svg" : "/brand/icon-green.svg"}
+        alt="elsewhere Travels & Tours"
+        width={44}
+        height={32}
+        decoding="async"
+        className={cn("block h-8 w-auto shrink-0 select-none", className)}
+      />
+    );
+  }
 
-      <div className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "font-display text-xl font-semibold tracking-wide sm:text-2xl",
-            isLight ? "text-[#FAF7F2]" : "text-[#0B3B2E]"
-          )}
-        >
-          Hue Craft
-        </span>
-        {!compact && (
-          <span
-            className={cn(
-              "mt-0.5 text-[10px] font-medium uppercase tracking-[0.22em]",
-              isLight ? "text-[#C6973F]" : "text-[#8B6B29]"
-            )}
-          >
-            Travels &amp; Tourism
-          </span>
-        )}
-      </div>
-    </div>
+  return (
+    <img
+      src={isLight ? "/brand/logo-cream.svg" : "/brand/logo-green.svg"}
+      alt="elsewhere Travels & Tours"
+      width={isLight ? 116 : 118}
+      height={54}
+      decoding="async"
+      className={cn(
+        "block h-11 w-auto shrink-0 select-none sm:h-[52px]",
+        className
+      )}
+    />
   );
 }

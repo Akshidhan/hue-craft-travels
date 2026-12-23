@@ -34,8 +34,8 @@ export function FaqAccordion({ faqs }: FaqAccordionProps) {
             className={cn(
               "overflow-hidden rounded-2xl border bg-white transition-[border-color,box-shadow] duration-250 ease-[var(--ease-out)]",
               isOpen
-                ? "border-[#0B3B2E]/35 shadow-md shadow-[#0B3B2E]/6"
-                : "border-[#E3D9C8] hover:border-[#0B3B2E]/30"
+                ? "border-[#0B3B2E] shadow-md shadow-[#0B3B2E]/8"
+                : "border-[#C9D6CE] hover:border-[#0B3B2E]/40"
             )}
           >
             <h3 className="m-0">
@@ -45,13 +45,13 @@ export function FaqAccordion({ faqs }: FaqAccordionProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggleFaq(faq.id)}
-                className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 px-6 py-4 text-left transition-colors duration-200 hover:bg-[#FAF7F2]/60"
+                className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 px-6 py-4 text-left transition-colors duration-200 hover:bg-[#F7F5E9]/70"
               >
                 <span className="block">
-                  <span className="block text-xs font-medium text-[#73531C]">
+                  <span className="block text-[13px] font-medium text-[#0B3B2E]/75">
                     {faq.category}
                   </span>
-                  <span className="mt-0.5 block text-sm font-semibold text-[#0B3B2E] sm:text-base">
+                  <span className="mt-0.5 block font-sans text-[17px] font-bold text-[#0B3B2E]">
                     {faq.question}
                   </span>
                 </span>
@@ -59,10 +59,10 @@ export function FaqAccordion({ faqs }: FaqAccordionProps) {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-250 ease-[var(--ease-out)]",
+                    "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-250 ease-[var(--ease-out)]",
                     isOpen
-                      ? "bg-[#0B3B2E] text-[#E0B764]"
-                      : "bg-[#FAF7F2] text-[#4E5D57]"
+                      ? "bg-[#0B3B2E] text-[#E3B85C]"
+                      : "bg-[#DCE6DF] text-[#0B3B2E]"
                   )}
                 >
                   <ChevronDown
@@ -84,7 +84,7 @@ export function FaqAccordion({ faqs }: FaqAccordionProps) {
               className="faq-panel-grid"
             >
               <div className="faq-panel-inner">
-                <div className="border-t border-[#F1EAE0] px-6 py-4 text-sm leading-relaxed text-[#4E5D57]">
+                <div className="border-t border-[#DCE6DF] px-6 py-4 text-[16px] leading-relaxed text-[#14231C]/85">
                   {faq.answer}
                 </div>
               </div>

@@ -211,7 +211,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
       "Standard processing is typically 5 to 7 working days from the date of acceptance, though additional scrutiny may extend timelines.",
     faqs: [
       { question: "Should I buy non-refundable flight tickets before my Japan visa is approved?", answer: "We recommend submitting a verifiable flight reservation itinerary rather than purchasing non-refundable tickets until the Embassy issues a decision." },
-      { question: "Does Hue Craft guarantee Japan visa approval?", answer: "No. Visa approval rests exclusively with the Embassy of Japan. Hue Craft ensures your file is accurate, complete, and aligned with published guidelines." },
+      { question: "Does elsewhere guarantee Japan visa approval?", answer: "No. Visa approval rests exclusively with the Embassy of Japan. elsewhere ensures your file is accurate, complete, and aligned with published guidelines." },
     ],
   }),
   makeVisaCountry(2, {
@@ -334,7 +334,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     processing_time_info:
       "Typically 5 to 10 working days for e-Visa categories through the Royal Thai Embassy in Colombo.",
     faqs: [
-      { question: "Do Sri Lankan tourists always need a visa for Thailand?", answer: "Short-stay visa exemption policies can be updated by Thai authorities; Hue Craft checks the latest official Royal Thai Embassy advisory before your departure." },
+      { question: "Do Sri Lankan tourists always need a visa for Thailand?", answer: "Short-stay visa exemption policies can be updated by Thai authorities; elsewhere checks the latest official Royal Thai Embassy advisory before your departure." },
     ],
   }),
   makeVisaCountry(6, {
@@ -428,7 +428,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     processing_time_info:
       "Generally 3 to 5 UAE working days (Monday–Friday), subject to immigration security clearance.",
     faqs: [
-      { question: "Can Hue Craft arrange both my Dubai holiday package and UAE tourist visa support?", answer: "Yes, we coordinate complete UAE holiday itineraries alongside compliant visa documentation support through authorised partners." },
+      { question: "Can elsewhere arrange both my Dubai holiday package and UAE tourist visa support?", answer: "Yes, we coordinate complete UAE holiday itineraries alongside compliant visa documentation support through authorised partners." },
     ],
   }),
   makeVisaCountry(9, {
@@ -694,7 +694,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     appointment_info: "Advance appointment required; apply at least 6–8 weeks prior to travel due to courier/consular transit.",
     processing_time_info: "Typically 15 to 30 calendar days from receipt by the deciding Spanish mission.",
     faqs: [
-      { question: "Does Hue Craft verify the latest Spain submission centre for Sri Lanka?", answer: "Yes, we verify current Schengen representation arrangements in Colombo prior to scheduling your submission." },
+      { question: "Does elsewhere verify the latest Spain submission centre for Sri Lanka?", answer: "Yes, we verify current Schengen representation arrangements in Colombo prior to scheduling your submission." },
     ],
   }),
   makeVisaCountry(18, {
@@ -815,7 +815,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     processing_time_info:
       "Decision is typically communicated immediately at the interview; passport delivery usually takes 3 to 7 working days unless administrative processing applies.",
     faqs: [
-      { question: "Does Hue Craft guarantee a U.S. visa outcome?", answer: "No agency can guarantee a U.S. visa. Consular officers decide solely based on U.S. immigration law during your interview; we ensure your DS-160 and supporting preparation are clear and accurate." },
+      { question: "Does elsewhere guarantee a U.S. visa outcome?", answer: "No agency can guarantee a U.S. visa. Consular officers decide solely based on U.S. immigration law during your interview; we ensure your DS-160 and supporting preparation are clear and accurate." },
     ],
   }),
   makeVisaCountry(22, {

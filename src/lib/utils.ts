@@ -1,15 +1,13 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { formatCurrencyAmount } from "@/lib/currency";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
 export function formatCurrency(amount: number, currency: "USD" | "LKR" = "USD") {
-  if (currency === "LKR") {
-    return `LKR ${Math.round(amount).toLocaleString("en-LK")}`;
-  }
-  return `USD $${Math.round(amount).toLocaleString("en-US")}`;
+  return formatCurrencyAmount(amount, currency);
 }
 
 export function buildWhatsAppUrl(message: string) {

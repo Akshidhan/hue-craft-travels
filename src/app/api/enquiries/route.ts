@@ -150,7 +150,7 @@ export async function POST(request: NextRequest) {
         }
       : input.details;
 
-    // 2. Insert central enquiry (PostgreSQL trigger assigns unique HC-YYYY-XXXX)
+    // 2. Insert central enquiry (PostgreSQL trigger assigns unique EW-YYYY-XXXX)
     const { data: enquiry, error: enquiryError } = await admin
       .from("enquiries")
       .insert({

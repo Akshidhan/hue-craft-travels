@@ -28,7 +28,7 @@ const PUBLIC_VISA_COLUMNS =
   "id, slug, country_name, region, flag_code, overview, official_website_url, supported_categories, application_process, document_checklist, government_fees_info, appointment_info, processing_time_info, faqs, bg_image_url, subject_image_url, is_published";
 
 const PUBLIC_VEHICLE_COLUMNS =
-  "id, slug, name, category, seating_capacity, luggage_capacity, facilities, driver_options, rental_conditions, daily_rate_lkr, images, supplier_confirmed_available, is_published";
+  "id, slug, name, category, seating_capacity, luggage_capacity, facilities, driver_options, rental_conditions, daily_rate_usd, daily_rate_lkr, images, supplier_confirmed_available, is_published";
 
 const PUBLIC_EXPERIENCE_COLUMNS =
   "id, slug, title, category, location, duration, summary, description, highlights, image_url, is_featured, is_published";

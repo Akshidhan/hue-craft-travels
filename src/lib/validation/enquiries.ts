@@ -80,7 +80,7 @@ export function formatBookingReferencePreview(
   seq: number,
   year = new Date().getFullYear()
 ) {
-  return `HC-${year}-${String(seq).padStart(4, "0")}`;
+  return `EW-${year}-${String(seq).padStart(4, "0")}`;
 }
 
 export function getVehicleAvailabilityDisplay(confirmed: boolean): {

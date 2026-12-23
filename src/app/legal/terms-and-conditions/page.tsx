@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Terms & Conditions",
   description:
-    "Booking quotations, visa guidance disclaimers, partner vehicle confirmations, and passport requirements for Hue Craft Travels & Tourism services.",
+    "Booking quotations, visa guidance disclaimers, partner vehicle confirmations, and passport requirements for elsewhere Travels & Tours services.",
   path: "/legal/terms-and-conditions",
 });
 
@@ -23,7 +23,7 @@ export default function TermsPage() {
         Published website rates are indicative starting prices in USD or LKR.
         Exact availability, airline fare rules, and seasonal supplements are
         confirmed in your written quotation accompanied by a booking reference
-        (`HC-YYYY-XXXX`).
+        (`EW-YYYY-XXXX`).
       </p>
       <h2>2. Visa Assistance Compliance</h2>
       <p>{siteConfig.legal.visaDisclaimer}</p>

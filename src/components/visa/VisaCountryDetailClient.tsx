@@ -12,7 +12,7 @@ import {
   Landmark,
   MessageCircle,
   Send,
-  ShieldAlert,
+  ShieldCheck,
   Square,
 } from "lucide-react";
 import {
@@ -20,6 +20,7 @@ import {
   SettleIn,
   StaggerGrid,
 } from "@/components/motion/MotionPrimitives";
+import { useCurrency } from "@/components/providers/CurrencyProvider";
 import { useSubmitEnquiryMutation } from "@/hooks/queries/use-catalog";
 import { siteConfig } from "@/i18n/en";
 import { safeExternalHref } from "@/lib/validation/admin";
@@ -27,6 +28,7 @@ import { buildWhatsAppUrl } from "@/lib/utils";
 import type { VisaCountry } from "@/types/domain";
 
 export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
+  const { currency } = useCurrency();
   const [checkedDocs, setCheckedDocs] = useState<Record<number, boolean>>({});
   const [visaCategory, setVisaCategory] = useState(
     country.supported_categories[0] || "Tourist Visa Assistance"
@@ -52,6 +54,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
       full_name: fullName,
       email,
       phone,
+      preferred_currency: currency,
       source_page: `/visa-services/${country.slug}`,
       website,
       form_loaded_at: loadedAt,
@@ -69,55 +72,56 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
     <>
       {/* Hero */}
       <HeroChoreography>
-        <section className="bg-[#0B3B2E] py-16 text-[#FAF7F2]">
+        <section className="bg-[#0B3B2E] py-16 text-[#F7F5E9]">
           <div className="section-container">
             <Link
               data-hero-support
               href="/visa-services"
-              className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[#E0B764] transition-colors hover:underline"
+              className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-medium text-[#E3B85C] transition-colors hover:underline"
             >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              All 22 Visa Countries
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              All 22 visa countries
             </Link>
 
             <div className="mt-5 flex flex-wrap items-center gap-4">
               <span
                 data-hero-support
-                className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-[#C6973F]/40 bg-[#125442] text-lg font-bold tracking-wider text-[#E0B764]"
+                className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-[#E3B85C]/40 bg-[#072B21] text-lg font-bold tracking-wider text-[#E3B85C]"
               >
                 {country.flag_code}
               </span>
               <div>
                 <p
                   data-hero-support
-                  className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E0B764]"
+                  className="text-[14px] font-medium text-[#E3B85C]"
                 >
-                  {country.region} Visa Guide
+                  {country.region} visa guide
                 </p>
                 <h1
                   data-hero-lead
-                  className="font-display text-4xl font-semibold sm:text-5xl"
+                  className="font-display text-[44px] font-normal leading-[1.05] sm:text-[60px]"
                 >
-                  {country.country_name} Visa Assistance
+                  {country.country_name}{" "}
+                  <em className="italic text-[#E3B85C]">visa help</em>
                 </h1>
               </div>
             </div>
 
             <div
               data-hero-actions
-              className="mt-6 flex flex-wrap items-center gap-3"
+              className="mt-6 flex flex-wrap items-center gap-4"
             >
               <a
                 href={safeExternalHref(country.official_website_url, "/visa-services")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="press-feedback inline-flex min-h-11 items-center gap-2 rounded-full bg-[#C6973F] px-5 py-2.5 text-xs font-bold text-[#0B3B2E] hover:bg-[#d8aa50]"
+                className="btn-special !px-6 !py-3 text-[15px]"
               >
-                Official Immigration Website
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                Official immigration website
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
-              <span className="text-xs text-[#FAF7F2]/75">
-                Source: Official Embassy / Immigration Portal
+              <span className="text-[14px] text-[#F7F5E9]/75">
+                Source: Official embassy / immigration portal
               </span>
             </div>
           </div>
@@ -126,30 +130,29 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
 
       <div className="section-container py-14">
         {/* Mandatory Legal Compliance Banner */}
-        <div className="mb-10 flex items-start gap-3.5 rounded-2xl border border-[#C6973F]/50 bg-[#FFFDF8] p-5">
-          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#B45B3E]" />
-          <p className="text-xs leading-relaxed text-[#4E5D57] sm:text-sm">
-            <strong className="text-[#0B3B2E]">Compliance Notice:</strong>{" "}
+        <div className="mb-10 flex items-start gap-3.5 rounded-2xl border border-[#C9D6CE] bg-[#DCE6DF]/70 p-5">
+          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#0B3B2E]" />
+          <p className="text-[14px] leading-relaxed text-[#14231C]/85">
+            <strong className="text-[#0B3B2E]">Compliance notice:</strong>{" "}
             {siteConfig.legal.visaDisclaimer}
           </p>
         </div>
 
         <div className="grid gap-10 lg:grid-cols-12">
-          {/* Left 7 cols: All required visa information blocks */}
-          <div className="space-y-9 lg:col-span-7">
-            {/* 1. General Visa Information */}
-            <section className="rounded-2xl border border-[#E3D9C8] bg-white p-6">
-              <h2 className="font-display text-2xl font-semibold text-[#0B3B2E]">
-                General Visa Information
+          {/* Left 7 cols */}
+          <div className="space-y-8 lg:col-span-7">
+            <section className="rounded-2xl border border-[#C9D6CE] bg-white p-6">
+              <h2 className="font-display text-[32px] font-normal text-[#0B3B2E]">
+                General visa information
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#4E5D57]">
+              <p className="mt-3 text-[16px] leading-relaxed text-[#14231C]/85">
                 {country.overview}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {country.supported_categories.map((cat) => (
                   <span
                     key={cat}
-                    className="rounded-full bg-[#E6F0EC] px-3 py-1 text-[11px] font-semibold text-[#0B3B2E]"
+                    className="rounded-full bg-[#DCE6DF] px-3.5 py-1 text-[13px] font-medium text-[#0B3B2E]"
                   >
                     {cat}
                   </span>
@@ -157,53 +160,51 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
               </div>
             </section>
 
-            {/* 2. Official Fees, Appointment & Processing Cards */}
             <StaggerGrid className="grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-[#E3D9C8] bg-white p-5">
-                <Landmark className="h-5 w-5 text-[#C6973F]" aria-hidden="true" />
-                <h3 className="mt-2.5 text-xs font-bold uppercase tracking-wider text-[#0B3B2E]">
-                  Published Gov. Fees
+              <div className="rounded-2xl border border-[#C9D6CE] bg-white p-5">
+                <Landmark className="h-5 w-5 text-[#0B3B2E]" aria-hidden="true" />
+                <h3 className="mt-2.5 font-sans text-[16px] font-bold text-[#0B3B2E]">
+                  Published gov. fees
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#4E5D57]">
+                <p className="mt-1.5 text-[14px] leading-relaxed text-[#14231C]/80">
                   {country.government_fees_info}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#E3D9C8] bg-white p-5">
-                <CalendarClock className="h-5 w-5 text-[#C6973F]" aria-hidden="true" />
-                <h3 className="mt-2.5 text-xs font-bold uppercase tracking-wider text-[#0B3B2E]">
-                  Appointment Info
+              <div className="rounded-2xl border border-[#C9D6CE] bg-white p-5">
+                <CalendarClock className="h-5 w-5 text-[#0B3B2E]" aria-hidden="true" />
+                <h3 className="mt-2.5 font-sans text-[16px] font-bold text-[#0B3B2E]">
+                  Appointment info
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#4E5D57]">
+                <p className="mt-1.5 text-[14px] leading-relaxed text-[#14231C]/80">
                   {country.appointment_info}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#E3D9C8] bg-white p-5">
-                <Clock className="h-5 w-5 text-[#C6973F]" aria-hidden="true" />
-                <h3 className="mt-2.5 text-xs font-bold uppercase tracking-wider text-[#0B3B2E]">
-                  Processing Time
+              <div className="rounded-2xl border border-[#C9D6CE] bg-white p-5">
+                <Clock className="h-5 w-5 text-[#0B3B2E]" aria-hidden="true" />
+                <h3 className="mt-2.5 font-sans text-[16px] font-bold text-[#0B3B2E]">
+                  Processing time
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#4E5D57]">
+                <p className="mt-1.5 text-[14px] leading-relaxed text-[#14231C]/80">
                   {country.processing_time_info}
                 </p>
               </div>
             </StaggerGrid>
 
-            {/* 3. Application Process */}
-            <section className="rounded-2xl border border-[#E3D9C8] bg-white p-6">
-              <h2 className="font-display text-2xl font-semibold text-[#0B3B2E]">
-                Application Process
+            <section className="rounded-2xl border border-[#C9D6CE] bg-white p-6">
+              <h2 className="font-display text-[32px] font-normal text-[#0B3B2E]">
+                Application process
               </h2>
               <ol className="mt-5 space-y-4">
                 {country.application_process.map((step) => (
                   <li key={step.step} className="flex items-start gap-4">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0B3B2E] text-xs font-bold text-[#E0B764]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0B3B2E] text-xs font-bold text-[#E3B85C]">
                       {step.step}
                     </span>
                     <div>
-                      <h3 className="text-sm font-bold text-[#0B3B2E]">
+                      <h3 className="font-sans text-[17px] font-bold text-[#0B3B2E]">
                         {step.title}
                       </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-[#4E5D57]">
+                      <p className="mt-1 text-[14px] leading-relaxed text-[#14231C]/80">
                         {step.description}
                       </p>
                     </div>
@@ -212,18 +213,17 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
               </ol>
             </section>
 
-            {/* 4. Interactive Document Checklist */}
-            <section className="rounded-2xl border border-[#E3D9C8] bg-white p-6">
+            <section className="rounded-2xl border border-[#C9D6CE] bg-white p-6">
               <div className="flex items-center justify-between gap-4">
-                <h2 className="font-display text-2xl font-semibold text-[#0B3B2E]">
-                  Document Checklist
+                <h2 className="font-display text-[32px] font-normal text-[#0B3B2E]">
+                  Document checklist
                 </h2>
-                <span className="rounded-full bg-[#FAF7F2] px-3 py-1 text-xs font-semibold text-[#4E5D57]">
+                <span className="rounded-full bg-[#DCE6DF] px-3.5 py-1 text-[13px] font-semibold text-[#0B3B2E]">
                   {Object.values(checkedDocs).filter(Boolean).length} /{" "}
-                  {country.document_checklist.length} Ready
+                  {country.document_checklist.length} ready
                 </span>
               </div>
-              <p className="mt-1 text-xs text-[#4E5D57]">
+              <p className="mt-1 text-[14px] text-[#14231C]/75">
                 Tick off items as you prepare your file for our document check.
               </p>
               <ul className="mt-4 space-y-2.5">
@@ -234,18 +234,18 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                       <button
                         type="button"
                         onClick={() => toggleDoc(idx)}
-                        className="flex w-full items-start gap-3 rounded-xl border border-[#F1EAE0] bg-[#FAF7F2]/60 p-3 text-left text-xs transition-colors hover:border-[#C6973F]"
+                        className="flex w-full items-start gap-3 rounded-xl border border-[#DCE6DF] bg-[#F7F5E9]/70 p-3.5 text-left text-[14px] transition-colors hover:border-[#0B3B2E]"
                       >
                         {done ? (
-                          <CheckSquare className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+                          <CheckSquare className="mt-0.5 h-4 w-4 shrink-0 text-[#0B3B2E]" />
                         ) : (
-                          <Square className="mt-0.5 h-4 w-4 shrink-0 text-[#4E5D57]" />
+                          <Square className="mt-0.5 h-4 w-4 shrink-0 text-[#14231C]/60" />
                         )}
                         <span
                           className={
                             done
-                              ? "text-[#4E5D57] line-through"
-                              : "text-[#17211E]"
+                              ? "text-[#14231C]/55 line-through"
+                              : "text-[#14231C]"
                           }
                         >
                           {doc}
@@ -257,22 +257,21 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
               </ul>
             </section>
 
-            {/* 5. Country FAQs */}
             {country.faqs.length > 0 && (
-              <section className="rounded-2xl border border-[#E3D9C8] bg-white p-6">
-                <h2 className="font-display text-2xl font-semibold text-[#0B3B2E]">
-                  Frequently Asked Questions — {country.country_name}
+              <section className="rounded-2xl border border-[#C9D6CE] bg-white p-6">
+                <h2 className="font-display text-[32px] font-normal text-[#0B3B2E]">
+                  Good questions — {country.country_name}
                 </h2>
                 <div className="mt-4 space-y-4">
                   {country.faqs.map((faq) => (
                     <div
                       key={faq.question}
-                      className="rounded-xl bg-[#FAF7F2] p-4"
+                      className="rounded-xl bg-[#F7F5E9] p-4"
                     >
-                      <h3 className="text-sm font-semibold text-[#0B3B2E]">
+                      <h3 className="font-sans text-[16px] font-bold text-[#0B3B2E]">
                         {faq.question}
                       </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#4E5D57]">
+                      <p className="mt-1.5 text-[14px] leading-relaxed text-[#14231C]/80">
                         {faq.answer}
                       </p>
                     </div>
@@ -284,41 +283,41 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
 
           {/* Right 5 cols: Dedicated Visa Enquiry Form */}
           <aside className="lg:col-span-5">
-            <div className="sticky top-28 rounded-3xl border border-[#E3D9C8] bg-white p-6 shadow-lg sm:p-8">
+            <div className="sticky top-28 rounded-3xl border border-[#C9D6CE] bg-white p-6 shadow-lg sm:p-8">
               {mutation.isSuccess ? (
                 <SettleIn scale={0.97} className="py-8 text-center">
                   <CheckCircle2 className="mx-auto h-12 w-12 text-[#0B3B2E]" aria-hidden="true" />
-                  <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#C6973F]">
-                    Visa Enquiry Registered
+                  <p className="mt-3 text-[14px] font-medium text-[#0B3B2E]">
+                    Visa enquiry registered
                   </p>
-                  <h2 className="mt-1 font-display text-3xl font-semibold text-[#0B3B2E]">
+                  <h2 className="mt-1 font-display text-[36px] font-normal text-[#0B3B2E]">
                     {mutation.data.bookingRef}
                   </h2>
-                  <p className="mt-2 text-xs leading-relaxed text-[#4E5D57]">
+                  <p className="mt-2 text-[14px] leading-relaxed text-[#14231C]/80">
                     {mutation.data.message}
                   </p>
                   <a
                     href={buildWhatsAppUrl(
-                      `Hello Hue Craft Visa Desk, my reference is ${mutation.data.bookingRef} for ${country.country_name} (${visaCategory}).`
+                      `Hello ${siteConfig.brandName} Visa Desk, my reference is ${mutation.data.bookingRef} for ${country.country_name} (${visaCategory}).`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="press-feedback mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#15803D] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#166534]"
+                    className="btn-main mt-6"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                    Message Visa Desk on WhatsApp
+                    <MessageCircle className="h-4 w-4 text-[#E3B85C]" aria-hidden="true" />
+                    Message visa desk on WhatsApp
                   </a>
                 </SettleIn>
               ) : (
                 <>
-                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C6973F]">
-                    Visa Assistance Form
+                  <p className="text-[14px] font-medium text-[#0B3B2E]">
+                    Visa assistance form
                   </p>
-                  <h2 className="mt-1 font-display text-3xl font-semibold text-[#0B3B2E]">
-                    Enquire for {country.country_name} Visa
+                  <h2 className="mt-1 font-display text-[32px] font-normal leading-tight text-[#0B3B2E]">
+                    Enquire for {country.country_name} visa
                   </h2>
-                  <p className="mt-1.5 text-xs text-[#4E5D57]">
-                    Speak with our visa guidance team for document review and
+                  <p className="mt-1.5 text-[14px] text-[#14231C]/75">
+                    Speak with our visa guidance team for document checks and
                     application preparation.
                   </p>
 
@@ -334,13 +333,13 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                     />
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#17211E]">
-                        Visa Service Category *
+                      <label className="block text-[14px] font-semibold text-[#14231C]">
+                        Visa Category *
                       </label>
                       <select
                         value={visaCategory}
                         onChange={(e) => setVisaCategory(e.target.value)}
-                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                        className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                       >
                         {country.supported_categories.map((cat) => (
                           <option key={cat} value={cat}>
@@ -351,7 +350,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#17211E]">
+                      <label className="block text-[14px] font-semibold text-[#14231C]">
                         Full Name *
                       </label>
                       <input
@@ -359,13 +358,13 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="As per passport"
-                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                        className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                       />
                     </div>
 
                     <div className="grid gap-3 sm:grid-cols-2">
                       <div>
-                        <label className="block text-xs font-semibold text-[#17211E]">
+                        <label className="block text-[14px] font-semibold text-[#14231C]">
                           Email *
                         </label>
                         <input
@@ -374,11 +373,11 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="you@example.com"
-                          className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                          className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#17211E]">
+                        <label className="block text-[14px] font-semibold text-[#14231C]">
                           Phone / WhatsApp *
                         </label>
                         <input
@@ -386,25 +385,25 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="+94 77 123 4567"
-                          className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                          className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#17211E]">
+                      <label className="block text-[14px] font-semibold text-[#14231C]">
                         Intended Travel Date
                       </label>
                       <input
                         type="date"
                         value={travelDate}
                         onChange={(e) => setTravelDate(e.target.value)}
-                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                        className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#17211E]">
+                      <label className="block text-[14px] font-semibold text-[#14231C]">
                         Additional Context
                       </label>
                       <textarea
@@ -412,12 +411,12 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         placeholder="Number of applicants, prior travel history, or questions..."
-                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                        className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                       />
                     </div>
 
                     {mutation.isError && (
-                      <p className="rounded-xl bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
+                      <p className="rounded-xl bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-700">
                         {mutation.error.message}
                       </p>
                     )}
@@ -425,15 +424,15 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                     <button
                       type="submit"
                       disabled={mutation.isPending}
-                      className="press-feedback flex w-full items-center justify-center gap-2 rounded-full bg-[#0B3B2E] px-6 py-3.5 text-sm font-semibold text-[#FAF7F2] hover:bg-[#125442] disabled:opacity-60"
+                      className="btn-main w-full disabled:opacity-60"
                     >
-                      <Send className="h-4 w-4 text-[#C6973F]" />
+                      <Send className="h-4 w-4 text-[#E3B85C]" />
                       {mutation.isPending
                         ? "Submitting..."
-                        : "Submit Visa Enquiry"}
+                        : "Submit visa enquiry"}
                     </button>
 
-                    <p className="text-[11px] leading-relaxed text-[#4E5D57]">
+                    <p className="text-[12px] leading-relaxed text-[#14231C]/70">
                       By submitting, you acknowledge that visa approval is
                       solely decided by {country.country_name}&apos;s
                       immigration authorities.

@@ -1,20 +1,17 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-display), "Fraunces", Georgia, serif;
-  --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: var(--font-display), "Instrument Serif", Georgia, serif;
+  --font-sans: var(--font-sans), "Figtree", system-ui, sans-serif;
 
-  --color-emerald-deep: #0b3b2e;
-  --color-emerald-rich: #125442;
-  --color-emerald-soft: #e6f0ec;
-  --color-sand-light: #faf7f2;
-  --color-sand-warm: #f1eae0;
-  --color-sand-border: #e3d9c8;
-  --color-gold-ceylon: #c6973f;
-  --color-gold-hover: #d8aa50;
-  --color-terracotta: #b45b3e;
-  --color-ink: #17211e;
-  --color-ink-muted: #4e5d57;
+  /* Official elsewhere Travels & Tours 7-Color Palette */
+  --color-forest: #0b3b2e;
+  --color-gold: #c6923c;
+  --color-sun-gold: #e3b85c;
+  --color-cream: #f7f5e9;
+  --color-sage: #dce6df;
+  --color-ink: #14231c;
+  --color-sage-border: #c9d6ce;
 }
 
 :root {
@@ -30,15 +27,130 @@ html {
 }
 
 body {
-  background-color: #faf7f2;
-  color: #17211e;
+  background-color: #f7f5e9;
+  color: #14231c;
 }
 
-/* High-contrast dual-ring keyboard focus across light, sand, gold, and dark emerald surfaces */
+/* Brand button system: fully round ends, 15px vertical / 28px horizontal padding, Figtree SemiBold 16px */
+.btn-main {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: #0b3b2e;
+  color: #f7f5e9;
+  padding: 15px 28px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.btn-main:hover:not(:disabled) {
+  background-color: #0e4a3a;
+}
+
+.btn-main:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-special {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: #c6923c;
+  color: #14231c;
+  padding: 15px 28px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.btn-special:hover:not(:disabled) {
+  background-color: #d4a149;
+}
+
+.btn-special:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid #0b3b2e;
+  background-color: transparent;
+  color: #0b3b2e;
+  padding: 15px 28px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.btn-quiet:hover:not(:disabled) {
+  background-color: #0b3b2e;
+  color: #f7f5e9;
+}
+
+.btn-quiet:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-quiet-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(247, 245, 233, 0.4);
+  background-color: transparent;
+  color: #f7f5e9;
+  padding: 15px 28px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.15;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.btn-quiet-dark:hover:not(:disabled) {
+  border-color: #e3b85c;
+  background-color: rgba(247, 245, 233, 0.1);
+}
+
+.btn-quiet-dark:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* High-contrast dual-ring keyboard focus across cream, sage, gold, and forest green surfaces */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid #0b3b2e;
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px #faf7f2;
+  box-shadow: 0 0 0 4px #f7f5e9;
 }
 
 :where(a, button, input, select, textarea, summary, [tabindex]):focus:not(
@@ -128,7 +240,7 @@ body {
   }
 }
 
-/* Smooth GPU-composited top navbar slide out / slide in (avoids Tailwind v4 translate vs transform split) */
+/* Smooth GPU-composited top navbar slide out / slide in */
 .navbar-slide {
   transform: translate3d(0, 0, 0);
   transition:
@@ -195,6 +307,10 @@ body {
   }
 
   .press-feedback:active:not(:disabled),
+  .btn-main:active:not(:disabled),
+  .btn-special:active:not(:disabled),
+  .btn-quiet:active:not(:disabled),
+  .btn-quiet-dark:active:not(:disabled),
   .hover-card-subtle:hover,
   .group:hover .hover-zoom-img {
     transform: none !important;
@@ -250,11 +366,11 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1eae0;
+  background: #dce6df;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c6973f88;
+  background: rgba(11, 59, 46, 0.35);
   border-radius: 9999px;
 }
 

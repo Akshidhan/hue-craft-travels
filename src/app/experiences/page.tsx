@@ -12,12 +12,12 @@ import { queryKeys } from "@/lib/query-keys";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Unique Sri Lanka Travel Experiences",
+  title: "Local Sri Lanka Experiences",
   description:
-    "Authentic Sri Lankan village life, clay-pot cooking, tea plantations, Ceylon cinnamon peeling, wildlife photography, trekking, cycling & rural homestays.",
+    "Small, local experiences that support village families — tea estate walks, spice cooking, Ceylon cinnamon peeling, wildlife photo safaris, trekking & homestays.",
   path: "/experiences",
   image: "/images/exp-authentic.jpg",
-  imageAlt: "Discover Sri Lanka Differently authentic travel experiences",
+  imageAlt: "Meet the real Sri Lanka — authentic local travel experiences",
 });
 
 export const revalidate = 60;
@@ -32,7 +32,7 @@ export default async function ExperiencesPage() {
   return (
     <SiteShell>
       <HeroChoreography>
-        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
+        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#F7F5E9]">
           <div data-hero-bg className="absolute inset-0">
             <Image
               src="/images/exp-authentic.jpg"
@@ -47,28 +47,28 @@ export default async function ExperiencesPage() {
             <Breadcrumbs
               items={[
                 { label: "Home", href: "/" },
-                { label: "Travel Experiences", href: "/experiences" },
+                { label: "Experiences", href: "/experiences" },
               ]}
             />
             <p
               data-hero-support
-              className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]"
+              className="text-[15px] font-medium text-[#E3B85C]"
             >
-              Authentic Community Experiences
+              Small, local community experiences
             </p>
             <h1
               data-hero-lead
-              className="mt-3 font-display text-4xl font-semibold sm:text-5xl lg:text-6xl"
+              className="mt-2 font-display text-[44px] font-normal leading-[1.04] sm:text-[64px] lg:text-[76px]"
             >
-              Discover Sri Lanka Differently
+              Meet the <em className="italic text-[#E3B85C]">real</em> Sri Lanka
             </h1>
             <p
               data-hero-support
-              className="mt-4 text-sm leading-relaxed text-[#FAF7F2]/85 sm:text-base"
+              className="mt-4 text-[17px] leading-relaxed text-[#F7F5E9]/88"
             >
               Meaningful encounters with Sri Lanka&apos;s living traditions —
-              supporting rural communities, spice artisans, tea pluckers, local
-              fishermen, and conservation naturalists.
+              supporting village families, spice artisans, tea pluckers, local
+              fishermen, and wildlife naturalists.
             </p>
           </div>
         </section>

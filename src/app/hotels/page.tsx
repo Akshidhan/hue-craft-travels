@@ -8,9 +8,9 @@ import { HotelsClient } from "@/components/hotels/HotelsClient";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Hotels & Accommodation Enquiry",
+  title: "Hotels & Stays",
   description:
-    "Book Luxury Hotels, Boutique Hotels, Private Villas, Resorts, Guest Houses, and Homestays across Sri Lanka and worldwide with Hue Craft.",
+    "Book luxury hotels, boutique stays, private villas, resorts, guest houses, and homestays across Sri Lanka and worldwide with elsewhere Travels & Tours.",
   path: "/hotels",
   image: "/images/intl-dubai-maldives.jpg",
   imageAlt: "Luxury resorts, boutique villas and hotels across Sri Lanka and worldwide",
@@ -20,7 +20,7 @@ export default function HotelsPage() {
   return (
     <SiteShell>
       <HeroChoreography>
-        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
+        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#F7F5E9]">
           <div data-hero-bg className="absolute inset-0">
             <Image
               src="/images/intl-dubai-maldives.jpg"
@@ -35,28 +35,28 @@ export default function HotelsPage() {
             <Breadcrumbs
               items={[
                 { label: "Home", href: "/" },
-                { label: "Hotels & Accommodation", href: "/hotels" },
+                { label: "Hotels & stays", href: "/hotels" },
               ]}
             />
             <p
               data-hero-support
-              className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]"
+              className="text-[15px] font-medium text-[#E3B85C]"
             >
-              Handpicked Stays · Sri Lanka &amp; Global
+              Handpicked stays · Sri Lanka &amp; worldwide
             </p>
             <h1
               data-hero-lead
-              className="mt-3 font-display text-4xl font-semibold sm:text-5xl lg:text-6xl"
+              className="mt-2 font-display text-[44px] font-normal leading-[1.04] sm:text-[64px] lg:text-[76px]"
             >
-              Hotels &amp; Accommodation
+              Hotels &amp; <em className="italic text-[#E3B85C]">stays</em>
             </h1>
             <p
               data-hero-support
-              className="mt-4 text-sm leading-relaxed text-[#FAF7F2]/85 sm:text-base"
+              className="mt-4 text-[17px] leading-relaxed text-[#F7F5E9]/88"
             >
-              From five-star coastal resorts and heritage tea bungalows to
-              private pool villas, charming guest houses, and authentic rural
-              homestays — tailored to your dates and budget.
+              From coastal resorts and heritage tea bungalows to private pool
+              villas, charming guest houses, and authentic rural homestays —
+              chosen around your dates and budget.
             </p>
           </div>
         </section>

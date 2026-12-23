@@ -13,9 +13,9 @@ import { queryKeys } from "@/lib/query-keys";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "International Tour Packages",
+  title: "Trips Abroad — International Holidays",
   description:
-    "Curated international holiday packages from Sri Lanka to Japan, Singapore, Malaysia, Thailand, India, Maldives, Dubai, Europe, and Australia.",
+    "Curated international holidays from Sri Lanka to Japan, Singapore, Malaysia, Thailand, India, Maldives, Dubai, Europe, and Australia.",
   path: "/international-tours",
   image: "/images/intl-japan.jpg",
   imageAlt: "International holiday packages from Sri Lanka to Japan, Europe, Dubai and Maldives",
@@ -32,9 +32,8 @@ export default async function InternationalToursPage() {
 
   return (
     <SiteShell>
-      {/* Page Hero */}
       <HeroChoreography>
-        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
+        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#F7F5E9]">
           <div data-hero-bg className="absolute inset-0">
             <Image
               src="/images/intl-japan.jpg"
@@ -49,28 +48,28 @@ export default async function InternationalToursPage() {
             <Breadcrumbs
               items={[
                 { label: "Home", href: "/" },
-                { label: "International Tours", href: "/international-tours" },
+                { label: "Trips abroad", href: "/international-tours" },
               ]}
             />
             <p
               data-hero-support
-              className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]"
+              className="text-[15px] font-medium text-[#E3B85C]"
             >
-              Outbound Holidays From Sri Lanka
+              Outbound holidays from Sri Lanka
             </p>
             <h1
               data-hero-lead
-              className="mt-3 font-display text-4xl font-semibold sm:text-5xl lg:text-6xl"
+              className="mt-2 font-display text-[44px] font-normal leading-[1.04] sm:text-[64px] lg:text-[76px]"
             >
-              International Tour Packages
+              Go <em className="italic text-[#E3B85C]">further</em> from home
             </h1>
             <p
               data-hero-support
-              className="mt-4 text-sm leading-relaxed text-[#FAF7F2]/85 sm:text-base"
+              className="mt-4 text-[17px] leading-relaxed text-[#F7F5E9]/88"
             >
-              Explore thoughtfully curated itineraries across Japan, Singapore,
-              Malaysia, Thailand, India, Maldives, Dubai, Europe, and Australia —
-              complete with flight ticketing, visa guidance, and handpicked stays.
+              Thoughtfully planned holidays across Japan, Singapore, Malaysia,
+              Thailand, India, Maldives, Dubai, Europe, and Australia — with
+              flights, hotels, and visa help coordinated by one Colombo team.
             </p>
           </div>
         </section>
@@ -83,8 +82,8 @@ export default async function InternationalToursPage() {
           filterOptions={INTERNATIONAL_DESTINATIONS}
           enquiryType="tour_international"
           defaultCurrency="USD"
-          customCtaTitle="Request a Customised International Package"
-          customCtaSubtitle="Looking for a multi-country route, special honeymoon upgrades, or specific Colombo flight dates? Our outbound team builds custom global holidays to match your exact dates and budget."
+          customCtaTitle="Request a customised international holiday"
+          customCtaSubtitle="Looking for a multi-country route, honeymoon upgrades, or specific Colombo flight dates? Tell us your idea and we will build your route."
         />
       </HydrationBoundary>
 

@@ -12,9 +12,9 @@ import { queryKeys } from "@/lib/query-keys";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Vehicle Rental & Chauffeur Fleet",
+  title: "Cars, Vans & Private Drivers",
   description:
-    "Rent reliable Cars, SUVs, Vans, Toyota KDH High-Roof vehicles, Minibuses, Luxury cars, and 24/7 Bandaranaike Airport transfers across Sri Lanka.",
+    "Reliable hybrid cars, 4WD SUVs, touring vans, Toyota KDH high-roof vans, minibuses, luxury cars, and 24/7 airport transfers across Sri Lanka.",
   path: "/vehicles",
   image: "/images/vehicle-fleet.jpg",
   imageAlt: "Chauffeur-driven cars, SUVs, KDH vans and airport transfer fleet in Sri Lanka",
@@ -32,7 +32,7 @@ export default async function VehiclesPage() {
   return (
     <SiteShell>
       <HeroChoreography>
-        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
+        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#F7F5E9]">
           <div data-hero-bg className="absolute inset-0">
             <Image
               src="/images/vehicle-fleet.jpg"
@@ -47,28 +47,29 @@ export default async function VehiclesPage() {
             <Breadcrumbs
               items={[
                 { label: "Home", href: "/" },
-                { label: "Vehicle Rental", href: "/vehicles" },
+                { label: "Cars and vans", href: "/vehicles" },
               ]}
             />
             <p
               data-hero-support
-              className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]"
+              className="text-[15px] font-medium text-[#E3B85C]"
             >
-              Island-Wide Transport &amp; Transfers
+              Island-wide transport &amp; airport transfers
             </p>
             <h1
               data-hero-lead
-              className="mt-3 font-display text-4xl font-semibold sm:text-5xl lg:text-6xl"
+              className="mt-2 font-display text-[44px] font-normal leading-[1.04] sm:text-[64px] lg:text-[76px]"
             >
-              Vehicle Rental &amp; Chauffeur Services
+              A comfortable <em className="italic text-[#E3B85C]">ride</em>,
+              always
             </h1>
             <p
               data-hero-support
-              className="mt-4 text-sm leading-relaxed text-[#FAF7F2]/85 sm:text-base"
+              className="mt-4 text-[17px] leading-relaxed text-[#F7F5E9]/88"
             >
-              Well-maintained cars, SUVs, vans, KDH vehicles, minibuses, luxury
-              sedans, and punctual airport transfer fleets managed with trusted
-              Sri Lankan transport partners.
+              Every car comes with a driver who knows the roads — hybrid sedans,
+              4WD SUVs, touring vans, KDH high-roof vans, minibuses, luxury
+              cars, and 24/7 airport transfers.
             </p>
           </div>
         </section>

@@ -1,9 +1,9 @@
 export const siteConfig = {
-  brandName: "Hue Craft Travels & Tourism",
-  shortName: "Hue Craft",
-  tagline: "Discover More. Travel Better. Experience Differently.",
+  brandName: "elsewhere Travels & Tours",
+  shortName: "elsewhere",
+  tagline: "There's more out there.",
   description:
-    "Sri Lanka's complete travel and tourism platform — connecting Sri Lankan travellers with the world and welcoming international visitors to experience the authentic beauty of Sri Lanka.",
+    "Private tours across Sri Lanka, holidays around the world, 22-country visa guidance, flights, curated stays, and chauffeur vehicles — all planned by one team in Colombo.",
   locale: "en" as const,
   supportedLocales: ["en"] as const,
   plannedLocales: ["en", "si", "ta"] as const,
@@ -23,7 +23,7 @@ export const siteConfig = {
   },
   legal: {
     visaDisclaimer:
-      "Hue Craft Travels & Tourism provides professional visa guidance, application preparation, and document checking strictly within legally permitted and authorised scopes. We do not guarantee visa approval. All final visa decisions, processing times, and fee schedules rest solely with the relevant embassy, consulate, or immigration authority.",
+      "elsewhere Travels & Tours provides professional visa guidance, application preparation, and document checking strictly within legally permitted and authorised scopes. We do not guarantee visa approval. All final visa decisions, processing times, and fee schedules rest solely with the relevant embassy, consulate, or immigration authority.",
     vehicleAvailabilityNote:
       "Vehicle availability is confirmed directly with our vetted Sri Lankan partner fleet providers prior to final booking confirmation.",
   },
@@ -34,18 +34,18 @@ export type Locale = "en";
 export const enDictionary = {
   nav: {
     home: "Home",
-    about: "About Us",
-    visaServices: "Visa Services",
-    flightBooking: "Flight Booking",
-    internationalTours: "International Tours",
-    sriLankaTours: "Sri Lanka Tours",
-    domesticTours: "Domestic Tours",
-    vehicleRental: "Vehicle Rental",
-    hotels: "Hotels & Accommodation",
-    experiences: "Travel Experiences",
-    customiseTrip: "Customise Your Trip",
-    contact: "Contact Us",
-    planMyTrip: "Plan My Trip",
+    about: "About us",
+    visaServices: "Visa help",
+    flightBooking: "Flights",
+    internationalTours: "Trips abroad",
+    sriLankaTours: "Sri Lanka tours",
+    domesticTours: "Local tours",
+    vehicleRental: "Cars and vans",
+    hotels: "Hotels & stays",
+    experiences: "Experiences",
+    customiseTrip: "Plan my trip",
+    contact: "Contact",
+    planMyTrip: "Plan my trip",
     whatsapp: "WhatsApp",
   },
   groups: {

@@ -1,12 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import {
-  Award,
-  Compass,
-  Headphones,
-  ShieldCheck,
-  Star,
-} from "lucide-react";
+import { Star } from "lucide-react";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 import {
@@ -22,10 +15,32 @@ interface TrustAndClosingSectionsProps {
   faqs: SiteFaq[];
 }
 
+const FOUR_STEPS = [
+  {
+    step: "1",
+    title: "Tell us your idea",
+    description: "Where, when and how many people.",
+  },
+  {
+    step: "2",
+    title: "Get your plan",
+    description: "A day by day route with a clear price.",
+  },
+  {
+    step: "3",
+    title: "Change anything",
+    description: "We adjust it until it feels right.",
+  },
+  {
+    step: "4",
+    title: "Go and enjoy",
+    description: "We stay on WhatsApp the whole way.",
+  },
+] as const;
+
 export function TrustAndClosingSections({
   testimonials,
   sampleTestimonialIds = [],
-  visaCountryCount = 22,
   faqs,
 }: TrustAndClosingSectionsProps) {
   const sampleIdSet = new Set(sampleTestimonialIds);
@@ -34,144 +49,81 @@ export function TrustAndClosingSections({
     visibleTestimonials.length > 0 &&
     visibleTestimonials.every((item) => sampleIdSet.has(item.id));
 
-  const whyChooseItems = [
-    {
-      icon: Compass,
-      title: "One Colombo Operations Desk",
-      description: `Flights, ${visaCountryCount}-country visa guidance, hotels, chauffeur vehicles, and tailor-made tours coordinated by one team.`,
-    },
-    {
-      icon: ShieldCheck,
-      title: "Transparent & Compliant Operations",
-      description:
-        "Honest pricing in USD or LKR, ethical visa guidance with official embassy sources, and supplier-verified fleet availability.",
-    },
-    {
-      icon: Award,
-      title: "Local Sri Lankan Roots, Global Standards",
-      description:
-        "Deep island relationships supporting rural artisans, boutique estates, and vetted global partners across Asia, Europe, and Oceania.",
-    },
-    {
-      icon: Headphones,
-      title: "Direct WhatsApp Travel Desk",
-      description:
-        "Real travel consultants monitoring your arrival, hotel check-ins, and itinerary from your first enquiry until you return home.",
-    },
-  ];
-
   return (
     <>
-      {/* Section 12: Customised Tour Planning Banner */}
-      <section className="bg-[#FAF7F2] py-20">
-        <div className="section-container">
-          <ScrollReveal
-            parallaxBg
-            className="relative overflow-hidden rounded-3xl bg-[#0B3B2E] p-8 text-[#FAF7F2] shadow-xl sm:p-12 lg:p-16"
-          >
-            <div data-parallax-bg className="absolute inset-0">
-              <Image
-                src="/images/sri-lanka-ella.jpg"
-                alt=""
-                fill
-                sizes="(max-width: 1280px) 100vw, 1280px"
-                className="object-cover opacity-25"
-              />
-            </div>
-            <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-8">
-                <p className="text-sm font-medium text-[#E0B764]">
-                  Bespoke Trip Builder
-                </p>
-                <h2 className="mt-2 font-display text-4xl font-semibold leading-tight sm:text-5xl">
-                  Build a Custom Itinerary in 4 Steps
-                </h2>
-                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#FAF7F2]/90 sm:text-base">
-                  Choose your destinations, pace, budget, boutique hotels or
-                  villas, private chauffeur vehicle, and authentic activities.
-                  Our specialists will prepare a personalised day-by-day route
-                  and written quotation.
-                </p>
-              </div>
-              <div className="flex flex-col items-start lg:col-span-4 lg:items-end">
-                <Link
-                  href="/customise-trip"
-                  className="press-feedback inline-flex min-h-12 items-center justify-center rounded-full bg-[#C6973F] px-7 py-3.5 text-sm font-bold text-[#0B3B2E] shadow-md hover:bg-[#d8aa50]"
-                >
-                  Start Customising My Trip
-                </Link>
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* Section 13: Why Choose Us */}
-      <section className="border-y border-[#E3D9C8] bg-[#F1EAE0] py-20">
+      {/* Your trip in 4 easy steps — Sage #DCE6DF */}
+      <section className="border-y border-[#C9D6CE] bg-[#DCE6DF] py-20 lg:py-24">
         <div className="section-container">
           <SectionHeading
-            eyebrow="Why Choose Hue Craft"
-            title="How Our Colombo Desk Works"
+            title={
+              <>
+                Your trip in 4 <em className="italic">easy</em> steps
+              </>
+            }
             align="center"
           />
-          <StaggerGrid className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {whyChooseItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="border-t border-[#0B3B2E]/25 pt-5"
-                >
-                  <Icon
-                    className="h-5 w-5 text-[#0B3B2E]"
-                    aria-hidden="true"
-                  />
-                  <h3 className="mt-3 font-display text-2xl font-semibold text-[#0B3B2E]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4E5D57]">
-                    {item.description}
-                  </p>
-                </div>
-              );
-            })}
+
+          <StaggerGrid className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {FOUR_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-2xl border border-[#C9D6CE] bg-white p-6"
+              >
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#0B3B2E] font-sans text-[16px] font-bold text-[#F7F5E9]">
+                  {item.step}
+                </span>
+                <h3 className="mt-4 font-sans text-[22px] font-bold leading-snug text-[#0B3B2E]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#14231C]/80">
+                  {item.description}
+                </p>
+              </div>
+            ))}
           </StaggerGrid>
         </div>
       </section>
 
-      {/* Section 14: Customer Testimonials (sample cards explicitly marked, real approved reviews unbadged) */}
-      <section className="bg-[#FAF7F2] py-20">
+      {/* Traveller Stories — Cream #F7F5E9 */}
+      <section className="bg-[#F7F5E9] py-20 lg:py-24">
         <div className="section-container">
           <SectionHeading
-            eyebrow={allShownAreSamples ? "Preview Reviews" : "Traveller Reviews"}
             title={
-              allShownAreSamples ? "Sample Traveller Stories" : "Traveller Stories"
+              allShownAreSamples ? (
+                <>
+                  Sample traveller <em className="italic">stories</em>
+                </>
+              ) : (
+                <>
+                  Traveller <em className="italic">stories</em>
+                </>
+              )
             }
             subtitle={
               allShownAreSamples
                 ? "Preview layout using sample stories during pre-launch staging. Verified client reviews will appear here after launch."
-                : "Approved feedback submitted by Hue Craft travellers."
+                : "Approved reviews from elsewhere travellers."
             }
             actionHref="/contact#feedback"
-            actionLabel="Share Your Review"
+            actionLabel="Share your review"
           />
           {visibleTestimonials.length === 0 ? (
-            <p className="mt-10 text-sm text-[#4E5D57]">
+            <p className="mt-10 text-[15px] text-[#14231C]/75">
               Verified traveller reviews will appear here once published.
             </p>
           ) : (
-            <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <StaggerGrid className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
               {visibleTestimonials.map((t) => {
                 const isSample = sampleIdSet.has(t.id);
                 return (
                   <blockquote
                     key={t.id}
-                    className="flex flex-col justify-between rounded-2xl border border-[#E3D9C8] bg-white p-6"
+                    className="flex flex-col justify-between rounded-2xl border border-[#C9D6CE] bg-white p-6"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <div
-                          className="flex gap-1 text-[#9E7222]"
+                          className="flex gap-1 text-[#0B3B2E]"
                           aria-label={`${t.rating} out of 5 stars`}
                         >
                           {Array.from({ length: t.rating }).map((_, idx) => (
@@ -183,21 +135,21 @@ export function TrustAndClosingSections({
                           ))}
                         </div>
                         {isSample && (
-                          <span className="rounded-md bg-[#F1EAE0] px-2 py-0.5 text-xs font-medium text-[#4E5D57]">
+                          <span className="rounded-full bg-[#DCE6DF] px-2.5 py-0.5 text-xs font-medium text-[#0B3B2E]">
                             Sample
                           </span>
                         )}
                       </div>
-                      <p className="mt-4 text-sm leading-relaxed text-[#17211E]/90">
+                      <p className="mt-4 text-[15px] leading-relaxed text-[#14231C]">
                         &ldquo;{t.quote}&rdquo;
                       </p>
                     </div>
-                    <footer className="mt-6 border-t border-[#F1EAE0] pt-4">
-                      <p className="text-sm font-semibold text-[#0B3B2E]">
+                    <footer className="mt-6 border-t border-[#DCE6DF] pt-4">
+                      <p className="text-[15px] font-bold text-[#0B3B2E]">
                         {t.customer_name}
                       </p>
-                      <p className="text-xs text-[#4E5D57]">
-                        {t.origin_country}, {t.trip_type}
+                      <p className="text-[14px] text-[#14231C]/70">
+                        {t.origin_country} · {t.trip_type}
                       </p>
                     </footer>
                   </blockquote>
@@ -208,23 +160,45 @@ export function TrustAndClosingSections({
         </div>
       </section>
 
-      {/* Section 15: Frequently Asked Questions */}
-      <section className="border-t border-[#E3D9C8] bg-[#F1EAE0] py-20">
+      {/* Good questions (FAQ) — Sage #DCE6DF */}
+      <section className="border-t border-[#C9D6CE] bg-[#DCE6DF] py-20 lg:py-24">
         <div className="section-container max-w-4xl">
           <SectionHeading
-            eyebrow="Questions Answered"
-            title="Frequently Asked Questions"
-            subtitle="Clear answers about booking holidays, Sri Lanka travel seasons, visa guidance, and fleet charters."
+            title={
+              <>
+                Good <em className="italic">questions</em>
+              </>
+            }
+            subtitle="Clear answers about holidays, Sri Lanka travel seasons, visa help, and private vehicles."
             align="center"
           />
           {faqs.length === 0 ? (
-            <p className="mt-10 text-center text-sm text-[#4E5D57]">
+            <p className="mt-10 text-center text-[15px] text-[#14231C]/75">
               Frequently asked questions are being updated. Contact our travel
               desk directly with any question.
             </p>
           ) : (
             <FaqAccordion faqs={faqs} />
           )}
+        </div>
+      </section>
+
+      {/* Signature Closing CTA Band — Forest green #0B3B2E */}
+      <section className="bg-[#0B3B2E] py-20 text-[#F7F5E9] lg:py-24">
+        <div className="section-container">
+          <ScrollReveal className="flex flex-col items-center text-center">
+            <h2 className="font-display text-[44px] font-normal leading-[1.04] tracking-[-0.015em] text-[#F7F5E9] sm:text-[64px] lg:text-[76px]">
+              So, <em className="italic text-[#E3B85C]">where else?</em>
+            </h2>
+            <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-[#F7F5E9]/85 sm:text-[19px]">
+              Tell us your idea and we will plan the rest.
+            </p>
+            <div className="mt-8">
+              <Link href="/customise-trip" className="btn-special">
+                Plan my trip
+              </Link>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
     </>

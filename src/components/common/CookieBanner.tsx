@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Cookie } from "lucide-react";
 
-const STORAGE_KEY = "huecraft_cookie_consent_v1";
+const STORAGE_KEY = "elsewhere_cookie_consent_v1";
+const LEGACY_STORAGE_KEY = "huecraft_cookie_consent_v1";
 const HAS_ANALYTICS = Boolean(process.env.NEXT_PUBLIC_GA_ID);
 
 function notifyBannerVisibility(open: boolean) {
   if (typeof window !== "undefined") {
     window.dispatchEvent(
-      new CustomEvent("huecraft:cookie-banner", { detail: { open } })
+      new CustomEvent("elsewhere:cookie-banner", { detail: { open } })
     );
   }
 }
@@ -21,7 +22,7 @@ export function CookiePreferencesButton() {
       type="button"
       onClick={() => {
         if (typeof window !== "undefined") {
-          window.dispatchEvent(new CustomEvent("huecraft:open-cookie-banner"));
+          window.dispatchEvent(new CustomEvent("elsewhere:open-cookie-banner"));
         }
       }}
       className="transition-colors hover:text-white"
@@ -36,7 +37,9 @@ export function CookieBanner() {
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
+      const saved =
+        window.localStorage.getItem(STORAGE_KEY) ||
+        window.localStorage.getItem(LEGACY_STORAGE_KEY);
       if (!saved) {
         setVisible(true);
         notifyBannerVisibility(true);
@@ -50,9 +53,9 @@ export function CookieBanner() {
       notifyBannerVisibility(true);
     }
 
-    window.addEventListener("huecraft:open-cookie-banner", handleReopen);
+    window.addEventListener("elsewhere:open-cookie-banner", handleReopen);
     return () => {
-      window.removeEventListener("huecraft:open-cookie-banner", handleReopen);
+      window.removeEventListener("elsewhere:open-cookie-banner", handleReopen);
       notifyBannerVisibility(false);
     };
   }, []);
@@ -60,6 +63,9 @@ export function CookieBanner() {
   function respond(choice: "accepted" | "essential") {
     try {
       window.localStorage.setItem(STORAGE_KEY, choice);
+      window.dispatchEvent(
+        new CustomEvent("elsewhere:cookie-consent", { detail: { choice } })
+      );
       window.dispatchEvent(
         new CustomEvent("huecraft:cookie-consent", { detail: { choice } })
       );
@@ -76,7 +82,7 @@ export function CookieBanner() {
     <aside
       role="region"
       aria-label="Cookie and data protection notice"
-      className="banner-enter fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-2xl rounded-2xl border border-[#E3D9C8] bg-white p-4 shadow-xl sm:left-6 sm:right-auto sm:p-5"
+      className="banner-enter fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-2xl rounded-2xl border border-[#C9D6CE] bg-white p-4 shadow-xl sm:left-6 sm:right-auto sm:p-5"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
@@ -84,7 +90,7 @@ export function CookieBanner() {
             className="mt-0.5 h-5 w-5 shrink-0 text-[#0B3B2E]"
             aria-hidden="true"
           />
-          <p className="text-xs leading-relaxed text-[#4E5D57]">
+          <p className="text-[14px] leading-relaxed text-[#14231C]/80">
             {HAS_ANALYTICS
               ? "We use essential cookies for travel enquiries and optional analytics cookies with your permission."
               : "We use essential cookies for travel enquiries. Optional analytics are only enabled when configured and accepted."}{" "}
@@ -102,16 +108,16 @@ export function CookieBanner() {
           <button
             type="button"
             onClick={() => respond("essential")}
-            className="press-feedback min-h-11 rounded-full border border-[#8D8679] px-4 py-2 text-xs font-medium text-[#17211E] hover:bg-[#FAF7F2]"
+            className="press-feedback min-h-11 rounded-full border border-[#0B3B2E] px-4 py-2 text-[14px] font-semibold text-[#0B3B2E] hover:bg-[#DCE6DF]"
           >
-            Essential Only
+            Essential only
           </button>
           <button
             type="button"
             onClick={() => respond("accepted")}
-            className="press-feedback min-h-11 rounded-full bg-[#0B3B2E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#125442]"
+            className="press-feedback min-h-11 rounded-full bg-[#0B3B2E] px-4 py-2 text-[14px] font-semibold text-[#F7F5E9] hover:bg-[#0e4a3a]"
           >
-            Accept All
+            Accept all
           </button>
         </div>
       </div>

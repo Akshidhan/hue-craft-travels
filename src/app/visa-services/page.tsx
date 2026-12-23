@@ -12,9 +12,9 @@ import { queryKeys } from "@/lib/query-keys";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Visa Assistance Services (22 Countries)",
+  title: "Visa Help (22 Countries)",
   description:
-    "22-country visa guidance from Sri Lanka with official embassy links, checkable document checklists, fees & appointment support for Asia, Europe, Middle East & more.",
+    "22-country visa guidance from Sri Lanka with official embassy links, clear document checklists, government fees & appointment help for Asia, Europe & beyond.",
   path: "/visa-services",
   image: "/images/intl-europe.jpg",
   imageAlt: "Global visa assistance and 22-country document checklists from Sri Lanka",
@@ -32,7 +32,7 @@ export default async function VisaServicesPage() {
   return (
     <SiteShell>
       <HeroChoreography>
-        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
+        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#F7F5E9]">
           <div data-hero-bg className="absolute inset-0">
             <Image
               src="/images/intl-europe.jpg"
@@ -47,28 +47,29 @@ export default async function VisaServicesPage() {
             <Breadcrumbs
               items={[
                 { label: "Home", href: "/" },
-                { label: "Visa Services", href: "/visa-services" },
+                { label: "Visa help", href: "/visa-services" },
               ]}
             />
             <p
               data-hero-support
-              className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]"
+              className="text-[15px] font-medium text-[#E3B85C]"
             >
-              Dedicated Visa Desk · Asia · Middle East · Europe · Global
+              Asia · Middle East · Europe · Global
             </p>
             <h1
               data-hero-lead
-              className="mt-3 font-display text-4xl font-semibold sm:text-5xl lg:text-6xl"
+              className="mt-2 font-display text-[44px] font-normal leading-[1.04] sm:text-[64px] lg:text-[76px]"
             >
-              Global Visa Assistance &amp; Document Support
+              Visa help for 22{" "}
+              <em className="italic text-[#E3B85C]">countries</em>
             </h1>
             <p
               data-hero-support
-              className="mt-4 text-sm leading-relaxed text-[#FAF7F2]/85 sm:text-base"
+              className="mt-4 text-[17px] leading-relaxed text-[#F7F5E9]/88"
             >
-              Clear checklists, verified official immigration links, appointment
-              guidance, and pre-submission document checking across 22 initial
-              destination countries.
+              Clear checklists, official embassy links, appointment guidance,
+              and careful form checks. The embassy always makes the final
+              decision.
             </p>
           </div>
         </section>

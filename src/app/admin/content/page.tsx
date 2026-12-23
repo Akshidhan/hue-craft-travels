@@ -5,12 +5,18 @@ import { Check, Loader2, Sparkles, Trash2, Upload } from "lucide-react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { SubjectPopUploader } from "@/components/admin/SubjectPopUploader";
 import { PopOutDestinationCard } from "@/components/common/PopOutDestinationCard";
+import { useCurrency } from "@/components/providers/CurrencyProvider";
 import {
   useAdminContentMutations,
   useAdminContentQuery,
   useAdminMeQuery,
 } from "@/hooks/admin/use-admin";
-import { cn, formatCurrency } from "@/lib/utils";
+import {
+  convertCurrency,
+  formatCurrencyAmount,
+  getVehicleUsdRate,
+} from "@/lib/currency";
+import { cn } from "@/lib/utils";
 import type {
   FeaturedDestination,
   SiteFaq,
@@ -40,11 +46,21 @@ function slugify(value: string) {
 export default function AdminContentPage() {
   const { data: me } = useAdminMeQuery();
   const isAdmin = me?.role === "admin";
+  const { usdToLkrRate, rateSource } = useCurrency();
+
   const [tab, setTab] = useState<ContentTab>("featured_destinations");
   const [uploading, setUploading] = useState(false);
   const [uploadedUrl, setUploadedUrl] = useState<string | null>(null);
   const [inlineBusyId, setInlineBusyId] = useState<string | null>(null);
   const [inlineNotice, setInlineNotice] = useState<string | null>(null);
+
+  // Inline USD price drafts keyed by record ID
+  const [vehicleUsdDrafts, setVehicleUsdDrafts] = useState<
+    Record<number, string>
+  >({});
+  const [tourUsdDrafts, setTourUsdDrafts] = useState<Record<number, string>>(
+    {}
+  );
 
   const featuredQuery = useAdminContentQuery<FeaturedDestination>(
     "featured_destinations"
@@ -163,6 +179,75 @@ export default function AdminContentPage() {
     }
   }
 
+  function handleSaveVehiclePrice(v: Vehicle) {
+    const currentUsd = getVehicleUsdRate(v);
+    const raw = vehicleUsdDrafts[v.id] ?? String(currentUsd);
+    const parsedUsd = Number(raw);
+    if (!Number.isFinite(parsedUsd) || parsedUsd <= 0) {
+      setInlineNotice("Please enter a valid positive USD daily rate.");
+      return;
+    }
+    const roundedUsd = Math.round(parsedUsd * 100) / 100;
+    const syncedLkr = convertCurrency(roundedUsd, "USD", "LKR", usdToLkrRate);
+    vehicleMut.update.mutate(
+      {
+        id: v.id,
+        patch: {
+          daily_rate_usd: roundedUsd,
+          daily_rate_lkr: syncedLkr,
+        },
+      },
+      {
+        onSuccess: () => {
+          setInlineNotice(
+            `Updated ${v.name} to ${formatCurrencyAmount(roundedUsd, "USD")}/day (≈ ${formatCurrencyAmount(syncedLkr, "LKR")}/day).`
+          );
+          setVehicleUsdDrafts((prev) => {
+            const next = { ...prev };
+            delete next[v.id];
+            return next;
+          });
+        },
+      }
+    );
+  }
+
+  function handleSaveTourPrice(t: TourPackage) {
+    const currentUsd =
+      t.currency === "USD"
+        ? t.starting_price
+        : convertCurrency(t.starting_price, t.currency, "USD", usdToLkrRate);
+    const raw = tourUsdDrafts[t.id] ?? String(currentUsd);
+    const parsedUsd = Number(raw);
+    if (!Number.isFinite(parsedUsd) || parsedUsd <= 0) {
+      setInlineNotice("Please enter a valid positive USD starting price.");
+      return;
+    }
+    const roundedUsd = Math.round(parsedUsd * 100) / 100;
+    const previewLkr = convertCurrency(roundedUsd, "USD", "LKR", usdToLkrRate);
+    tourMut.update.mutate(
+      {
+        id: t.id,
+        patch: {
+          starting_price: roundedUsd,
+          currency: "USD",
+        },
+      },
+      {
+        onSuccess: () => {
+          setInlineNotice(
+            `Updated ${t.title} to ${formatCurrencyAmount(roundedUsd, "USD")} (≈ ${formatCurrencyAmount(previewLkr, "LKR")} when switched to LKR).`
+          );
+          setTourUsdDrafts((prev) => {
+            const next = { ...prev };
+            delete next[t.id];
+            return next;
+          });
+        },
+      }
+    );
+  }
+
   const sortedFeatured = [...(featuredQuery.data ?? [])].sort(
     (a, b) => a.sort_order - b.sort_order || a.id - b.id
   );
@@ -176,7 +261,7 @@ export default function AdminContentPage() {
   return (
     <AdminShell
       title="Content & Pop-Out Media Manager"
-      subtitle="Add featured & visa destinations with automated subject detection, manage fleet supplier confirmations, tours, testimonials, and FAQs"
+      subtitle="Add featured & visa destinations with automated subject detection, set canonical USD pricing (auto-converted to LKR for visitors), and manage fleet availability, reviews & FAQs"
     >
       {/* Tabs + Quick Media Upload Utility */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -185,8 +270,8 @@ export default function AdminContentPage() {
             [
               ["featured_destinations", "Featured Destinations (3D Pop-Out)"],
               ["visa_countries", "Visa Destinations (3D Pop-Out)"],
-              ["vehicles", "Vehicles & Availability"],
-              ["tour_packages", "Tour Packages"],
+              ["vehicles", "Vehicles & USD Rates"],
+              ["tour_packages", "Tour Packages & USD Rates"],
               ["testimonials", "Customer Feedback"],
               ["faqs", "FAQs"],
             ] as const
@@ -199,7 +284,7 @@ export default function AdminContentPage() {
                 "press-feedback rounded-full px-4 py-2 text-xs font-semibold",
                 tab === id
                   ? "bg-[#0B3B2E] text-white"
-                  : "border border-[#E3D9C8] bg-white text-[#4E5D57] hover:border-[#0B3B2E]"
+                  : "border border-[#C9D6CE] bg-white text-[#14231C]/75 hover:border-[#0B3B2E]"
               )}
             >
               {label}
@@ -207,8 +292,8 @@ export default function AdminContentPage() {
           ))}
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#C6973F] bg-white px-4 py-2 text-xs font-semibold text-[#0B3B2E] transition-colors hover:bg-[#FAF7F2]">
-          <Upload className="h-3.5 w-3.5 text-[#C6973F]" />
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#0B3B2E] bg-white px-4 py-2 text-xs font-semibold text-[#0B3B2E] transition-colors hover:bg-[#DCE6DF]/50">
+          <Upload className="h-3.5 w-3.5 text-[#0B3B2E]" />
           {uploading ? "Uploading..." : "Raw Upload to Storage"}
           <input
             type="file"
@@ -220,7 +305,7 @@ export default function AdminContentPage() {
       </div>
 
       {uploadedUrl && (
-        <div className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-emerald-300 bg-emerald-50 p-4 text-xs text-emerald-900">
+        <div className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-[#C9D6CE] bg-[#DCE6DF]/65 p-4 text-xs text-[#0B3B2E]">
           <div className="truncate">
             <strong>Uploaded to Supabase Storage (`media`):</strong>{" "}
             <a
@@ -235,7 +320,7 @@ export default function AdminContentPage() {
           <button
             type="button"
             onClick={() => navigator.clipboard?.writeText(uploadedUrl)}
-            className="shrink-0 rounded-full bg-emerald-800 px-3 py-1 font-semibold text-white"
+            className="shrink-0 rounded-full bg-[#0B3B2E] px-3 py-1 font-semibold text-white"
           >
             Copy URL
           </button>
@@ -243,7 +328,7 @@ export default function AdminContentPage() {
       )}
 
       {inlineNotice && (
-        <div className="mb-6 rounded-2xl border border-[#C6973F]/50 bg-[#FFFDF8] px-4 py-3 text-xs font-medium text-[#0B3B2E]">
+        <div className="mb-6 rounded-2xl border border-[#C9D6CE] bg-[#DCE6DF]/55 px-4 py-3 text-xs font-medium text-[#0B3B2E]">
           {inlineNotice}
         </div>
       )}
@@ -282,13 +367,13 @@ export default function AdminContentPage() {
                 }
               );
             }}
-            className="space-y-5 rounded-3xl border border-[#E3D9C8] bg-white p-6"
+            className="space-y-5 rounded-3xl border border-[#C9D6CE] bg-white p-6"
           >
             <div>
-              <h2 className="font-display text-2xl font-semibold text-[#0B3B2E]">
+              <h2 className="font-sans text-xl font-bold text-[#0B3B2E]">
                 Add Featured Destination
               </h2>
-              <p className="mt-1 text-xs text-[#4E5D57]">
+              <p className="mt-1 text-xs text-[#14231C]/70">
                 Upload a photo below to automatically detect and isolate the
                 main subject so it overflows out of the homepage card.
               </p>
@@ -300,19 +385,19 @@ export default function AdminContentPage() {
                 value={destName}
                 onChange={(e) => setDestName(e.target.value)}
                 placeholder="Destination Name * (e.g., Mirissa)"
-                className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-xs"
+                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C]"
               />
               <input
                 required
                 value={destRegion}
                 onChange={(e) => setDestRegion(e.target.value)}
                 placeholder="Region * (e.g., South Coast)"
-                className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-xs"
+                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C]"
               />
               <select
                 value={destHref}
                 onChange={(e) => setDestHref(e.target.value)}
-                className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-xs"
+                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C]"
               >
                 <option value="/sri-lanka-tours">Link → Sri Lanka Tours</option>
                 <option value="/international-tours">
@@ -322,7 +407,7 @@ export default function AdminContentPage() {
                 <option value="/experiences">Link → Experiences</option>
                 <option value="/customise-trip">Link → Customise Trip</option>
               </select>
-              <label className="flex items-center gap-2 rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-xs text-[#0B3B2E]">
+              <label className="flex items-center gap-2 rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#0B3B2E]">
                 <input
                   type="checkbox"
                   checked={destIsLarge}
@@ -336,7 +421,7 @@ export default function AdminContentPage() {
                 value={destHighlight}
                 onChange={(e) => setDestHighlight(e.target.value)}
                 placeholder="Short highlight * (e.g., Blue whale watching & golden palm coves)"
-                className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-xs sm:col-span-2 lg:col-span-4"
+                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C] sm:col-span-2 lg:col-span-4"
               />
             </div>
 
@@ -382,7 +467,7 @@ export default function AdminContentPage() {
               return (
                 <div
                   key={item.id}
-                  className="flex flex-col justify-between rounded-3xl border border-[#E3D9C8] bg-white p-5"
+                  className="flex flex-col justify-between rounded-3xl border border-[#C9D6CE] bg-white p-5"
                 >
                   <PopOutDestinationCard
                     preview
@@ -394,12 +479,12 @@ export default function AdminContentPage() {
                     size="compact"
                   />
 
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#F1EAE0] pt-4">
-                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#C6973F] bg-[#FFFDF8] px-3 py-1.5 text-[11px] font-semibold text-[#0B3B2E] hover:bg-[#FAF7F2]">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#DCE6DF] pt-4">
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#0B3B2E] bg-[#F7F5E9] px-3 py-1.5 text-[11px] font-semibold text-[#0B3B2E] hover:bg-[#DCE6DF]">
                       {busy ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin text-[#C6973F]" />
+                        <Loader2 className="h-3.5 w-3.5 animate-spin text-[#0B3B2E]" />
                       ) : (
-                        <Sparkles className="h-3.5 w-3.5 text-[#C6973F]" />
+                        <Sparkles className="h-3.5 w-3.5 text-[#0B3B2E]" />
                       )}
                       {busy ? "Extracting..." : "Process New Photo"}
                       <input
@@ -430,8 +515,8 @@ export default function AdminContentPage() {
                         className={cn(
                           "rounded-full px-2.5 py-1 text-[11px] font-semibold",
                           item.is_large
-                            ? "bg-[#C6973F] text-[#0B3B2E]"
-                            : "border border-[#E3D9C8] text-[#4E5D57]"
+                            ? "bg-[#C6923C] text-[#14231C]"
+                            : "border border-[#C9D6CE] text-[#14231C]/75"
                         )}
                       >
                         {item.is_large ? "Large" : "Std"}
@@ -545,13 +630,13 @@ export default function AdminContentPage() {
                 }
               );
             }}
-            className="space-y-5 rounded-3xl border border-[#E3D9C8] bg-white p-6"
+            className="space-y-5 rounded-3xl border border-[#C9D6CE] bg-white p-6"
           >
             <div>
-              <h2 className="font-display text-2xl font-semibold text-[#0B3B2E]">
+              <h2 className="font-sans text-xl font-bold text-[#0B3B2E]">
                 Add Visa Destination (With Pop-Out Landmark)
               </h2>
-              <p className="mt-1 text-xs text-[#4E5D57]">
+              <p className="mt-1 text-xs text-[#14231C]/70">
                 Add a new country guide or upload a landmark photo for any
                 existing country below to automatically identify &amp; isolate
                 its popping subject.
@@ -564,12 +649,12 @@ export default function AdminContentPage() {
                 value={visaName}
                 onChange={(e) => setVisaName(e.target.value)}
                 placeholder="Country Name * (e.g., Turkey)"
-                className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-xs"
+                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C]"
               />
               <select
                 value={visaRegion}
                 onChange={(e) => setVisaRegion(e.target.value as VisaRegion)}
-                className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-xs"
+                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C]"
               >
                 <option value="Asia">Asia</option>
                 <option value="Middle East">Middle East</option>
@@ -578,10 +663,10 @@ export default function AdminContentPage() {
               </select>
               <input
                 value={visaFlagCode}
-                onChange={(e) => setVisaFlagCode(e.target.value)}
+                onChange={(e) => setVisaFlagCode(e.target.value.toUpperCase())}
                 placeholder="ISO Code (e.g., TR)"
                 maxLength={3}
-                className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-xs uppercase"
+                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C]"
               />
               <input
                 required
@@ -589,19 +674,19 @@ export default function AdminContentPage() {
                 value={visaOfficialUrl}
                 onChange={(e) => setVisaOfficialUrl(e.target.value)}
                 placeholder="Official Immigration URL *"
-                className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-xs"
+                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C]"
               />
               <input
                 value={visaProcessing}
                 onChange={(e) => setVisaProcessing(e.target.value)}
                 placeholder="Processing Time Summary"
-                className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-xs sm:col-span-2"
+                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C] sm:col-span-2"
               />
               <input
                 value={visaOverview}
                 onChange={(e) => setVisaOverview(e.target.value)}
                 placeholder="Brief Visa Overview"
-                className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-xs sm:col-span-2"
+                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C] sm:col-span-2"
               />
             </div>
 
@@ -643,7 +728,7 @@ export default function AdminContentPage() {
           {/* Existing Visa Countries with 1-Click Auto-Extract Photo Upload */}
           <div>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <h3 className="font-display text-2xl font-semibold text-[#0B3B2E]">
+              <h3 className="font-sans text-lg font-bold text-[#0B3B2E]">
                 Existing Visa Destinations ({filteredVisas.length})
               </h3>
               <div className="flex flex-wrap gap-1.5">
@@ -656,7 +741,7 @@ export default function AdminContentPage() {
                       "rounded-full px-3.5 py-1.5 text-xs font-semibold",
                       visaRegionFilter === r
                         ? "bg-[#0B3B2E] text-white"
-                        : "border border-[#E3D9C8] bg-white text-[#4E5D57]"
+                        : "border border-[#C9D6CE] bg-white text-[#14231C]/75"
                     )}
                   >
                     {r}
@@ -671,7 +756,7 @@ export default function AdminContentPage() {
                 return (
                   <div
                     key={country.id}
-                    className="flex flex-col justify-between rounded-3xl border border-[#E3D9C8] bg-white p-5"
+                    className="flex flex-col justify-between rounded-3xl border border-[#C9D6CE] bg-white p-5"
                   >
                     <PopOutDestinationCard
                       preview
@@ -687,12 +772,12 @@ export default function AdminContentPage() {
                       size="compact"
                     />
 
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#F1EAE0] pt-4">
-                      <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#C6973F] bg-[#FFFDF8] px-3 py-1.5 text-[11px] font-semibold text-[#0B3B2E] hover:bg-[#FAF7F2]">
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#DCE6DF] pt-4">
+                      <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#0B3B2E] bg-[#F7F5E9] px-3 py-1.5 text-[11px] font-semibold text-[#0B3B2E] hover:bg-[#DCE6DF]">
                         {busy ? (
-                          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#C6973F]" />
+                          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#0B3B2E]" />
                         ) : (
-                          <Sparkles className="h-3.5 w-3.5 text-[#C6973F]" />
+                          <Sparkles className="h-3.5 w-3.5 text-[#0B3B2E]" />
                         )}
                         {busy
                           ? "Extracting subject..."
@@ -741,113 +826,261 @@ export default function AdminContentPage() {
         </div>
       )}
 
-      {/* TAB 3: Vehicles (with Supplier Confirmed Availability Toggle) */}
+      {/* TAB 3: Vehicles (Canonical USD Daily Rates + Live LKR Preview + Supplier Confirmation) */}
       {tab === "vehicles" && (
-        <div className="space-y-3">
-          <h2 className="sr-only">Manage Vehicle Fleet Availability</h2>
-          {(vehiclesQuery.data ?? []).map((v) => (
-            <div
-              key={v.id}
-              className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E3D9C8] bg-white p-5"
-            >
-              <div>
-                <h3 className="font-display text-2xl font-semibold text-[#0B3B2E]">
-                  {v.name}
-                </h3>
-                <p className="text-xs text-[#4E5D57]">
-                  Category: {v.category} · {v.seating_capacity} seats ·{" "}
-                  {formatCurrency(v.daily_rate_lkr, "LKR")}/day
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() =>
-                  vehicleMut.update.mutate({
-                    id: v.id,
-                    patch: {
-                      supplier_confirmed_available:
-                        !v.supplier_confirmed_available,
-                    },
-                  })
-                }
-                className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors",
-                  v.supplier_confirmed_available
-                    ? "bg-emerald-700 text-white"
-                    : "border border-[#E3D9C8] bg-[#FAF7F2] text-[#4E5D57]"
-                )}
-              >
-                {v.supplier_confirmed_available && (
-                  <Check className="h-3.5 w-3.5" />
-                )}
-                {v.supplier_confirmed_available
-                  ? "Supplier Confirmed Available"
-                  : "On Request (Click to Confirm)"}
-              </button>
-            </div>
-          ))}
+        <div className="space-y-4">
+          <h2 className="sr-only">Manage Vehicle Fleet USD Rates &amp; Availability</h2>
+          <div className="rounded-2xl border border-[#C9D6CE] bg-[#DCE6DF]/55 px-4 py-3 text-xs text-[#0B3B2E]">
+            <strong>Canonical USD Pricing:</strong> Enter daily vehicle rates in{" "}
+            <strong>USD</strong>. Visitors switching to <strong>LKR</strong> in the navbar see
+            live converted rates (currently{" "}
+            <span className="font-semibold tabular-nums">
+              1 USD ≈ {Math.round(usdToLkrRate)} LKR
+            </span>{" "}
+            {rateSource === "live" ? "live API" : "fallback rate"}).
+          </div>
+
+          <div className="space-y-3">
+            {(vehiclesQuery.data ?? []).map((v) => {
+              const currentUsd = getVehicleUsdRate(v);
+              const draftVal = vehicleUsdDrafts[v.id] ?? String(currentUsd);
+              const parsedDraft = Number(draftVal);
+              const previewUsd =
+                Number.isFinite(parsedDraft) && parsedDraft > 0
+                  ? parsedDraft
+                  : currentUsd;
+              const previewLkr = convertCurrency(
+                previewUsd,
+                "USD",
+                "LKR",
+                usdToLkrRate
+              );
+              const hasChanged =
+                vehicleUsdDrafts[v.id] !== undefined &&
+                Number(vehicleUsdDrafts[v.id]) !== currentUsd;
+
+              return (
+                <div
+                  key={v.id}
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#C9D6CE] bg-white p-5"
+                >
+                  <div>
+                    <h3 className="font-sans text-lg font-bold text-[#0B3B2E]">
+                      {v.name}
+                    </h3>
+                    <p className="text-xs text-[#14231C]/70">
+                      Category: {v.category.replace("_", " ")} ·{" "}
+                      {v.seating_capacity} seats · Live LKR preview:{" "}
+                      <span className="font-semibold tabular-nums text-[#0B3B2E]">
+                        {formatCurrencyAmount(previewLkr, "LKR")}/day
+                      </span>
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="flex items-center gap-1.5 rounded-full border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-1">
+                      <span className="text-[11px] font-semibold text-[#0B3B2E]">
+                        USD
+                      </span>
+                      <input
+                        type="number"
+                        min={1}
+                        step="1"
+                        aria-label={`Daily rate in USD for ${v.name}`}
+                        value={draftVal}
+                        onChange={(e) =>
+                          setVehicleUsdDrafts((prev) => ({
+                            ...prev,
+                            [v.id]: e.target.value,
+                          }))
+                        }
+                        className="w-20 bg-transparent text-xs font-bold tabular-nums text-[#14231C] outline-none"
+                      />
+                      <span className="text-[11px] text-[#14231C]/65">/day</span>
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={!hasChanged || vehicleMut.update.isPending}
+                      onClick={() => handleSaveVehiclePrice(v)}
+                      className={cn(
+                        "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors",
+                        hasChanged
+                          ? "bg-[#C6923C] text-[#14231C] hover:bg-[#d19f49]"
+                          : "border border-[#C9D6CE] bg-[#F7F5E9] text-[#14231C]/50"
+                      )}
+                    >
+                      Save USD
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        vehicleMut.update.mutate({
+                          id: v.id,
+                          patch: {
+                            supplier_confirmed_available:
+                              !v.supplier_confirmed_available,
+                          },
+                        })
+                      }
+                      className={cn(
+                        "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors",
+                        v.supplier_confirmed_available
+                          ? "bg-[#0B3B2E] text-white"
+                          : "border border-[#C9D6CE] bg-[#F7F5E9] text-[#14231C]/75"
+                      )}
+                    >
+                      {v.supplier_confirmed_available && (
+                        <Check className="h-3.5 w-3.5 text-[#E3B85C]" />
+                      )}
+                      {v.supplier_confirmed_available
+                        ? "Supplier Confirmed"
+                        : "On Request (Confirm)"}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
 
-      {/* TAB 4: Tour Packages */}
+      {/* TAB 4: Tour Packages (Canonical USD Pricing + Live LKR Preview) */}
       {tab === "tour_packages" && (
-        <div className="space-y-3">
-          <h2 className="sr-only">Manage Tour Packages</h2>
-          {(toursQuery.data ?? []).map((t) => (
-            <div
-              key={t.id}
-              className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E3D9C8] bg-white p-5"
-            >
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#C6973F]">
-                  {t.tour_type} · {t.destination}
-                </span>
-                <h3 className="font-display text-2xl font-semibold text-[#0B3B2E]">
-                  {t.title}
-                </h3>
-                <p className="text-xs text-[#4E5D57]">
-                  {t.duration_days}D/{t.duration_nights}N ·{" "}
-                  {formatCurrency(t.starting_price, t.currency)}
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    tourMut.update.mutate({
-                      id: t.id,
-                      patch: { is_featured: !t.is_featured },
-                    })
-                  }
-                  className={cn(
-                    "rounded-full px-3.5 py-1.5 text-xs font-semibold",
-                    t.is_featured
-                      ? "bg-[#C6973F] text-[#0B3B2E]"
-                      : "border border-[#E3D9C8] text-[#4E5D57]"
-                  )}
+        <div className="space-y-4">
+          <h2 className="sr-only">Manage Tour Packages &amp; USD Pricing</h2>
+          <div className="rounded-2xl border border-[#C9D6CE] bg-[#DCE6DF]/55 px-4 py-3 text-xs text-[#0B3B2E]">
+            <strong>Canonical USD Pricing:</strong> All tour package prices are stored
+            in <strong>USD</strong> and convert live to <strong>LKR</strong> (currently{" "}
+            <span className="font-semibold tabular-nums">
+              1 USD ≈ {Math.round(usdToLkrRate)} LKR
+            </span>
+            ) whenever visitors select LKR in the top navbar.
+          </div>
+
+          <div className="space-y-3">
+            {(toursQuery.data ?? []).map((t) => {
+              const currentUsd =
+                t.currency === "USD"
+                  ? t.starting_price
+                  : convertCurrency(
+                      t.starting_price,
+                      t.currency,
+                      "USD",
+                      usdToLkrRate
+                    );
+              const draftVal = tourUsdDrafts[t.id] ?? String(currentUsd);
+              const parsedDraft = Number(draftVal);
+              const previewUsd =
+                Number.isFinite(parsedDraft) && parsedDraft > 0
+                  ? parsedDraft
+                  : currentUsd;
+              const previewLkr = convertCurrency(
+                previewUsd,
+                "USD",
+                "LKR",
+                usdToLkrRate
+              );
+              const hasChanged =
+                tourUsdDrafts[t.id] !== undefined &&
+                (Number(tourUsdDrafts[t.id]) !== currentUsd ||
+                  t.currency !== "USD");
+
+              return (
+                <div
+                  key={t.id}
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#C9D6CE] bg-white p-5"
                 >
-                  {t.is_featured ? "Featured" : "Set Featured"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    tourMut.update.mutate({
-                      id: t.id,
-                      patch: { is_published: !t.is_published },
-                    })
-                  }
-                  className={cn(
-                    "rounded-full px-3.5 py-1.5 text-xs font-semibold",
-                    t.is_published
-                      ? "bg-[#0B3B2E] text-white"
-                      : "bg-red-100 text-red-700"
-                  )}
-                >
-                  {t.is_published ? "Published" : "Draft"}
-                </button>
-              </div>
-            </div>
-          ))}
+                  <div>
+                    <span className="inline-block rounded-full bg-[#DCE6DF] px-2.5 py-0.5 text-[11px] font-semibold capitalize text-[#0B3B2E]">
+                      {t.tour_type} · {t.destination}
+                    </span>
+                    <h3 className="mt-1 font-sans text-lg font-bold text-[#0B3B2E]">
+                      {t.title}
+                    </h3>
+                    <p className="text-xs text-[#14231C]/70">
+                      {t.duration_days}D/{t.duration_nights}N · Live LKR preview:{" "}
+                      <span className="font-semibold tabular-nums text-[#0B3B2E]">
+                        {formatCurrencyAmount(previewLkr, "LKR")}
+                      </span>
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex items-center gap-1.5 rounded-full border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-1">
+                      <span className="text-[11px] font-semibold text-[#0B3B2E]">
+                        USD
+                      </span>
+                      <input
+                        type="number"
+                        min={1}
+                        step="1"
+                        aria-label={`Starting price in USD for ${t.title}`}
+                        value={draftVal}
+                        onChange={(e) =>
+                          setTourUsdDrafts((prev) => ({
+                            ...prev,
+                            [t.id]: e.target.value,
+                          }))
+                        }
+                        className="w-24 bg-transparent text-xs font-bold tabular-nums text-[#14231C] outline-none"
+                      />
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={!hasChanged || tourMut.update.isPending}
+                      onClick={() => handleSaveTourPrice(t)}
+                      className={cn(
+                        "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors",
+                        hasChanged
+                          ? "bg-[#C6923C] text-[#14231C] hover:bg-[#d19f49]"
+                          : "border border-[#C9D6CE] bg-[#F7F5E9] text-[#14231C]/50"
+                      )}
+                    >
+                      Save USD
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        tourMut.update.mutate({
+                          id: t.id,
+                          patch: { is_featured: !t.is_featured },
+                        })
+                      }
+                      className={cn(
+                        "rounded-full px-3.5 py-1.5 text-xs font-semibold",
+                        t.is_featured
+                          ? "bg-[#C6923C] text-[#14231C]"
+                          : "border border-[#C9D6CE] text-[#14231C]/75"
+                      )}
+                    >
+                      {t.is_featured ? "Featured" : "Set Featured"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        tourMut.update.mutate({
+                          id: t.id,
+                          patch: { is_published: !t.is_published },
+                        })
+                      }
+                      className={cn(
+                        "rounded-full px-3.5 py-1.5 text-xs font-semibold",
+                        t.is_published
+                          ? "bg-[#0B3B2E] text-white"
+                          : "bg-red-100 text-red-700"
+                      )}
+                    >
+                      {t.is_published ? "Published" : "Draft"}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
 
@@ -857,14 +1090,16 @@ export default function AdminContentPage() {
           {(testimonialsQuery.data ?? []).map((item) => (
             <div
               key={item.id}
-              className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-[#E3D9C8] bg-white p-5"
+              className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-[#C9D6CE] bg-white p-5"
             >
               <div className="max-w-2xl">
                 <p className="text-sm font-bold text-[#0B3B2E]">
                   {item.customer_name} ({item.origin_country}) · {item.rating}/5 ★
                 </p>
-                <p className="text-xs text-[#C6973F]">{item.trip_type}</p>
-                <p className="mt-2 text-xs leading-relaxed text-[#4E5D57]">
+                <p className="text-xs font-medium text-[#14231C]/70">
+                  {item.trip_type}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-[#14231C]/80">
                   &ldquo;{item.quote}&rdquo;
                 </p>
               </div>
@@ -879,8 +1114,8 @@ export default function AdminContentPage() {
                 className={cn(
                   "rounded-full px-4 py-2 text-xs font-semibold",
                   item.is_approved
-                    ? "bg-emerald-700 text-white"
-                    : "bg-[#C6973F] text-[#0B3B2E]"
+                    ? "bg-[#0B3B2E] text-white"
+                    : "bg-[#C6923C] text-[#14231C]"
                 )}
               >
                 {item.is_approved ? "Approved & Live" : "Approve to Publish"}
@@ -913,20 +1148,20 @@ export default function AdminContentPage() {
                 }
               );
             }}
-            className="grid gap-3 rounded-2xl border border-[#E3D9C8] bg-white p-5 sm:grid-cols-3"
+            className="grid gap-3 rounded-2xl border border-[#C9D6CE] bg-white p-5 sm:grid-cols-3"
           >
             <input
               value={faqCategory}
               onChange={(e) => setFaqCategory(e.target.value)}
               placeholder="Category"
-              className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
+              className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
             />
             <input
               required
               value={faqQ}
               onChange={(e) => setFaqQ(e.target.value)}
               placeholder="Question *"
-              className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs sm:col-span-2"
+              className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C] sm:col-span-2"
             />
             <textarea
               required
@@ -934,11 +1169,11 @@ export default function AdminContentPage() {
               value={faqA}
               onChange={(e) => setFaqA(e.target.value)}
               placeholder="Answer *"
-              className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs sm:col-span-3"
+              className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C] sm:col-span-3"
             />
             <button
               type="submit"
-              className="w-fit rounded-full bg-[#0B3B2E] px-5 py-2 text-xs font-semibold text-white"
+              className="w-fit rounded-full bg-[#0B3B2E] px-5 py-2 text-xs font-semibold text-white hover:bg-[#125442]"
             >
               Add FAQ
             </button>
@@ -948,16 +1183,16 @@ export default function AdminContentPage() {
             {(faqsQuery.data ?? []).map((f) => (
               <div
                 key={f.id}
-                className="flex items-start justify-between gap-4 rounded-2xl border border-[#E3D9C8] bg-white p-5"
+                className="flex items-start justify-between gap-4 rounded-2xl border border-[#C9D6CE] bg-white p-5"
               >
                 <div>
-                  <span className="text-[10px] font-bold uppercase text-[#C6973F]">
+                  <span className="inline-block rounded-full bg-[#DCE6DF] px-2.5 py-0.5 text-[11px] font-semibold text-[#0B3B2E]">
                     {f.category}
                   </span>
-                  <h3 className="text-sm font-semibold text-[#0B3B2E]">
+                  <h3 className="mt-1.5 text-sm font-bold text-[#0B3B2E]">
                     {f.question}
                   </h3>
-                  <p className="mt-1 text-xs text-[#4E5D57]">{f.answer}</p>
+                  <p className="mt-1 text-xs text-[#14231C]/75">{f.answer}</p>
                 </div>
                 {isAdmin && (
                   <button

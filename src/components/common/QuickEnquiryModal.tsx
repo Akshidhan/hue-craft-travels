@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import { CheckCircle2, MessageCircle, Send, X } from "lucide-react";
 import { SettleIn } from "@/components/motion/MotionPrimitives";
+import { useCurrency } from "@/components/providers/CurrencyProvider";
 import { useSubmitEnquiryMutation } from "@/hooks/queries/use-catalog";
+import { siteConfig } from "@/i18n/en";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import type { EnquiryType } from "@/types/domain";
 
@@ -23,9 +25,10 @@ export function QuickEnquiryModal({
   enquiryType,
   subjectTitle,
   sourcePage,
-  defaultCurrency = "USD",
+  defaultCurrency,
   extraDetails = {},
 }: QuickEnquiryModalProps) {
+  const { currency } = useCurrency();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -63,7 +66,7 @@ export function QuickEnquiryModal({
       full_name: fullName,
       email,
       phone,
-      preferred_currency: defaultCurrency,
+      preferred_currency: currency || defaultCurrency || "USD",
       source_page: sourcePage,
       website,
       form_loaded_at: loadedAt,
@@ -87,46 +90,46 @@ export function QuickEnquiryModal({
         if (e.target === e.currentTarget) handleResetAndClose();
       }}
     >
-      <div className="modal-panel-enter relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[#E3D9C8] bg-[#FAF7F2] p-6 shadow-2xl sm:p-8">
+      <div className="modal-panel-enter relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[#C9D6CE] bg-[#F7F5E9] p-6 shadow-2xl sm:p-8">
         <button
           type="button"
           onClick={handleResetAndClose}
           aria-label="Close enquiry dialog"
-          className="press-feedback absolute right-5 top-5 inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-[#8D8679] bg-white p-2 text-[#4E5D57] hover:text-[#0B3B2E]"
+          className="press-feedback absolute right-5 top-5 inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-[#C9D6CE] bg-white p-2 text-[#14231C] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
         {mutation.isSuccess ? (
           <SettleIn scale={0.97} className="py-6 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#E6F0EC] text-[#0B3B2E]">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#DCE6DF] text-[#0B3B2E]">
               <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
             </div>
-            <p className="mt-4 text-sm font-medium text-[#73531C]">
-              Enquiry Registered
+            <p className="mt-4 text-[14px] font-medium text-[#0B3B2E]">
+              Enquiry registered
             </p>
-            <h3 className="tabular-nums mt-1 font-display text-3xl font-semibold text-[#0B3B2E]">
+            <h3 className="tabular-nums mt-1 font-sans text-[28px] font-bold text-[#0B3B2E]">
               Ref: {mutation.data.bookingRef}
             </h3>
-            <p className="mt-3 text-sm text-[#4E5D57]">
+            <p className="mt-3 text-[15px] text-[#14231C]/80">
               {mutation.data.message}
             </p>
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
               <a
                 href={buildWhatsAppUrl(
-                  `Hello Hue Craft, my enquiry reference is ${mutation.data.bookingRef} regarding: ${subjectTitle}.`
+                  `Hello ${siteConfig.brandName}, my enquiry reference is ${mutation.data.bookingRef} regarding: ${subjectTitle}.`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="press-feedback inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#15803D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#166534]"
+                className="btn-main"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4 text-[#E3B85C]" aria-hidden="true" />
                 Continue on WhatsApp
               </a>
               <button
                 type="button"
                 onClick={handleResetAndClose}
-                className="press-feedback min-h-11 rounded-full border border-[#0B3B2E]/25 bg-white px-5 py-2.5 text-sm font-semibold text-[#0B3B2E] hover:bg-[#FAF7F2]"
+                className="btn-quiet bg-white"
               >
                 Done
               </button>
@@ -134,19 +137,18 @@ export function QuickEnquiryModal({
           </SettleIn>
         ) : (
           <>
-            <p className="text-sm font-medium text-[#73531C]">
-              Direct Travel Desk Enquiry
+            <p className="text-[14px] font-medium text-[#0B3B2E]">
+              Direct travel desk enquiry
             </p>
-            <h3 className="mt-1 pr-10 font-display text-2xl font-semibold text-[#0B3B2E] sm:text-3xl">
+            <h3 className="mt-1 pr-10 font-sans text-[22px] font-bold leading-snug text-[#0B3B2E]">
               {subjectTitle}
             </h3>
-            <p className="mt-1.5 text-xs text-[#4E5D57]">
-              Submit your request to receive a personalised itinerary &amp;
-              quotation with a unique reference number.
+            <p className="mt-1.5 text-[14px] text-[#14231C]/75">
+              Tell us your dates and group size to receive a day-by-day route
+              and clear price.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-              {/* Honeypot */}
               <input
                 type="text"
                 tabIndex={-1}
@@ -160,7 +162,7 @@ export function QuickEnquiryModal({
               <div>
                 <label
                   htmlFor="qem-full-name"
-                  className="block text-xs font-semibold text-[#17211E]"
+                  className="block text-[14px] font-semibold text-[#14231C]"
                 >
                   Full Name *
                 </label>
@@ -172,7 +174,7 @@ export function QuickEnquiryModal({
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Your full name"
-                  className="mt-1 w-full rounded-xl border border-[#8D8679] bg-white px-3.5 py-2.5 text-base focus:border-[#0B3B2E] sm:text-sm"
+                  className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-base focus:border-[#0B3B2E] sm:text-sm"
                 />
               </div>
 
@@ -180,7 +182,7 @@ export function QuickEnquiryModal({
                 <div>
                   <label
                     htmlFor="qem-email"
-                    className="block text-xs font-semibold text-[#17211E]"
+                    className="block text-[14px] font-semibold text-[#14231C]"
                   >
                     Email Address *
                   </label>
@@ -192,13 +194,13 @@ export function QuickEnquiryModal({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="mt-1 w-full rounded-xl border border-[#8D8679] bg-white px-3.5 py-2.5 text-base focus:border-[#0B3B2E] sm:text-sm"
+                    className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-base focus:border-[#0B3B2E] sm:text-sm"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="qem-phone"
-                    className="block text-xs font-semibold text-[#17211E]"
+                    className="block text-[14px] font-semibold text-[#14231C]"
                   >
                     Phone / WhatsApp *
                   </label>
@@ -210,7 +212,7 @@ export function QuickEnquiryModal({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+94 77 123 4567"
-                    className="mt-1 w-full rounded-xl border border-[#8D8679] bg-white px-3.5 py-2.5 text-base focus:border-[#0B3B2E] sm:text-sm"
+                    className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-base focus:border-[#0B3B2E] sm:text-sm"
                   />
                 </div>
               </div>
@@ -219,7 +221,7 @@ export function QuickEnquiryModal({
                 <div>
                   <label
                     htmlFor="qem-date"
-                    className="block text-xs font-semibold text-[#17211E]"
+                    className="block text-[14px] font-semibold text-[#14231C]"
                   >
                     Preferred Travel Date
                   </label>
@@ -228,13 +230,13 @@ export function QuickEnquiryModal({
                     type="date"
                     value={travelDate}
                     onChange={(e) => setTravelDate(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#8D8679] bg-white px-3.5 py-2.5 text-base focus:border-[#0B3B2E] sm:text-sm"
+                    className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-base focus:border-[#0B3B2E] sm:text-sm"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="qem-travellers"
-                    className="block text-xs font-semibold text-[#17211E]"
+                    className="block text-[14px] font-semibold text-[#14231C]"
                   >
                     Travellers
                   </label>
@@ -245,7 +247,7 @@ export function QuickEnquiryModal({
                     max={100}
                     value={travellers}
                     onChange={(e) => setTravellers(e.target.value)}
-                    className="tabular-nums mt-1 w-full rounded-xl border border-[#8D8679] bg-white px-3.5 py-2.5 text-base focus:border-[#0B3B2E] sm:text-sm"
+                    className="tabular-nums mt-1 w-full rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-base focus:border-[#0B3B2E] sm:text-sm"
                   />
                 </div>
               </div>
@@ -253,7 +255,7 @@ export function QuickEnquiryModal({
               <div>
                 <label
                   htmlFor="qem-notes"
-                  className="block text-xs font-semibold text-[#17211E]"
+                  className="block text-[14px] font-semibold text-[#14231C]"
                 >
                   Special Requests / Preferences
                 </label>
@@ -263,14 +265,14 @@ export function QuickEnquiryModal({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Room preferences, departure city, driver option, or dietary needs..."
-                  className="mt-1 w-full rounded-xl border border-[#8D8679] bg-white px-3.5 py-2.5 text-base focus:border-[#0B3B2E] sm:text-sm"
+                  className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-base focus:border-[#0B3B2E] sm:text-sm"
                 />
               </div>
 
               {mutation.isError && (
                 <p
                   role="alert"
-                  className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-800"
+                  className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-800"
                 >
                   {mutation.error.message}
                 </p>
@@ -279,10 +281,10 @@ export function QuickEnquiryModal({
               <button
                 type="submit"
                 disabled={mutation.isPending}
-                className="press-feedback flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#0B3B2E] px-6 py-3 text-sm font-semibold text-[#FAF7F2] hover:bg-[#125442] disabled:opacity-60"
+                className="btn-main w-full disabled:opacity-60"
               >
-                <Send className="h-4 w-4 text-[#E0B764]" aria-hidden="true" />
-                {mutation.isPending ? "Submitting Enquiry..." : "Submit Enquiry"}
+                <Send className="h-4 w-4 text-[#E3B85C]" aria-hidden="true" />
+                {mutation.isPending ? "Submitting enquiry..." : "Submit enquiry"}
               </button>
             </form>
           </>

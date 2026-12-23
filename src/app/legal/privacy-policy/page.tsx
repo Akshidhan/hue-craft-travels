@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
-    "How Hue Craft Travels & Tourism collects, protects, and uses traveller enquiry and booking information in compliance with Sri Lanka PDPA standards.",
+    "How elsewhere Travels & Tours collects, protects, and uses traveller enquiry and booking information in compliance with Sri Lanka PDPA standards.",
   path: "/legal/privacy-policy",
 });
 

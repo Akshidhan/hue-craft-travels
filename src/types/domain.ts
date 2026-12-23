@@ -99,6 +99,7 @@ export interface Vehicle {
   facilities: string[];
   driver_options: string[];
   rental_conditions: string;
+  daily_rate_usd?: number;
   daily_rate_lkr: number;
   images: string[];
   supplier_id?: number | null;

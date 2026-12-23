@@ -10,53 +10,53 @@ export interface RelatedServiceLink {
 const ALL_SERVICE_LINKS: Record<string, RelatedServiceLink> = {
   "/sri-lanka-tours": {
     href: "/sri-lanka-tours",
-    label: "Sri Lanka Inbound Tours",
-    description: "Tailored cultural, wildlife, tea country & coastal island itineraries.",
+    label: "Sri Lanka tours",
+    description: "Private trips across hills, beaches, culture and wildlife.",
   },
   "/international-tours": {
     href: "/international-tours",
-    label: "International Tour Packages",
-    description: "Curated holidays from Sri Lanka to Japan, Europe, Dubai, Maldives & more.",
+    label: "Trips abroad",
+    description: "Curated holidays to Japan, Europe, Dubai, Maldives & more.",
   },
   "/domestic-tours": {
     href: "/domestic-tours",
-    label: "Domestic Sri Lanka Tours (LKR)",
-    description: "Family, honeymoon, weekend & corporate breaks priced in LKR.",
+    label: "Local tours",
+    description: "Family, honeymoon, weekend & corporate island breaks.",
   },
   "/visa-services": {
     href: "/visa-services",
-    label: "22-Country Visa Assistance",
-    description: "Document checklists, embassy links & pre-submission guidance.",
+    label: "Visa help (22 countries)",
+    description: "Clear checklists, embassy links & careful form checks.",
   },
   "/flights": {
     href: "/flights",
-    label: "International Flight Ticketing",
+    label: "Flight booking",
     description: "One-way, return & multi-city fare quotes from our Colombo desk.",
   },
   "/vehicles": {
     href: "/vehicles",
-    label: "Chauffeur Vehicle Rental",
-    description: "Cars, SUVs, KDH vans, minibuses & 24/7 airport transfers.",
+    label: "Cars and vans",
+    description: "Hybrid cars, SUVs, KDH vans, minibuses & airport transfers.",
   },
   "/hotels": {
     href: "/hotels",
-    label: "Hotels & Private Villas",
+    label: "Hotels & stays",
     description: "Handpicked resorts, boutique stays & homestays across Sri Lanka.",
   },
   "/experiences": {
     href: "/experiences",
-    label: "Discover Sri Lanka Differently",
-    description: "Ceylon cinnamon artisans, village cooking & authentic local trails.",
+    label: "Local experiences",
+    description: "Tea estate walks, village cooking & authentic local trails.",
   },
   "/customise-trip": {
     href: "/customise-trip",
-    label: "Customise Your Trip",
-    description: "Build a bespoke multi-service itinerary & receive a written quote.",
+    label: "Plan my trip",
+    description: "Tell us your idea and receive a day-by-day route and clear quote.",
   },
 };
 
 export function RelatedServicesStrip({
-  heading = "Complete Your Journey With Hue Craft",
+  heading = "More ways to travel with elsewhere",
   paths,
 }: {
   heading?: string;
@@ -70,35 +70,35 @@ export function RelatedServicesStrip({
 
   return (
     <aside
-      aria-label="Related Hue Craft travel services"
-      className="border-t border-[#E3D9C8] bg-[#FAF7F2] py-14"
+      aria-label="Related elsewhere travel services"
+      className="border-t border-[#C9D6CE] bg-[#F7F5E9] py-16"
     >
       <div className="section-container">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#73531C]">
-          Continue Exploring
+        <p className="text-[14px] font-medium text-[#0B3B2E]">
+          Continue exploring
         </p>
-        <h2 className="mt-2 font-display text-2xl font-semibold text-[#0B3B2E] sm:text-3xl">
+        <h2 className="mt-1.5 font-display text-[34px] font-normal leading-[1.1] text-[#0B3B2E] sm:text-[42px]">
           {heading}
         </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {links.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="group flex min-h-11 flex-col justify-between rounded-2xl border border-[#E3D9C8] bg-white p-5 transition-colors hover:border-[#0B3B2E]"
+              className="hover-card-subtle group flex min-h-11 flex-col justify-between rounded-2xl border border-[#C9D6CE] bg-white p-6 transition-colors hover:border-[#0B3B2E]"
             >
               <div>
-                <h3 className="font-display text-xl font-semibold text-[#0B3B2E] group-hover:text-[#125442]">
+                <h3 className="font-sans text-[22px] font-bold leading-snug text-[#0B3B2E]">
                   {item.label}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#4E5D57]">
+                <p className="mt-2 text-[14px] leading-relaxed text-[#14231C]/75">
                   {item.description}
                 </p>
               </div>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0B3B2E]">
+              <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0B3B2E]">
                 Explore{" "}
                 <ArrowRight
-                  className="h-3.5 w-3.5 text-[#C6973F] transition-transform group-hover:translate-x-0.5"
+                  className="h-4 w-4 text-[#0B3B2E] transition-transform group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </span>

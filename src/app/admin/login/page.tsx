@@ -55,7 +55,6 @@ function AdminLoginForm() {
         return;
       }
 
-      // Full navigation guarantees fresh Supabase cookies are sent cleanly to src/proxy.ts
       window.location.assign("/admin");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not sign in.");
@@ -66,20 +65,20 @@ function AdminLoginForm() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#0B3B2E] p-4">
-      <div className="w-full max-w-md rounded-3xl border border-[#C6973F]/30 bg-[#FAF7F2] p-8 shadow-2xl">
+      <div className="w-full max-w-md rounded-3xl border border-[#C9D6CE] bg-[#F7F5E9] p-8 shadow-2xl">
         <div className="flex justify-center">
-          <Logo variant="dark" />
+          <Logo variant="dark" className="h-14" />
         </div>
         <div className="mt-6 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E6F0EC] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#0B3B2E]">
-            <Lock className="h-3 w-3" /> Authorised Staff Portal
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCE6DF] px-3.5 py-1 text-xs font-semibold text-[#0B3B2E]">
+            <Lock className="h-3 w-3" /> Authorised staff portal
           </span>
-          <h1 className="mt-3 font-display text-3xl font-semibold text-[#0B3B2E]">
-            Admin CRM &amp; CMS Sign In
+          <h1 className="mt-3 font-display text-[36px] font-normal leading-tight text-[#0B3B2E]">
+            Admin CRM sign in
           </h1>
-          <p className="mt-1 text-xs text-[#4E5D57]">
+          <p className="mt-1 text-[14px] text-[#14231C]/75">
             Sign in with your Supabase staff account to manage bookings,
-            quotations, customers, suppliers, and packages.
+            quotations, customers, suppliers, and catalog pricing.
           </p>
         </div>
 
@@ -93,7 +92,7 @@ function AdminLoginForm() {
 
         <form onSubmit={handleLogin} className="mt-6 space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-[#17211E]">
+            <label className="block text-[14px] font-semibold text-[#14231C]">
               Staff Email
             </label>
             <input
@@ -102,11 +101,11 @@ function AdminLoginForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@huecrafttravels.com"
-              className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E]"
+              className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E]"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#17211E]">
+            <label className="block text-[14px] font-semibold text-[#14231C]">
               Password
             </label>
             <input
@@ -115,7 +114,7 @@ function AdminLoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E]"
+              className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E]"
             />
           </div>
 
@@ -128,19 +127,19 @@ function AdminLoginForm() {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0B3B2E] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#125442] disabled:opacity-60"
+            className="btn-main w-full disabled:opacity-60"
           >
-            <LogIn className="h-4 w-4 text-[#C6973F]" />
-            {loading ? "Signing In..." : "Sign In to Dashboard"}
+            <LogIn className="h-4 w-4 text-[#E3B85C]" />
+            {loading ? "Signing in..." : "Sign in to dashboard"}
           </button>
         </form>
 
-        <div className="mt-6 border-t border-[#E3D9C8] pt-4 text-center">
+        <div className="mt-6 border-t border-[#C9D6CE] pt-4 text-center">
           <Link
             href="/"
-            className="text-xs font-semibold text-[#0B3B2E] hover:underline"
+            className="text-[14px] font-semibold text-[#0B3B2E] hover:underline"
           >
-            ← Back to Public Website
+            ← Back to public website
           </Link>
         </div>
       </div>
