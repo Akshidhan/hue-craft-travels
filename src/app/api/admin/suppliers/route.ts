@@ -1,5 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { ADMIN_ONLY_ROLES, requireStaff } from "@/lib/supabase/require-staff";
+import {
+  ADMIN_ONLY_ROLES,
+  MANAGER_ROLES,
+  requireStaff,
+} from "@/lib/supabase/require-staff";
 import {
   adminSupplierCreateSchema,
   adminSupplierPatchSchema,
@@ -7,7 +11,7 @@ import {
 } from "@/lib/validation/admin";
 
 export async function GET(request: NextRequest) {
-  const auth = await requireStaff(request);
+  const auth = await requireStaff(request, { allowedRoles: MANAGER_ROLES });
   if (!auth.ok) return auth.response;
 
   const { data, error } = await auth.supabase

@@ -7,6 +7,7 @@ import { ArrowLeft, MessageCircle, Plus } from "lucide-react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import {
   useAdminEnquiryDetailQuery,
+  useAdminMeQuery,
   useEnquiryActionMutation,
   useUpdateEnquiryMutation,
 } from "@/hooks/admin/use-admin";
@@ -15,6 +16,9 @@ import { buildWhatsAppUrl, formatCurrency } from "@/lib/utils";
 export default function AdminEnquiryDetailPage() {
   const params = useParams<{ id: string }>();
   const id = params.id;
+
+  const { data: me } = useAdminMeQuery();
+  const isAdmin = me?.role === "admin";
 
   const { data, isLoading, error } = useAdminEnquiryDetailQuery(id);
   const updateMutation = useUpdateEnquiryMutation(id);
@@ -167,17 +171,23 @@ export default function AdminEnquiryDetailPage() {
                     Payment Status
                   </label>
                   <select
+                    disabled={!isAdmin}
                     value={data.enquiry.payment_status}
                     onChange={(e) =>
                       updateMutation.mutate({ payment_status: e.target.value })
                     }
-                    className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs font-semibold text-[#0B3B2E]"
+                    className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs font-semibold text-[#0B3B2E] disabled:cursor-not-allowed disabled:opacity-65"
                   >
                     <option value="unpaid">Unpaid</option>
                     <option value="deposit_paid">Deposit Paid</option>
                     <option value="paid">Paid in Full</option>
                     <option value="refunded">Refunded</option>
                   </select>
+                  {!isAdmin && (
+                    <p className="mt-1 text-[11px] text-[#4E5D57]">
+                      Updated by Administrators only.
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
@@ -320,84 +330,97 @@ export default function AdminEnquiryDetailPage() {
               <h3 className="font-display text-2xl font-semibold text-[#0B3B2E]">
                 Payment Status Records
               </h3>
-              <form onSubmit={handleAddPayment} className="mt-4 space-y-3">
-                <div className="grid grid-cols-2 gap-2">
+              {isAdmin ? (
+                <form onSubmit={handleAddPayment} className="mt-4 space-y-3">
+                  <div className="grid grid-cols-2 gap-2">
+                    <input
+                      required
+                      type="number"
+                      step="0.01"
+                      value={payAmount}
+                      onChange={(e) => setPayAmount(e.target.value)}
+                      placeholder="Amount Received *"
+                      className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
+                    />
+                    <select
+                      value={payCurrency}
+                      onChange={(e) =>
+                        setPayCurrency(e.target.value as "USD" | "LKR")
+                      }
+                      className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
+                    >
+                      <option value="USD">USD</option>
+                      <option value="LKR">LKR</option>
+                    </select>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <select
+                      value={payMethod}
+                      onChange={(e) => setPayMethod(e.target.value)}
+                      className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
+                    >
+                      <option value="bank_transfer">Bank Transfer</option>
+                      <option value="card">Card</option>
+                      <option value="cash">Cash</option>
+                      <option value="gateway">Online Gateway</option>
+                    </select>
+                    <select
+                      value={newPaymentStatus}
+                      onChange={(e) => setNewPaymentStatus(e.target.value)}
+                      className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
+                    >
+                      <option value="deposit_paid">Mark Deposit Paid</option>
+                      <option value="paid">Mark Paid in Full</option>
+                      <option value="refunded">Mark Refunded</option>
+                    </select>
+                  </div>
                   <input
-                    required
-                    type="number"
-                    step="0.01"
-                    value={payAmount}
-                    onChange={(e) => setPayAmount(e.target.value)}
-                    placeholder="Amount Received *"
-                    className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
+                    value={payRef}
+                    onChange={(e) => setPayRef(e.target.value)}
+                    placeholder="Receipt / Bank Reference No."
+                    className="w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
                   />
-                  <select
-                    value={payCurrency}
-                    onChange={(e) =>
-                      setPayCurrency(e.target.value as "USD" | "LKR")
-                    }
-                    className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
+                  <button
+                    type="submit"
+                    disabled={actionMutation.isPending}
+                    className="w-full rounded-full bg-[#C6973F] px-4 py-2 text-xs font-bold text-[#0B3B2E]"
                   >
-                    <option value="USD">USD</option>
-                    <option value="LKR">LKR</option>
-                  </select>
-                </div>
-                <div className="grid grid-cols-2 gap-2">
-                  <select
-                    value={payMethod}
-                    onChange={(e) => setPayMethod(e.target.value)}
-                    className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
-                  >
-                    <option value="bank_transfer">Bank Transfer</option>
-                    <option value="card">Card</option>
-                    <option value="cash">Cash</option>
-                    <option value="gateway">Online Gateway</option>
-                  </select>
-                  <select
-                    value={newPaymentStatus}
-                    onChange={(e) => setNewPaymentStatus(e.target.value)}
-                    className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
-                  >
-                    <option value="deposit_paid">Mark Deposit Paid</option>
-                    <option value="paid">Mark Paid in Full</option>
-                    <option value="refunded">Mark Refunded</option>
-                  </select>
-                </div>
-                <input
-                  value={payRef}
-                  onChange={(e) => setPayRef(e.target.value)}
-                  placeholder="Receipt / Bank Reference No."
-                  className="w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
-                />
-                <button
-                  type="submit"
-                  disabled={actionMutation.isPending}
-                  className="w-full rounded-full bg-[#C6973F] px-4 py-2 text-xs font-bold text-[#0B3B2E]"
-                >
-                  Record Payment
-                </button>
-              </form>
+                    Record Payment
+                  </button>
+                </form>
+              ) : (
+                <p className="mt-2 text-xs text-[#4E5D57]">
+                  Payment history is view-only. Only Administrators can record
+                  or update payments.
+                </p>
+              )}
 
               <div className="mt-5 space-y-2">
-                {data.payments.map((p) => (
-                  <div
-                    key={p.id}
-                    className="flex items-center justify-between rounded-xl border border-[#F1EAE0] bg-[#FAF7F2] p-3 text-xs"
-                  >
-                    <div>
-                      <p className="font-bold text-[#0B3B2E]">
-                        {formatCurrency(p.amount, p.currency)}
-                      </p>
-                      <p className="text-[11px] capitalize text-[#4E5D57]">
-                        {p.method.replace("_", " ")}{" "}
-                        {p.reference_no ? `· ${p.reference_no}` : ""}
-                      </p>
+                {data.payments.length === 0 ? (
+                  <p className="text-xs text-[#4E5D57]">
+                    No payments recorded yet.
+                  </p>
+                ) : (
+                  data.payments.map((p) => (
+                    <div
+                      key={p.id}
+                      className="flex items-center justify-between rounded-xl border border-[#F1EAE0] bg-[#FAF7F2] p-3 text-xs"
+                    >
+                      <div>
+                        <p className="font-bold text-[#0B3B2E]">
+                          {formatCurrency(p.amount, p.currency)}
+                        </p>
+                        <p className="text-[11px] capitalize text-[#4E5D57]">
+                          {p.method.replace("_", " ")}{" "}
+                          {p.reference_no ? `· ${p.reference_no}` : ""}
+                        </p>
+                      </div>
+                      <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold capitalize text-emerald-800">
+                        {p.status}
+                      </span>
                     </div>
-                    <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold capitalize text-emerald-800">
-                      {p.status}
-                    </span>
-                  </div>
-                ))}
+                  ))
+                )}
               </div>
             </div>
           </div>

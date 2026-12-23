@@ -14,6 +14,41 @@ export const ADMIN_ONLY_ROLES: readonly StaffRole[] = ["admin"];
 
 export const MANAGER_ROLES: readonly StaffRole[] = ["admin", "staff"];
 
+export type ScopedEnquiryType = "flight" | "visa";
+
+/**
+ * Returns the enforced enquiry_type scope for specialist desk roles,
+ * or null for full-access roles (admin, staff).
+ */
+export function getScopedEnquiryType(role: StaffRole): ScopedEnquiryType | null {
+  if (role === "ticketing") return "flight";
+  if (role === "visa_agent") return "visa";
+  return null;
+}
+
+/**
+ * Route-level authorization matrix for /admin/** pages.
+ * - /admin/users**: admin only
+ * - /admin/customers**, /admin/suppliers**, /admin/content**: admin & staff
+ * - /admin, /admin/enquiries**: all staff roles
+ */
+export function canAccessAdminPath(pathname: string, role: StaffRole): boolean {
+  if (pathname === "/admin/users" || pathname.startsWith("/admin/users/")) {
+    return role === "admin";
+  }
+  if (
+    pathname === "/admin/customers" ||
+    pathname.startsWith("/admin/customers/") ||
+    pathname === "/admin/suppliers" ||
+    pathname.startsWith("/admin/suppliers/") ||
+    pathname === "/admin/content" ||
+    pathname.startsWith("/admin/content/")
+  ) {
+    return role === "admin" || role === "staff";
+  }
+  return true;
+}
+
 const STATE_CHANGING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
 /**

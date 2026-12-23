@@ -1,12 +1,16 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { requireStaff } from "@/lib/supabase/require-staff";
+import {
+  getScopedEnquiryType,
+  requireStaff,
+} from "@/lib/supabase/require-staff";
 
 export async function GET(request: NextRequest) {
   const auth = await requireStaff(request);
   if (!auth.ok) return auth.response;
 
   const { searchParams } = request.nextUrl;
-  const type = searchParams.get("type");
+  const scopedType = getScopedEnquiryType(auth.profile.role);
+  const type = scopedType ?? searchParams.get("type");
   const status = searchParams.get("status");
   const paymentStatus = searchParams.get("paymentStatus");
   const search = searchParams.get("search")?.trim().toLowerCase();

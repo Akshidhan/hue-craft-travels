@@ -60,6 +60,42 @@ export function safeInternalHref(value: string | null | undefined, fallback = "/
 
 export const positiveIntIdSchema = z.coerce.number().int().positive();
 
+export const uuidSchema = z.string().uuid("Invalid user ID.");
+
+export const USER_ROLES = [
+  "admin",
+  "staff",
+  "ticketing",
+  "visa_agent",
+  "customer",
+] as const;
+
+export const strongPasswordSchema = z
+  .string()
+  .min(12, "Password must be at least 12 characters.")
+  .max(128, "Password must be at most 128 characters.")
+  .refine(
+    (val) => /[A-Za-z]/.test(val) && /\d/.test(val),
+    "Password must include both letters and numbers."
+  );
+
+export const adminUserCreateSchema = z.object({
+  email: z.string().trim().email("Please enter a valid email address.").max(160),
+  full_name: z.string().trim().max(120).optional().default(""),
+  password: strongPasswordSchema,
+  role: z.enum(USER_ROLES).default("staff"),
+  email_confirm: z.boolean().default(true),
+});
+
+export const adminUserPatchSchema = z.object({
+  id: uuidSchema,
+  full_name: z.string().trim().max(120).optional(),
+  role: z.enum(USER_ROLES).optional(),
+  email_confirm: z.boolean().optional(),
+  password: strongPasswordSchema.optional(),
+  is_suspended: z.boolean().optional(),
+});
+
 const safeImageSchema = z
   .string()
   .trim()

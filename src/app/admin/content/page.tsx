@@ -8,6 +8,7 @@ import { PopOutDestinationCard } from "@/components/common/PopOutDestinationCard
 import {
   useAdminContentMutations,
   useAdminContentQuery,
+  useAdminMeQuery,
 } from "@/hooks/admin/use-admin";
 import { cn, formatCurrency } from "@/lib/utils";
 import type {
@@ -37,6 +38,8 @@ function slugify(value: string) {
 }
 
 export default function AdminContentPage() {
+  const { data: me } = useAdminMeQuery();
+  const isAdmin = me?.role === "admin";
   const [tab, setTab] = useState<ContentTab>("featured_destinations");
   const [uploading, setUploading] = useState(false);
   const [uploadedUrl, setUploadedUrl] = useState<string | null>(null);
@@ -452,14 +455,16 @@ export default function AdminContentPage() {
                         {item.is_published ? "Live" : "Hidden"}
                       </button>
 
-                      <button
-                        type="button"
-                        aria-label={`Delete ${item.name}`}
-                        onClick={() => featuredMut.remove.mutate(item.id)}
-                        className="rounded-full p-1.5 text-red-700 hover:bg-red-50"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
+                      {isAdmin && (
+                        <button
+                          type="button"
+                          aria-label={`Delete ${item.name}`}
+                          onClick={() => featuredMut.remove.mutate(item.id)}
+                          className="rounded-full p-1.5 text-red-700 hover:bg-red-50"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -951,13 +956,15 @@ export default function AdminContentPage() {
                   </h3>
                   <p className="mt-1 text-xs text-[#4E5D57]">{f.answer}</p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => faqMut.remove.mutate(f.id)}
-                  className="text-xs font-semibold text-red-700 hover:underline"
-                >
-                  Delete
-                </button>
+                {isAdmin && (
+                  <button
+                    type="button"
+                    onClick={() => faqMut.remove.mutate(f.id)}
+                    className="text-xs font-semibold text-red-700 hover:underline"
+                  >
+                    Delete
+                  </button>
+                )}
               </div>
             ))}
           </div>

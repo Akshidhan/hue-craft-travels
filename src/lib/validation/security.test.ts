@@ -3,12 +3,18 @@ import type { NextRequest } from "next/server";
 import { escapeHtml, sanitizeEmailHeader } from "@/lib/email";
 import { enquirySubmissionSchema } from "@/lib/validation/enquiries";
 import {
+  adminUserCreateSchema,
+  adminUserPatchSchema,
   CONTENT_CREATE_SCHEMAS,
   CONTENT_PATCH_SCHEMAS,
   safeExternalHref,
   safeInternalHref,
 } from "@/lib/validation/admin";
-import { verifySameOriginRequest } from "@/lib/supabase/require-staff";
+import {
+  canAccessAdminPath,
+  getScopedEnquiryType,
+  verifySameOriginRequest,
+} from "@/lib/supabase/require-staff";
 import { getClientIp } from "@/lib/security/rate-limit";
 import { SEED_VISA_COUNTRIES } from "@/data/visa-countries";
 
@@ -133,6 +139,93 @@ describe("Security Hardening Controls (OWASP ASVS 4.0.3)", () => {
   it("SCR-012: enforces HTTPS on all seeded official visa links", () => {
     for (const country of SEED_VISA_COUNTRIES) {
       expect(country.official_website_url.startsWith("https://")).toBe(true);
+    }
+  });
+
+  it("Admin user management: enforces 12-char alphanumeric passwords, valid roles & auto-verify default", () => {
+    // Weak password rejected
+    expect(
+      adminUserCreateSchema.safeParse({
+        email: "agent@huecrafttravels.com",
+        password: "short",
+        role: "staff",
+      }).success
+    ).toBe(false);
+
+    // Letters-only password rejected
+    expect(
+      adminUserCreateSchema.safeParse({
+        email: "agent@huecrafttravels.com",
+        password: "onlyletterslongpassword",
+        role: "staff",
+      }).success
+    ).toBe(false);
+
+    // Unknown role rejected
+    expect(
+      adminUserCreateSchema.safeParse({
+        email: "agent@huecrafttravels.com",
+        password: "StrongPassword123",
+        role: "superadmin",
+      }).success
+    ).toBe(false);
+
+    // Valid creation defaults email_confirm to true
+    const created = adminUserCreateSchema.parse({
+      email: "agent@huecrafttravels.com",
+      full_name: "Desk Agent",
+      password: "StrongPassword123",
+      role: "ticketing",
+    });
+    expect(created.email_confirm).toBe(true);
+    expect(created.role).toBe("ticketing");
+
+    // Explicit unverified creation supported
+    const unverified = adminUserCreateSchema.parse({
+      email: "newuser@huecrafttravels.com",
+      password: "StrongPassword123",
+      role: "visa_agent",
+      email_confirm: false,
+    });
+    expect(unverified.email_confirm).toBe(false);
+
+    // PATCH rejects non-UUID id
+    expect(
+      adminUserPatchSchema.safeParse({
+        id: "not-a-uuid",
+        email_confirm: true,
+      }).success
+    ).toBe(false);
+  });
+
+  it("Admin RBAC: enforces route access and department enquiry scoping per role", () => {
+    // Department enquiry scopes
+    expect(getScopedEnquiryType("admin")).toBeNull();
+    expect(getScopedEnquiryType("staff")).toBeNull();
+    expect(getScopedEnquiryType("visa_agent")).toBe("visa");
+    expect(getScopedEnquiryType("ticketing")).toBe("flight");
+
+    // Admin has full route access
+    expect(canAccessAdminPath("/admin/users", "admin")).toBe(true);
+    expect(canAccessAdminPath("/admin/customers", "admin")).toBe(true);
+    expect(canAccessAdminPath("/admin/suppliers", "admin")).toBe(true);
+    expect(canAccessAdminPath("/admin/content", "admin")).toBe(true);
+
+    // Staff/Manager blocked from /admin/users, allowed on CRM/Content
+    expect(canAccessAdminPath("/admin/users", "staff")).toBe(false);
+    expect(canAccessAdminPath("/admin/customers", "staff")).toBe(true);
+    expect(canAccessAdminPath("/admin/suppliers", "staff")).toBe(true);
+    expect(canAccessAdminPath("/admin/content", "staff")).toBe(true);
+
+    // Visa Agent & Ticketing restricted strictly to Overview + Enquiries
+    for (const deskRole of ["visa_agent", "ticketing"] as const) {
+      expect(canAccessAdminPath("/admin", deskRole)).toBe(true);
+      expect(canAccessAdminPath("/admin/enquiries", deskRole)).toBe(true);
+      expect(canAccessAdminPath("/admin/enquiries/42", deskRole)).toBe(true);
+      expect(canAccessAdminPath("/admin/customers", deskRole)).toBe(false);
+      expect(canAccessAdminPath("/admin/suppliers", deskRole)).toBe(false);
+      expect(canAccessAdminPath("/admin/content", deskRole)).toBe(false);
+      expect(canAccessAdminPath("/admin/users", deskRole)).toBe(false);
     }
   });
 });

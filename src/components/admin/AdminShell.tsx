@@ -9,18 +9,76 @@ import {
   Inbox,
   LayoutDashboard,
   LogOut,
+  ShieldCheck,
   Users,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { useAdminMeQuery } from "@/hooks/admin/use-admin";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
-const ADMIN_NAV = [
-  { href: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
-  { href: "/admin/enquiries", label: "Enquiries & Bookings", icon: Inbox },
-  { href: "/admin/customers", label: "Customers CRM", icon: Users },
-  { href: "/admin/suppliers", label: "Suppliers", icon: Building2 },
-  { href: "/admin/content", label: "Content & Media", icon: FolderKanban },
+type StaffRole = "admin" | "staff" | "ticketing" | "visa_agent";
+
+const ALL_STAFF: readonly StaffRole[] = [
+  "admin",
+  "staff",
+  "ticketing",
+  "visa_agent",
+];
+const MANAGERS: readonly StaffRole[] = ["admin", "staff"];
+const ADMINS_ONLY: readonly StaffRole[] = ["admin"];
+
+const ROLE_LABELS: Record<StaffRole, string> = {
+  admin: "Administrator",
+  staff: "Staff / Manager",
+  ticketing: "Ticketing Officer",
+  visa_agent: "Visa Agent",
+};
+
+const ADMIN_NAV: Array<{
+  href: string;
+  label: string;
+  icon: typeof LayoutDashboard;
+  exact?: boolean;
+  allowedRoles: readonly StaffRole[];
+}> = [
+  {
+    href: "/admin",
+    label: "Overview",
+    icon: LayoutDashboard,
+    exact: true,
+    allowedRoles: ALL_STAFF,
+  },
+  {
+    href: "/admin/enquiries",
+    label: "Enquiries & Bookings",
+    icon: Inbox,
+    allowedRoles: ALL_STAFF,
+  },
+  {
+    href: "/admin/customers",
+    label: "Customers CRM",
+    icon: Users,
+    allowedRoles: MANAGERS,
+  },
+  {
+    href: "/admin/suppliers",
+    label: "Suppliers",
+    icon: Building2,
+    allowedRoles: MANAGERS,
+  },
+  {
+    href: "/admin/content",
+    label: "Content & Media",
+    icon: FolderKanban,
+    allowedRoles: MANAGERS,
+  },
+  {
+    href: "/admin/users",
+    label: "User Accounts",
+    icon: ShieldCheck,
+    allowedRoles: ADMINS_ONLY,
+  },
 ];
 
 export function AdminShell({
@@ -34,6 +92,12 @@ export function AdminShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const { data: me } = useAdminMeQuery();
+
+  // While role loads, show only universal tabs so restricted links never flash
+  const visibleNav = ADMIN_NAV.filter((item) =>
+    me ? item.allowedRoles.includes(me.role) : item.allowedRoles === ALL_STAFF
+  );
 
   async function handleSignOut() {
     const supabase = createClient();
@@ -51,11 +115,11 @@ export function AdminShell({
             <Logo variant="light" compact />
           </Link>
           <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E0B764]">
-            Central Admin CRM
+            {me ? ROLE_LABELS[me.role] : "Central Admin CRM"}
           </p>
 
           <nav className="mt-8 space-y-1.5">
-            {ADMIN_NAV.map((item) => {
+            {visibleNav.map((item) => {
               const Icon = item.icon;
               const active = item.exact
                 ? pathname === item.href
@@ -80,6 +144,16 @@ export function AdminShell({
         </div>
 
         <div className="space-y-2 border-t border-[#FAF7F2]/15 pt-4">
+          {me && (
+            <div className="mb-2 rounded-xl bg-[#082B21]/70 px-3.5 py-2.5">
+              <p className="truncate text-xs font-semibold text-white">
+                {me.full_name || me.email.split("@")[0]}
+              </p>
+              <p className="truncate text-[11px] text-[#FAF7F2]/65">
+                {me.email}
+              </p>
+            </div>
+          )}
           <Link
             href="/"
             target="_blank"
@@ -113,7 +187,7 @@ export function AdminShell({
             )}
           </div>
           <div className="flex flex-wrap items-center gap-2 lg:hidden">
-            {ADMIN_NAV.map((item) => (
+            {visibleNav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

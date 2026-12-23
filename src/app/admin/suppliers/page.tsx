@@ -4,11 +4,15 @@ import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import {
+  useAdminMeQuery,
   useAdminSuppliersQuery,
   useSupplierMutations,
 } from "@/hooks/admin/use-admin";
 
 export default function AdminSuppliersPage() {
+  const { data: me } = useAdminMeQuery();
+  const isAdmin = me?.role === "admin";
+
   const { data: suppliers = [], isLoading, error } = useAdminSuppliersQuery();
   const { create, remove } = useSupplierMutations();
 
@@ -53,11 +57,12 @@ export default function AdminSuppliersPage() {
       subtitle="Manage partner vehicle providers, hotels, tour operators, airlines & experience hosts"
     >
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Add Supplier Form */}
-        <form
-          onSubmit={handleAdd}
-          className="h-fit space-y-3 rounded-2xl border border-[#E3D9C8] bg-white p-6 lg:col-span-4"
-        >
+        {/* Add Supplier Form (Administrators only) */}
+        {isAdmin && (
+          <form
+            onSubmit={handleAdd}
+            className="h-fit space-y-3 rounded-2xl border border-[#E3D9C8] bg-white p-6 lg:col-span-4"
+          >
           <h2 className="font-display text-2xl font-semibold text-[#0B3B2E]">
             Add Partner Supplier
           </h2>
@@ -122,9 +127,20 @@ export default function AdminSuppliersPage() {
             {create.isPending ? "Saving..." : "Add Supplier"}
           </button>
         </form>
+        )}
 
         {/* Supplier List */}
-        <div className="space-y-3 lg:col-span-8">
+        <div
+          className={
+            isAdmin ? "space-y-3 lg:col-span-8" : "space-y-3 lg:col-span-12"
+          }
+        >
+          {!isAdmin && me && (
+            <div className="rounded-xl border border-[#E3D9C8] bg-white px-4 py-2.5 text-xs text-[#4E5D57]">
+              Viewing partner suppliers in read-only mode. Only Administrators
+              can add or remove suppliers.
+            </div>
+          )}
           {error ? (
             <div className="rounded-2xl bg-amber-50 p-5 text-sm text-amber-900">
               {error.message}
@@ -153,14 +169,16 @@ export default function AdminSuppliersPage() {
                     <p className="mt-2 text-xs text-[#17211E]/80">{s.notes}</p>
                   )}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => remove.mutate(s.id)}
-                  aria-label="Delete supplier"
-                  className="rounded-lg p-2 text-[#4E5D57] transition-colors hover:bg-red-50 hover:text-red-700"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </button>
+                {isAdmin && (
+                  <button
+                    type="button"
+                    onClick={() => remove.mutate(s.id)}
+                    aria-label="Delete supplier"
+                    className="rounded-lg p-2 text-[#4E5D57] transition-colors hover:bg-red-50 hover:text-red-700"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                )}
               </div>
             ))
           )}

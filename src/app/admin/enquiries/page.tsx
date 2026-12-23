@@ -4,16 +4,22 @@ import Link from "next/link";
 import { useState } from "react";
 import { Search } from "lucide-react";
 import { AdminShell } from "@/components/admin/AdminShell";
-import { useAdminEnquiriesQuery } from "@/hooks/admin/use-admin";
+import {
+  useAdminEnquiriesQuery,
+  useAdminMeQuery,
+} from "@/hooks/admin/use-admin";
 
 export default function AdminEnquiriesPage() {
+  const { data: me } = useAdminMeQuery();
+  const scopedType = me?.scopedEnquiryType ?? null;
+
   const [type, setType] = useState("all");
   const [status, setStatus] = useState("all");
   const [paymentStatus, setPaymentStatus] = useState("all");
   const [search, setSearch] = useState("");
 
   const { data: enquiries = [], isLoading, error } = useAdminEnquiriesQuery({
-    type,
+    type: scopedType ?? type,
     status,
     paymentStatus,
     search,
@@ -21,8 +27,20 @@ export default function AdminEnquiriesPage() {
 
   return (
     <AdminShell
-      title="Enquiries & Bookings"
-      subtitle="Unified inbox across Visa, Flight, International, Sri Lanka Inbound, Domestic, Vehicle, Hotel & Custom Trip requests"
+      title={
+        scopedType === "visa"
+          ? "Visa Enquiries & Bookings"
+          : scopedType === "flight"
+            ? "Flight Enquiries & Bookings"
+            : "Enquiries & Bookings"
+      }
+      subtitle={
+        scopedType === "visa"
+          ? "Visa assistance enquiries, document checklists, quotations & client logs"
+          : scopedType === "flight"
+            ? "International & multi-city flight ticketing requests, quotes & client logs"
+            : "Unified inbox across Visa, Flight, International, Sri Lanka Inbound, Domestic, Vehicle, Hotel & Custom Trip requests"
+      }
     >
       {/* Filters */}
       <div className="mb-6 grid gap-3 rounded-2xl border border-[#E3D9C8] bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -35,23 +53,31 @@ export default function AdminEnquiriesPage() {
             className="w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] py-2 pl-9 pr-3 text-xs outline-none focus:border-[#0B3B2E]"
           />
         </div>
-        <select
-          value={type}
-          onChange={(e) => setType(e.target.value)}
-          className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
-        >
-          <option value="all">All Enquiry Types</option>
-          <option value="custom_trip">Custom Trip</option>
-          <option value="visa">Visa Assistance</option>
-          <option value="flight">Flight Booking</option>
-          <option value="tour_international">International Tour</option>
-          <option value="tour_inbound">Sri Lanka Inbound</option>
-          <option value="tour_domestic">Domestic Tour (LKR)</option>
-          <option value="vehicle">Vehicle Rental</option>
-          <option value="hotel">Hotel &amp; Accommodation</option>
-          <option value="experience">Travel Experience</option>
-          <option value="general">General / Contact</option>
-        </select>
+        {scopedType ? (
+          <div className="flex items-center rounded-xl border border-[#E3D9C8] bg-[#E6F0EC]/70 px-3 py-2 text-xs font-semibold text-[#0B3B2E]">
+            {scopedType === "visa"
+              ? "Department: Visa Assistance Only"
+              : "Department: Flight Booking Only"}
+          </div>
+        ) : (
+          <select
+            value={type}
+            onChange={(e) => setType(e.target.value)}
+            className="rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3 py-2 text-xs"
+          >
+            <option value="all">All Enquiry Types</option>
+            <option value="custom_trip">Custom Trip</option>
+            <option value="visa">Visa Assistance</option>
+            <option value="flight">Flight Booking</option>
+            <option value="tour_international">International Tour</option>
+            <option value="tour_inbound">Sri Lanka Inbound</option>
+            <option value="tour_domestic">Domestic Tour (LKR)</option>
+            <option value="vehicle">Vehicle Rental</option>
+            <option value="hotel">Hotel &amp; Accommodation</option>
+            <option value="experience">Travel Experience</option>
+            <option value="general">General / Contact</option>
+          </select>
+        )}
         <select
           value={status}
           onChange={(e) => setStatus(e.target.value)}

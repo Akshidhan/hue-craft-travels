@@ -28,7 +28,7 @@ function revalidateCatalogPaths(table: string) {
 }
 
 export async function GET(request: NextRequest) {
-  const auth = await requireStaff(request);
+  const auth = await requireStaff(request, { allowedRoles: MANAGER_ROLES });
   if (!auth.ok) return auth.response;
 
   const table = request.nextUrl.searchParams.get("table") || "tour_packages";

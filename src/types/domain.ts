@@ -235,3 +235,24 @@ export interface SupplierRecord {
   is_active: boolean;
   created_at: string;
 }
+
+export type UserRole =
+  | "admin"
+  | "staff"
+  | "ticketing"
+  | "visa_agent"
+  | "customer";
+
+export interface AdminUserRecord {
+  id: string;
+  email: string;
+  full_name: string;
+  role: UserRole;
+  email_verified: boolean;
+  email_confirmed_at: string | null;
+  last_sign_in_at: string | null;
+  is_suspended: boolean;
+  banned_until: string | null;
+  created_at: string;
+  is_current_user: boolean;
+}

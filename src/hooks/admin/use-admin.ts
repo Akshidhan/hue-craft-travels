@@ -3,12 +3,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/query-keys";
 import type {
+  AdminUserRecord,
   CommunicationLogRecord,
   CustomerRecord,
   EnquiryRecord,
   PaymentRecord,
   QuotationRecord,
   SupplierRecord,
+  UserRole,
 } from "@/types/domain";
 
 async function adminFetch<T>(url: string, init?: RequestInit): Promise<T> {
@@ -20,15 +22,33 @@ async function adminFetch<T>(url: string, init?: RequestInit): Promise<T> {
   return data as T;
 }
 
+export interface AdminMeResponse {
+  id: string;
+  email: string;
+  full_name: string;
+  role: "admin" | "staff" | "ticketing" | "visa_agent";
+  scopedEnquiryType: "flight" | "visa" | null;
+}
+
+export function useAdminMeQuery() {
+  return useQuery({
+    queryKey: queryKeys.admin.me,
+    queryFn: () => adminFetch<AdminMeResponse>("/api/admin/me"),
+    staleTime: 5 * 60 * 1000,
+  });
+}
+
 export interface AdminStatsResponse {
+  role: "admin" | "staff" | "ticketing" | "visa_agent";
+  scopedEnquiryType: "flight" | "visa" | null;
   totalEnquiries: number;
   newEnquiries: number;
   quotedEnquiries: number;
   confirmedBookings: number;
-  customersCount: number;
-  suppliersCount: number;
-  toursCount: number;
-  pendingTestimonials: number;
+  customersCount: number | null;
+  suppliersCount: number | null;
+  toursCount: number | null;
+  pendingTestimonials: number | null;
   byStatus: Record<string, number>;
   byType: Record<string, number>;
   recentEnquiries: Array<{
@@ -220,6 +240,76 @@ export function useAdminContentMutations(table: string) {
   const remove = useMutation({
     mutationFn: (id: number) =>
       adminFetch(`/api/admin/content?table=${table}&id=${id}`, {
+        method: "DELETE",
+      }),
+    onSuccess: invalidate,
+  });
+
+  return { create, update, remove };
+}
+
+export function useAdminUsersQuery(filters?: {
+  search?: string;
+  role?: string;
+  verified?: string;
+}) {
+  const params = new URLSearchParams();
+  if (filters?.search?.trim()) params.set("search", filters.search.trim());
+  if (filters?.role && filters.role !== "all") params.set("role", filters.role);
+  if (filters?.verified && filters.verified !== "all") {
+    params.set("verified", filters.verified);
+  }
+  const qs = params.toString();
+
+  return useQuery({
+    queryKey: queryKeys.admin.users(filters),
+    queryFn: () =>
+      adminFetch<AdminUserRecord[]>(`/api/admin/users${qs ? `?${qs}` : ""}`),
+  });
+}
+
+export function useAdminUserMutations() {
+  const qc = useQueryClient();
+  const invalidate = () => {
+    qc.invalidateQueries({ queryKey: ["admin", "users"] });
+  };
+
+  const create = useMutation({
+    mutationFn: (payload: {
+      email: string;
+      full_name: string;
+      password: string;
+      role: UserRole;
+      email_confirm: boolean;
+    }) =>
+      adminFetch<AdminUserRecord>("/api/admin/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }),
+    onSuccess: invalidate,
+  });
+
+  const update = useMutation({
+    mutationFn: (payload: {
+      id: string;
+      full_name?: string;
+      role?: UserRole;
+      email_confirm?: boolean;
+      password?: string;
+      is_suspended?: boolean;
+    }) =>
+      adminFetch<AdminUserRecord>("/api/admin/users", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }),
+    onSuccess: invalidate,
+  });
+
+  const remove = useMutation({
+    mutationFn: (id: string) =>
+      adminFetch<{ ok: boolean }>(`/api/admin/users?id=${encodeURIComponent(id)}`, {
         method: "DELETE",
       }),
     onSuccess: invalidate,

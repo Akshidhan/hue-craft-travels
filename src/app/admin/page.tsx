@@ -16,10 +16,50 @@ import { useAdminStatsQuery } from "@/hooks/admin/use-admin";
 export default function AdminDashboardPage() {
   const { data, isLoading, error } = useAdminStatsQuery();
 
+  const scopeLabel =
+    data?.scopedEnquiryType === "visa"
+      ? "Visa Desk"
+      : data?.scopedEnquiryType === "flight"
+        ? "Flight Ticketing Desk"
+        : null;
+
+  const isManager =
+    !data || data.role === "admin" || data.role === "staff";
+
+  const kpiCards = data
+    ? [
+        { label: "New Enquiries", value: data.newEnquiries, icon: Inbox },
+        { label: "Quoted Bookings", value: data.quotedEnquiries, icon: FileText },
+        {
+          label: "Confirmed Bookings",
+          value: data.confirmedBookings,
+          icon: CheckCircle2,
+        },
+        isManager
+          ? {
+              label: "Registered Customers",
+              value: data.customersCount ?? 0,
+              icon: Users,
+            }
+          : {
+              label:
+                data.scopedEnquiryType === "visa"
+                  ? "Total Visa Enquiries"
+                  : "Total Flight Enquiries",
+              value: data.totalEnquiries,
+              icon: Inbox,
+            },
+      ]
+    : [];
+
   return (
     <AdminShell
-      title="Operations Overview"
-      subtitle="Live enquiries, bookings, quotations, suppliers & catalog status on hue-craft"
+      title={scopeLabel ? `${scopeLabel} Overview` : "Operations Overview"}
+      subtitle={
+        scopeLabel
+          ? `Live ${data?.scopedEnquiryType} enquiries, quotations & bookings assigned to your desk`
+          : "Live enquiries, bookings, quotations, suppliers & catalog status on hue-craft"
+      }
     >
       {isLoading ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -36,12 +76,7 @@ export default function AdminDashboardPage() {
         <div className="space-y-8">
           {/* KPI Cards */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { label: "New Enquiries", value: data.newEnquiries, icon: Inbox },
-              { label: "Quoted Bookings", value: data.quotedEnquiries, icon: FileText },
-              { label: "Confirmed Bookings", value: data.confirmedBookings, icon: CheckCircle2 },
-              { label: "Registered Customers", value: data.customersCount, icon: Users },
-            ].map((kpi) => {
+            {kpiCards.map((kpi) => {
               const Icon = kpi.icon;
               return (
                 <div
@@ -62,49 +97,68 @@ export default function AdminDashboardPage() {
             })}
           </div>
 
-          {/* Secondary Quick Stats */}
-          <div className="grid gap-4 sm:grid-cols-3">
-            <Link
-              href="/admin/suppliers"
-              className="flex items-center justify-between rounded-2xl border border-[#E3D9C8] bg-white p-5 transition-colors hover:border-[#C6973F]"
-            >
-              <div className="flex items-center gap-3">
-                <Building2 className="h-5 w-5 text-[#0B3B2E]" />
-                <div>
-                  <p className="text-xs text-[#4E5D57]">Active Suppliers</p>
-                  <p className="text-xl font-bold text-[#0B3B2E]">
-                    {data.suppliersCount}
-                  </p>
+          {/* Secondary Quick Stats (Managers see Suppliers & Pending Feedback) */}
+          {isManager ? (
+            <div className="grid gap-4 sm:grid-cols-3">
+              <Link
+                href="/admin/suppliers"
+                className="flex items-center justify-between rounded-2xl border border-[#E3D9C8] bg-white p-5 transition-colors hover:border-[#C6973F]"
+              >
+                <div className="flex items-center gap-3">
+                  <Building2 className="h-5 w-5 text-[#0B3B2E]" />
+                  <div>
+                    <p className="text-xs text-[#4E5D57]">Active Suppliers</p>
+                    <p className="text-xl font-bold text-[#0B3B2E]">
+                      {data.suppliersCount ?? 0}
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <ArrowRight className="h-4 w-4 text-[#C6973F]" />
-            </Link>
-            <Link
-              href="/admin/content"
-              className="flex items-center justify-between rounded-2xl border border-[#E3D9C8] bg-white p-5 transition-colors hover:border-[#C6973F]"
-            >
-              <div className="flex items-center gap-3">
-                <MessageSquareHeart className="h-5 w-5 text-[#0B3B2E]" />
-                <div>
-                  <p className="text-xs text-[#4E5D57]">Pending Feedback</p>
-                  <p className="text-xl font-bold text-[#0B3B2E]">
-                    {data.pendingTestimonials}
-                  </p>
+                <ArrowRight className="h-4 w-4 text-[#C6973F]" />
+              </Link>
+              <Link
+                href="/admin/content"
+                className="flex items-center justify-between rounded-2xl border border-[#E3D9C8] bg-white p-5 transition-colors hover:border-[#C6973F]"
+              >
+                <div className="flex items-center gap-3">
+                  <MessageSquareHeart className="h-5 w-5 text-[#0B3B2E]" />
+                  <div>
+                    <p className="text-xs text-[#4E5D57]">Pending Feedback</p>
+                    <p className="text-xl font-bold text-[#0B3B2E]">
+                      {data.pendingTestimonials ?? 0}
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <ArrowRight className="h-4 w-4 text-[#C6973F]" />
-            </Link>
+                <ArrowRight className="h-4 w-4 text-[#C6973F]" />
+              </Link>
+              <Link
+                href="/admin/enquiries"
+                className="flex items-center justify-between rounded-2xl bg-[#0B3B2E] p-5 text-white transition-colors hover:bg-[#125442]"
+              >
+                <div>
+                  <p className="text-xs text-[#E0B764]">Total Enquiries Logged</p>
+                  <p className="text-xl font-bold">{data.totalEnquiries}</p>
+                </div>
+                <ArrowRight className="h-4 w-4 text-[#E0B764]" />
+              </Link>
+            </div>
+          ) : (
             <Link
               href="/admin/enquiries"
               className="flex items-center justify-between rounded-2xl bg-[#0B3B2E] p-5 text-white transition-colors hover:bg-[#125442]"
             >
               <div>
-                <p className="text-xs text-[#E0B764]">Total Enquiries Logged</p>
-                <p className="text-xl font-bold">{data.totalEnquiries}</p>
+                <p className="text-xs text-[#E0B764]">
+                  {data.scopedEnquiryType === "visa"
+                    ? "Open Visa Enquiries Inbox"
+                    : "Open Flight Enquiries Inbox"}
+                </p>
+                <p className="text-xl font-bold">
+                  {data.totalEnquiries} Enquiries Logged
+                </p>
               </div>
-              <ArrowRight className="h-4 w-4 text-[#E0B764]" />
+              <ArrowRight className="h-5 w-5 text-[#E0B764]" />
             </Link>
-          </div>
+          )}
 
           {/* Recent Enquiries Table */}
           <div className="overflow-hidden rounded-2xl border border-[#E3D9C8] bg-white">

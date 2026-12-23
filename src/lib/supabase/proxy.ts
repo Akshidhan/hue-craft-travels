@@ -1,7 +1,16 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import {
+  canAccessAdminPath,
+  type StaffRole,
+} from "@/lib/supabase/require-staff";
 
-const STAFF_ROLES = new Set(["admin", "staff", "ticketing", "visa_agent"]);
+const STAFF_ROLES = new Set<StaffRole>([
+  "admin",
+  "staff",
+  "ticketing",
+  "visa_agent",
+]);
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
@@ -71,7 +80,11 @@ export async function updateSession(request: NextRequest) {
       console.error("[proxy] Failed to load staff profile:", profileError.message);
     }
 
-    const isStaff = Boolean(profile && STAFF_ROLES.has(profile.role));
+    const staffRole =
+      profile && STAFF_ROLES.has(profile.role as StaffRole)
+        ? (profile.role as StaffRole)
+        : null;
+    const isStaff = Boolean(staffRole);
 
     if (!isAdminLogin && !isStaff) {
       const loginUrl = request.nextUrl.clone();
@@ -81,6 +94,13 @@ export async function updateSession(request: NextRequest) {
     }
 
     if (isAdminLogin && isStaff) {
+      const adminUrl = request.nextUrl.clone();
+      adminUrl.pathname = "/admin";
+      adminUrl.search = "";
+      return redirectWithCookies(adminUrl);
+    }
+
+    if (!isAdminLogin && staffRole && !canAccessAdminPath(pathname, staffRole)) {
       const adminUrl = request.nextUrl.clone();
       adminUrl.pathname = "/admin";
       adminUrl.search = "";

@@ -1,5 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { requireStaff } from "@/lib/supabase/require-staff";
+import {
+  getScopedEnquiryType,
+  requireStaff,
+} from "@/lib/supabase/require-staff";
 import {
   adminEnquiryActionSchema,
   adminEnquiryPatchSchema,
@@ -20,38 +23,43 @@ export async function GET(request: NextRequest, context: Context) {
     return NextResponse.json({ error: "Invalid enquiry ID." }, { status: 400 });
   }
   const enquiryId = idParsed.data;
+  const scopedType = getScopedEnquiryType(auth.profile.role);
 
-  const [
-    { data: enquiry, error },
-    { data: quotations },
-    { data: logs },
-    { data: payments },
-  ] = await Promise.all([
-    auth.supabase
-      .from("enquiries")
-      .select("*, customers(*)")
-      .eq("id", enquiryId)
-      .maybeSingle(),
-    auth.supabase
-      .from("quotations")
-      .select("*")
-      .eq("enquiry_id", enquiryId)
-      .order("created_at", { ascending: false }),
-    auth.supabase
-      .from("communication_logs")
-      .select("*, profiles(full_name, email)")
-      .eq("enquiry_id", enquiryId)
-      .order("created_at", { ascending: false }),
-    auth.supabase
-      .from("payment_records")
-      .select("*")
-      .eq("enquiry_id", enquiryId)
-      .order("created_at", { ascending: false }),
-  ]);
+  const { data: enquiry, error } = await auth.supabase
+    .from("enquiries")
+    .select("*, customers(*)")
+    .eq("id", enquiryId)
+    .maybeSingle();
 
   if (error || !enquiry) {
     return NextResponse.json({ error: "Enquiry not found." }, { status: 404 });
   }
+
+  if (scopedType && enquiry.enquiry_type !== scopedType) {
+    return NextResponse.json(
+      { error: "Forbidden: this enquiry belongs to another department." },
+      { status: 403 }
+    );
+  }
+
+  const [{ data: quotations }, { data: logs }, { data: payments }] =
+    await Promise.all([
+      auth.supabase
+        .from("quotations")
+        .select("*")
+        .eq("enquiry_id", enquiryId)
+        .order("created_at", { ascending: false }),
+      auth.supabase
+        .from("communication_logs")
+        .select("*, profiles(full_name, email)")
+        .eq("enquiry_id", enquiryId)
+        .order("created_at", { ascending: false }),
+      auth.supabase
+        .from("payment_records")
+        .select("*")
+        .eq("enquiry_id", enquiryId)
+        .order("created_at", { ascending: false }),
+    ]);
 
   return NextResponse.json({
     enquiry,
@@ -69,6 +77,24 @@ export async function PATCH(request: NextRequest, context: Context) {
   const idParsed = positiveIntIdSchema.safeParse(id);
   if (!idParsed.success) {
     return NextResponse.json({ error: "Invalid enquiry ID." }, { status: 400 });
+  }
+
+  const scopedType = getScopedEnquiryType(auth.profile.role);
+  if (scopedType) {
+    const { data: target } = await auth.supabase
+      .from("enquiries")
+      .select("enquiry_type")
+      .eq("id", idParsed.data)
+      .maybeSingle();
+    if (!target) {
+      return NextResponse.json({ error: "Enquiry not found." }, { status: 404 });
+    }
+    if (target.enquiry_type !== scopedType) {
+      return NextResponse.json(
+        { error: "Forbidden: this enquiry belongs to another department." },
+        { status: 403 }
+      );
+    }
   }
 
   let body: unknown;
@@ -126,6 +152,24 @@ export async function POST(request: NextRequest, context: Context) {
     return NextResponse.json({ error: "Invalid enquiry ID." }, { status: 400 });
   }
   const enquiryId = idParsed.data;
+
+  const scopedType = getScopedEnquiryType(auth.profile.role);
+  if (scopedType) {
+    const { data: target } = await auth.supabase
+      .from("enquiries")
+      .select("enquiry_type")
+      .eq("id", enquiryId)
+      .maybeSingle();
+    if (!target) {
+      return NextResponse.json({ error: "Enquiry not found." }, { status: 404 });
+    }
+    if (target.enquiry_type !== scopedType) {
+      return NextResponse.json(
+        { error: "Forbidden: this enquiry belongs to another department." },
+        { status: 403 }
+      );
+    }
+  }
 
   let body: unknown;
   try {

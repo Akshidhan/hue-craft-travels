@@ -38,6 +38,7 @@ export const queryKeys = {
     list: () => ["featured-destinations", "list"] as const,
   },
   admin: {
+    me: ["admin", "me"] as const,
     stats: ["admin", "stats"] as const,
     enquiries: (filters?: {
       type?: string;
@@ -51,6 +52,8 @@ export const queryKeys = {
       ["admin", "customers", search ?? ""] as const,
     suppliers: (category?: string) =>
       ["admin", "suppliers", category ?? "all"] as const,
+    users: (filters?: { search?: string; role?: string; verified?: string }) =>
+      ["admin", "users", filters ?? {}] as const,
     content: (section: string) => ["admin", "content", section] as const,
   },
 } as const;

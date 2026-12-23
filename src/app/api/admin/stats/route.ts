@@ -1,31 +1,55 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { requireStaff } from "@/lib/supabase/require-staff";
+import {
+  getScopedEnquiryType,
+  requireStaff,
+} from "@/lib/supabase/require-staff";
 
 export async function GET(request: NextRequest) {
   const auth = await requireStaff(request);
   if (!auth.ok) return auth.response;
 
-  const { supabase } = auth;
+  const { supabase, profile } = auth;
+  const scopedType = getScopedEnquiryType(profile.role);
+
+  let enquiriesQuery = supabase
+    .from("enquiries")
+    .select(
+      "id, booking_ref, enquiry_type, status, payment_status, created_at, customers(full_name, email)"
+    )
+    .order("created_at", { ascending: false })
+    .limit(200);
+
+  if (scopedType) {
+    enquiriesQuery = enquiriesQuery.eq("enquiry_type", scopedType);
+  }
+
+  const isManager = profile.role === "admin" || profile.role === "staff";
 
   const [
     { data: enquiries },
-    { count: customersCount },
-    { count: suppliersCount },
-    { count: toursCount },
-    { count: pendingTestimonials },
+    customersRes,
+    suppliersRes,
+    toursRes,
+    pendingTestimonialsRes,
   ] = await Promise.all([
-    supabase
-      .from("enquiries")
-      .select("id, booking_ref, enquiry_type, status, payment_status, created_at, customers(full_name, email)")
-      .order("created_at", { ascending: false })
-      .limit(200),
-    supabase.from("customers").select("id", { count: "exact", head: true }),
-    supabase.from("suppliers").select("id", { count: "exact", head: true }),
-    supabase.from("tour_packages").select("id", { count: "exact", head: true }),
-    supabase
-      .from("testimonials")
-      .select("id", { count: "exact", head: true })
-      .eq("is_approved", false),
+    enquiriesQuery,
+    isManager
+      ? supabase.from("customers").select("id", { count: "exact", head: true })
+      : Promise.resolve({ count: null }),
+    isManager
+      ? supabase.from("suppliers").select("id", { count: "exact", head: true })
+      : Promise.resolve({ count: null }),
+    isManager
+      ? supabase
+          .from("tour_packages")
+          .select("id", { count: "exact", head: true })
+      : Promise.resolve({ count: null }),
+    isManager
+      ? supabase
+          .from("testimonials")
+          .select("id", { count: "exact", head: true })
+          .eq("is_approved", false)
+      : Promise.resolve({ count: null }),
   ]);
 
   const list = enquiries ?? [];
@@ -38,14 +62,16 @@ export async function GET(request: NextRequest) {
   }
 
   return NextResponse.json({
+    role: profile.role,
+    scopedEnquiryType: scopedType,
     totalEnquiries: list.length,
     newEnquiries: byStatus.new || 0,
     quotedEnquiries: byStatus.quoted || 0,
     confirmedBookings: byStatus.confirmed || 0,
-    customersCount: customersCount || 0,
-    suppliersCount: suppliersCount || 0,
-    toursCount: toursCount || 0,
-    pendingTestimonials: pendingTestimonials || 0,
+    customersCount: customersRes.count,
+    suppliersCount: suppliersRes.count,
+    toursCount: toursRes.count,
+    pendingTestimonials: pendingTestimonialsRes.count,
     byStatus,
     byType,
     recentEnquiries: list.slice(0, 8),
