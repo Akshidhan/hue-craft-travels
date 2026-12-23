@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { QueryProvider } from "@/components/providers/QueryProvider";
-import { TravelAgencyJsonLd } from "@/components/seo/JsonLd";
+import { TravelAgencyJsonLd, WebSiteJsonLd } from "@/components/seo/JsonLd";
 import { Analytics } from "@/components/common/Analytics";
 import { siteConfig } from "@/i18n/en";
+import { getSiteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const fraunces = localFont({
@@ -20,20 +21,44 @@ const plusJakartaSans = localFont({
   display: "swap",
 });
 
+const DEFAULT_DESCRIPTION =
+  "Sri Lanka's full-service travel platform for bespoke inbound tours, global holidays, 22-country visa guidance, international flights, hotels & chauffeur fleets.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
-  ),
+  metadataBase: new URL(getSiteUrl()),
   title: {
-    default: `${siteConfig.brandName} | ${siteConfig.tagline}`,
+    default: `${siteConfig.brandName} | Sri Lanka & Global Tours, Visas & Fleet`,
     template: `%s | ${siteConfig.brandName}`,
   },
-  description: siteConfig.description,
+  description: DEFAULT_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     type: "website",
+    locale: "en_LK",
     siteName: siteConfig.brandName,
+    url: "/",
     title: `${siteConfig.brandName} | ${siteConfig.tagline}`,
-    description: siteConfig.description,
+    description: DEFAULT_DESCRIPTION,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.brandName} — ${siteConfig.tagline}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.brandName} | ${siteConfig.tagline}`,
+    description: DEFAULT_DESCRIPTION,
+    images: ["/twitter-image"],
   },
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
@@ -51,8 +76,9 @@ export default function RootLayout({
       className={`${fraunces.variable} ${plusJakartaSans.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-[#FAF7F2] font-sans text-[#17211E] antialiased selection:bg-[#C6973F]/25 selection:text-[#0B3B2E]">
+      <body className="min-h-screen overflow-x-clip bg-[#FAF7F2] font-sans text-[#17211E] antialiased selection:bg-[#C6973F]/25 selection:text-[#0B3B2E]">
         <TravelAgencyJsonLd />
+        <WebSiteJsonLd />
         <Analytics />
         <QueryProvider>{children}</QueryProvider>
       </body>

@@ -90,7 +90,7 @@ export function ContactClient() {
                 <Mail className="h-5 w-5 shrink-0 text-[#E0B764]" />
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="hover:underline"
+                  className="inline-flex min-h-10 items-center hover:underline"
                 >
                   {siteConfig.contact.email}
                 </a>
@@ -123,9 +123,9 @@ export function ContactClient() {
               <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#C6973F]">
                 Message Logged
               </p>
-              <h3 className="mt-1 font-display text-3xl font-semibold text-[#0B3B2E]">
+              <h2 className="mt-1 font-display text-3xl font-semibold text-[#0B3B2E]">
                 Ref: {enquiryMutation.data.bookingRef}
-              </h3>
+              </h2>
               <p className="mx-auto mt-2 max-w-md text-sm text-[#4E5D57]">
                 {enquiryMutation.data.message}
               </p>
@@ -153,7 +153,7 @@ export function ContactClient() {
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                    className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                   />
                 </div>
                 <div>
@@ -165,7 +165,7 @@ export function ContactClient() {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                    className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                   />
                 </div>
                 <div>
@@ -176,7 +176,7 @@ export function ContactClient() {
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                    className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                   />
                 </div>
                 <div>
@@ -188,7 +188,7 @@ export function ContactClient() {
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder="Tours, Visa, Flights, Corporate Partnership..."
-                    className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                    className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                   />
                 </div>
               </div>
@@ -201,7 +201,7 @@ export function ContactClient() {
                   rows={4}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                 />
               </div>
 
@@ -268,21 +268,21 @@ export function ContactClient() {
               value={fbName}
               onChange={(e) => setFbName(e.target.value)}
               placeholder="Your Name *"
-              className="rounded-xl border border-[#E3D9C8] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E]"
+              className="rounded-xl border border-[#E3D9C8] bg-white px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] sm:text-sm"
             />
             <input
               required
               value={fbCountry}
               onChange={(e) => setFbCountry(e.target.value)}
               placeholder="Country (e.g., Sri Lanka, UK) *"
-              className="rounded-xl border border-[#E3D9C8] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E]"
+              className="rounded-xl border border-[#E3D9C8] bg-white px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] sm:text-sm"
             />
             <input
               required
               value={fbTrip}
               onChange={(e) => setFbTrip(e.target.value)}
               placeholder="Trip / Service Used *"
-              className="rounded-xl border border-[#E3D9C8] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E]"
+              className="rounded-xl border border-[#E3D9C8] bg-white px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] sm:text-sm"
             />
             <div className="flex items-center gap-2 sm:col-span-3">
               <span className="text-xs font-semibold text-[#0B3B2E]">
@@ -294,7 +294,7 @@ export function ContactClient() {
                   key={star}
                   onClick={() => setFbRating(star)}
                   aria-label={`${star} stars`}
-                  className="p-1"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-white/70"
                 >
                   <Star
                     className={`h-5 w-5 ${
@@ -312,7 +312,7 @@ export function ContactClient() {
               value={fbQuote}
               onChange={(e) => setFbQuote(e.target.value)}
               placeholder="Tell us about your journey, guide, visa support, or vehicle service..."
-              className="rounded-xl border border-[#E3D9C8] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] sm:col-span-3"
+              className="rounded-xl border border-[#E3D9C8] bg-white px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] sm:col-span-3 sm:text-sm"
             />
             {feedbackMutation.isError && (
               <p className="text-xs font-medium text-red-700 sm:col-span-3">
@@ -323,7 +323,7 @@ export function ContactClient() {
               <button
                 type="submit"
                 disabled={feedbackMutation.isPending}
-                className="press-feedback rounded-full bg-[#0B3B2E] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#125442]"
+                className="press-feedback inline-flex min-h-11 items-center rounded-full bg-[#0B3B2E] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#125442]"
               >
                 {feedbackMutation.isPending
                   ? "Submitting..."

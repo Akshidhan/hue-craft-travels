@@ -90,7 +90,7 @@ export function VisaHubClient() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search country (e.g., Japan, UK)..."
-              className="w-full rounded-full border border-[#E3D9C8] bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-[#0B3B2E]"
+              className="w-full rounded-full border border-[#E3D9C8] bg-white py-2.5 pl-10 pr-4 text-base outline-none focus:border-[#0B3B2E] sm:text-sm"
             />
           </div>
         </div>
@@ -102,7 +102,7 @@ export function VisaHubClient() {
               type="button"
               onClick={() => setRegion(tab)}
               className={cn(
-                "press-feedback rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-wider",
+                "press-feedback min-h-11 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-wider",
                 region === tab
                   ? "bg-[#0B3B2E] text-[#FAF7F2]"
                   : "border border-[#E3D9C8] bg-white text-[#4E5D57] hover:border-[#0B3B2E]"

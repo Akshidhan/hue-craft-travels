@@ -50,7 +50,7 @@ export function UniqueExperiencesSection({
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#082E24]">
                   <Image
                     src={exp.image_url || "/images/exp-authentic.jpg"}
-                    alt=""
+                    alt={`${exp.title} — ${exp.category} in ${exp.location}, Sri Lanka`}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="hover-zoom-img object-cover"

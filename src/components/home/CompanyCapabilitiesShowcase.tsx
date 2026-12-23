@@ -427,7 +427,6 @@ export function CompanyCapabilitiesShowcase({
               src={slide.image}
               alt=""
               fill
-              priority={idx === 0}
               sizes="100vw"
               className="object-cover object-center"
             />
@@ -452,7 +451,7 @@ export function CompanyCapabilitiesShowcase({
                 key={`slide-${slide.id}`}
                 aria-hidden={!isActive}
                 className={cn(
-                  "absolute inset-0 flex flex-col items-center justify-center px-5 text-center sm:px-8",
+                  "absolute inset-0 flex flex-col items-center justify-center px-5 pb-16 pt-20 text-center sm:px-8",
                   isActive ? "pointer-events-auto" : "pointer-events-none"
                 )}
               >
@@ -462,7 +461,7 @@ export function CompanyCapabilitiesShowcase({
                     titleRefs.current[idx] = el;
                   }}
                   style={{ opacity: 0 }}
-                  className="pointer-events-none max-w-6xl origin-center select-none font-display text-[clamp(2.85rem,9.6vw,8.25rem)] font-black leading-[0.94] tracking-[-0.035em] text-[#FAF7F2] drop-shadow-[0_14px_40px_rgba(8,43,33,0.52)] will-change-transform"
+                  className="pointer-events-none max-w-6xl origin-center select-none font-display text-[clamp(2.25rem,8.5vw,8.25rem)] font-black leading-[0.95] tracking-[-0.035em] text-[#FAF7F2] drop-shadow-[0_14px_40px_rgba(8,43,33,0.52)] will-change-transform"
                 >
                   {slide.title}
                 </h2>
@@ -522,7 +521,7 @@ export function CompanyCapabilitiesShowcase({
                 aria-label={`Jump to ${slide.title}`}
                 aria-current={isActive ? "step" : undefined}
                 onClick={() => jumpToSlide(idx)}
-                className="group flex items-center justify-end gap-2.5 p-1"
+                className="group flex min-h-9 items-center justify-end gap-2.5 p-2"
               >
                 <span
                   className={cn(

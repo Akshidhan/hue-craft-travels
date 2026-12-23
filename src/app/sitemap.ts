@@ -1,48 +1,68 @@
 import type { MetadataRoute } from "next";
-import { SEED_TOURS } from "@/data/tours";
-import { SEED_VISA_COUNTRIES } from "@/data/visa-countries";
+import { fetchTours, fetchVisaCountries } from "@/lib/data/catalog";
+import { getSiteUrl } from "@/lib/seo";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL || "https://huecrafttravels.com"
-  ).replace(/\/$/, "");
+export const revalidate = 3600;
 
-  const staticRoutes = [
-    "",
-    "/about",
-    "/visa-services",
-    "/flights",
-    "/international-tours",
-    "/sri-lanka-tours",
-    "/domestic-tours",
-    "/vehicles",
-    "/hotels",
-    "/experiences",
-    "/customise-trip",
-    "/contact",
-    "/legal/privacy-policy",
-    "/legal/cookie-policy",
-    "/legal/terms-and-conditions",
-    "/legal/cancellation-refund-policy",
-  ].map((path) => ({
-    url: `${baseUrl}${path}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: path === "" ? 1 : 0.8,
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const baseUrl = getSiteUrl();
+  const now = new Date();
+
+  const staticEntries: Array<{
+    path: string;
+    changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+    priority: number;
+  }> = [
+    { path: "", changeFrequency: "weekly", priority: 1.0 },
+    { path: "/sri-lanka-tours", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/international-tours", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/domestic-tours", changeFrequency: "weekly", priority: 0.85 },
+    { path: "/visa-services", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/flights", changeFrequency: "weekly", priority: 0.85 },
+    { path: "/vehicles", changeFrequency: "weekly", priority: 0.85 },
+    { path: "/hotels", changeFrequency: "weekly", priority: 0.85 },
+    { path: "/experiences", changeFrequency: "weekly", priority: 0.85 },
+    { path: "/customise-trip", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/about", changeFrequency: "monthly", priority: 0.7 },
+    { path: "/contact", changeFrequency: "monthly", priority: 0.75 },
+    { path: "/legal/privacy-policy", changeFrequency: "yearly", priority: 0.3 },
+    { path: "/legal/cookie-policy", changeFrequency: "yearly", priority: 0.3 },
+    {
+      path: "/legal/terms-and-conditions",
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      path: "/legal/cancellation-refund-policy",
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+  ];
+
+  const staticRoutes: MetadataRoute.Sitemap = staticEntries.map((entry) => ({
+    url: `${baseUrl}${entry.path}`,
+    lastModified: now,
+    changeFrequency: entry.changeFrequency,
+    priority: entry.priority,
   }));
 
-  const tourRoutes = SEED_TOURS.map((t) => ({
+  const [tours, visaCountries] = await Promise.all([
+    fetchTours(),
+    fetchVisaCountries(),
+  ]);
+
+  const tourRoutes: MetadataRoute.Sitemap = tours.map((t) => ({
     url: `${baseUrl}/tours/${t.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.75,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.8,
   }));
 
-  const visaRoutes = SEED_VISA_COUNTRIES.map((v) => ({
+  const visaRoutes: MetadataRoute.Sitemap = visaCountries.map((v) => ({
     url: `${baseUrl}/visa-services/${v.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.75,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.8,
   }));
 
   return [...staticRoutes, ...tourRoutes, ...visaRoutes];

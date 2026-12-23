@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { RelatedServicesStrip } from "@/components/common/RelatedServicesStrip";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { HeroChoreography } from "@/components/motion/MotionPrimitives";
 import { HotelsClient } from "@/components/hotels/HotelsClient";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Hotels & Accommodation Enquiry",
   description:
-    "Book Luxury Hotels, Boutique Hotels, Private Villas, Resorts, Guest Houses, Homestays, and Budget Accommodation across Sri Lanka and worldwide.",
-};
+    "Book Luxury Hotels, Boutique Hotels, Private Villas, Resorts, Guest Houses, and Homestays across Sri Lanka and worldwide with Hue Craft.",
+  path: "/hotels",
+  image: "/images/intl-dubai-maldives.jpg",
+  imageAlt: "Luxury resorts, boutique villas and hotels across Sri Lanka and worldwide",
+});
 
 export default function HotelsPage() {
   return (
@@ -15,13 +22,22 @@ export default function HotelsPage() {
       <HeroChoreography>
         <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
           <div data-hero-bg className="absolute inset-0">
-            <img
+            <Image
               src="/images/intl-dubai-maldives.jpg"
               alt=""
-              className="h-full w-full object-cover opacity-35"
+              fill
+              preload
+              sizes="100vw"
+              className="object-cover opacity-35"
             />
           </div>
           <div className="section-container relative z-10 max-w-3xl">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Hotels & Accommodation", href: "/hotels" },
+              ]}
+            />
             <p
               data-hero-support
               className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]"
@@ -47,6 +63,15 @@ export default function HotelsPage() {
       </HeroChoreography>
 
       <HotelsClient />
+
+      <RelatedServicesStrip
+        paths={[
+          "/sri-lanka-tours",
+          "/international-tours",
+          "/vehicles",
+          "/flights",
+        ]}
+      />
     </SiteShell>
   );
 }

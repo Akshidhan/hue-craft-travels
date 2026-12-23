@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { CheckCircle2, Hotel, MessageCircle, Send } from "lucide-react";
 import { SettleIn } from "@/components/motion/MotionPrimitives";
@@ -74,12 +75,13 @@ export function HotelsClient() {
                     : "border-[#E3D9C8] hover:border-[#C6973F]"
                 )}
               >
-                <div className="aspect-[16/10] overflow-hidden bg-[#0B3B2E]">
-                  <img
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#0B3B2E]">
+                  <Image
                     src={cat.image}
-                    alt={cat.title}
-                    loading="lazy"
-                    className="hover-zoom-img h-full w-full object-cover"
+                    alt=""
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="hover-zoom-img object-cover"
                   />
                 </div>
                 <div className="p-4">
@@ -107,9 +109,9 @@ export function HotelsClient() {
             <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#C6973F]">
               Accommodation Enquiry Received
             </p>
-            <h3 className="mt-1 font-display text-3xl font-semibold text-[#0B3B2E]">
+            <h2 className="mt-1 font-display text-3xl font-semibold text-[#0B3B2E]">
               Ref: {mutation.data.bookingRef}
-            </h3>
+            </h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-[#4E5D57]">
               {mutation.data.message}
             </p>
@@ -171,7 +173,7 @@ export function HotelsClient() {
                   value={destination}
                   onChange={(e) => setDestination(e.target.value)}
                   placeholder="e.g., Galle Fort, Ella, Maldives, Tokyo"
-                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                 />
               </div>
               <div>
@@ -183,7 +185,7 @@ export function HotelsClient() {
                   type="date"
                   value={checkIn}
                   onChange={(e) => setCheckIn(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                 />
               </div>
               <div>
@@ -195,12 +197,12 @@ export function HotelsClient() {
                   type="date"
                   value={checkOut}
                   onChange={(e) => setCheckOut(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                 />
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-4">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <label className="block text-xs font-semibold text-[#17211E]">
                   Accommodation Category
@@ -208,7 +210,7 @@ export function HotelsClient() {
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                 >
                   {HOTEL_CATEGORIES.map((c) => (
                     <option key={c.id} value={c.title}>
@@ -227,7 +229,7 @@ export function HotelsClient() {
                   max={60}
                   value={guests}
                   onChange={(e) => setGuests(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                 />
               </div>
               <div>
@@ -240,7 +242,7 @@ export function HotelsClient() {
                   max={30}
                   value={rooms}
                   onChange={(e) => setRooms(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                 />
               </div>
               <div>
@@ -250,7 +252,7 @@ export function HotelsClient() {
                 <select
                   value={mealPlan}
                   onChange={(e) => setMealPlan(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                 >
                   <option value="Room Only">Room Only</option>
                   <option value="Bed & Breakfast">Bed &amp; Breakfast</option>
@@ -271,7 +273,7 @@ export function HotelsClient() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Your full name"
-                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                 />
               </div>
               <div>
@@ -284,7 +286,7 @@ export function HotelsClient() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                 />
               </div>
               <div>
@@ -296,7 +298,7 @@ export function HotelsClient() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+94 77 123 4567"
-                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                  className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                 />
               </div>
             </div>
@@ -310,7 +312,7 @@ export function HotelsClient() {
                 value={preferences}
                 onChange={(e) => setPreferences(e.target.value)}
                 placeholder="Private pool, beachfront, connecting family rooms, honeymoon setup, or budget per night..."
-                className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
               />
             </div>
 

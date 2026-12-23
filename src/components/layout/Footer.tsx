@@ -55,16 +55,16 @@ export function Footer() {
             <h2 className="font-display text-lg font-semibold text-[#E0B764]">
               Explore &amp; Tours
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#FAF7F2]/85">
+            <ul className="mt-4 space-y-1 text-sm text-[#FAF7F2]/85">
               <li>
-                <Link href="/" className="transition-colors hover:text-white">
+                <Link href="/" className="inline-flex min-h-10 items-center py-1 transition-colors hover:text-white">
                   Home
                 </Link>
               </li>
               <li>
                 <Link
                   href="/international-tours"
-                  className="transition-colors hover:text-white"
+                  className="inline-flex min-h-10 items-center py-1 transition-colors hover:text-white"
                 >
                   International Tours
                 </Link>
@@ -72,7 +72,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/sri-lanka-tours"
-                  className="transition-colors hover:text-white"
+                  className="inline-flex min-h-10 items-center py-1 transition-colors hover:text-white"
                 >
                   Sri Lanka Inbound Tours
                 </Link>
@@ -80,7 +80,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/domestic-tours"
-                  className="transition-colors hover:text-white"
+                  className="inline-flex min-h-10 items-center py-1 transition-colors hover:text-white"
                 >
                   Domestic Tours (LKR)
                 </Link>
@@ -88,7 +88,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/experiences"
-                  className="transition-colors hover:text-white"
+                  className="inline-flex min-h-10 items-center py-1 transition-colors hover:text-white"
                 >
                   Travel Experiences
                 </Link>
@@ -96,7 +96,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/customise-trip"
-                  className="transition-colors hover:text-white"
+                  className="inline-flex min-h-10 items-center py-1 transition-colors hover:text-white"
                 >
                   Customise Your Trip
                 </Link>
@@ -109,37 +109,37 @@ export function Footer() {
             <h2 className="font-display text-lg font-semibold text-[#E0B764]">
               Travel Services
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#FAF7F2]/85">
+            <ul className="mt-4 space-y-1 text-sm text-[#FAF7F2]/85">
               <li>
                 <Link
                   href="/visa-services"
-                  className="transition-colors hover:text-white"
+                  className="inline-flex min-h-10 items-center py-1 transition-colors hover:text-white"
                 >
                   Visa Assistance (22 Countries)
                 </Link>
               </li>
               <li>
-                <Link href="/flights" className="transition-colors hover:text-white">
+                <Link href="/flights" className="inline-flex min-h-10 items-center py-1 transition-colors hover:text-white">
                   International Flight Booking
                 </Link>
               </li>
               <li>
-                <Link href="/vehicles" className="transition-colors hover:text-white">
+                <Link href="/vehicles" className="inline-flex min-h-10 items-center py-1 transition-colors hover:text-white">
                   Vehicle Rental &amp; Transfers
                 </Link>
               </li>
               <li>
-                <Link href="/hotels" className="transition-colors hover:text-white">
+                <Link href="/hotels" className="inline-flex min-h-10 items-center py-1 transition-colors hover:text-white">
                   Hotels &amp; Accommodation
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="transition-colors hover:text-white">
+                <Link href="/about" className="inline-flex min-h-10 items-center py-1 transition-colors hover:text-white">
                   About Hue Craft
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="transition-colors hover:text-white">
+                <Link href="/contact" className="inline-flex min-h-10 items-center py-1 transition-colors hover:text-white">
                   Contact Us &amp; Feedback
                 </Link>
               </li>
@@ -196,28 +196,28 @@ export function Footer() {
             © {year} {siteConfig.brandName}. All rights reserved. Based in Sri
             Lanka.
           </p>
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center gap-4">
             <Link
               href="/legal/privacy-policy"
-              className="transition-colors hover:text-white"
+              className="inline-flex min-h-10 items-center py-1 transition-colors hover:text-white"
             >
               Privacy Policy
             </Link>
             <Link
               href="/legal/cookie-policy"
-              className="transition-colors hover:text-white"
+              className="inline-flex min-h-10 items-center py-1 transition-colors hover:text-white"
             >
               Cookie &amp; Data Notice
             </Link>
             <Link
               href="/legal/terms-and-conditions"
-              className="transition-colors hover:text-white"
+              className="inline-flex min-h-10 items-center py-1 transition-colors hover:text-white"
             >
               Terms &amp; Conditions
             </Link>
             <Link
               href="/legal/cancellation-refund-policy"
-              className="transition-colors hover:text-white"
+              className="inline-flex min-h-10 items-center py-1 transition-colors hover:text-white"
             >
               Cancellation &amp; Refund Policy
             </Link>

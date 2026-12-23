@@ -60,7 +60,7 @@ export function ToursCatalogView({
               type="button"
               onClick={() => setDepartureStyle("private")}
               className={cn(
-                "press-feedback rounded-full px-4 py-1.5 text-xs font-semibold",
+                "press-feedback min-h-10 rounded-full px-4 py-2 text-xs font-semibold",
                 departureStyle === "private"
                   ? "bg-[#0B3B2E] text-[#FAF7F2]"
                   : "text-[#4E5D57]"
@@ -72,7 +72,7 @@ export function ToursCatalogView({
               type="button"
               onClick={() => setDepartureStyle("group")}
               className={cn(
-                "press-feedback rounded-full px-4 py-1.5 text-xs font-semibold",
+                "press-feedback min-h-10 rounded-full px-4 py-2 text-xs font-semibold",
                 departureStyle === "group"
                   ? "bg-[#0B3B2E] text-[#FAF7F2]"
                   : "text-[#4E5D57]"
@@ -84,13 +84,15 @@ export function ToursCatalogView({
         </div>
       )}
 
+      <h2 className="sr-only">Browse Curated Tour Packages</h2>
+
       {/* Interactive Filter Chips */}
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => setSelected("all")}
           className={cn(
-            "press-feedback rounded-full px-4 py-2 text-xs font-semibold",
+            "press-feedback min-h-11 rounded-full px-4 py-2.5 text-xs font-semibold",
             selected === "all"
               ? "bg-[#0B3B2E] text-[#FAF7F2]"
               : "border border-[#E3D9C8] bg-white text-[#4E5D57] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
@@ -104,7 +106,7 @@ export function ToursCatalogView({
             type="button"
             onClick={() => setSelected(option)}
             className={cn(
-              "press-feedback rounded-full px-4 py-2 text-xs font-semibold",
+              "press-feedback min-h-11 rounded-full px-4 py-2.5 text-xs font-semibold",
               selected === option
                 ? "bg-[#0B3B2E] text-[#FAF7F2]"
                 : "border border-[#E3D9C8] bg-white text-[#4E5D57] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
@@ -168,9 +170,9 @@ export function ToursCatalogView({
               <Sparkles className="h-3.5 w-3.5" />
               Tailor-Made Options
             </p>
-            <h3 className="mt-2 font-display text-3xl font-semibold">
+            <h2 className="mt-2 font-display text-3xl font-semibold">
               {customCtaTitle}
-            </h3>
+            </h2>
             <p className="mt-2 text-sm text-[#FAF7F2]/80">
               {customCtaSubtitle}
             </p>
@@ -202,7 +204,9 @@ export function ToursCatalogView({
         subjectTitle={`${
           selected !== "all" ? `${selected} — ` : ""
         }${customCtaTitle}`}
-        sourcePage={`/${tourType}-tours`}
+        sourcePage={
+          tourType === "inbound" ? "/sri-lanka-tours" : `/${tourType}-tours`
+        }
         defaultCurrency={defaultCurrency}
         extraDetails={{
           selected_filter: selected,

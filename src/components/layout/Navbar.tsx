@@ -467,12 +467,15 @@ export function Navbar() {
         </div>
 
         {/* Mobile controls */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex shrink-0 items-center gap-2 lg:hidden">
           <Link
             href="/customise-trip"
-            className="press-feedback inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#0B3B2E] px-4 py-2 text-xs font-semibold text-[#FAF7F2]"
+            className="press-feedback inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0B3B2E] px-3 py-2 text-xs font-semibold text-[#FAF7F2] sm:px-4"
           >
-            <Compass className="h-3.5 w-3.5 text-[#E0B764]" aria-hidden="true" />
+            <Compass
+              className="hidden h-3.5 w-3.5 text-[#E0B764] sm:inline-block"
+              aria-hidden="true"
+            />
             Plan My Trip
           </Link>
           <button
@@ -504,7 +507,7 @@ export function Navbar() {
               <p className="mb-2 text-xs font-semibold text-[#73531C]">
                 Tours &amp; Experiences
               </p>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <Link
                   href="/international-tours"
                   aria-current={isActive("/international-tours") ? "page" : undefined}
@@ -564,7 +567,7 @@ export function Navbar() {
               <p className="mb-2 text-xs font-semibold text-[#73531C]">
                 Travel Services
               </p>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <Link
                   href="/visa-services"
                   aria-current={isActive("/visa-services") ? "page" : undefined}
@@ -624,7 +627,7 @@ export function Navbar() {
               <p className="mb-2 text-xs font-semibold text-[#73531C]">
                 Hue Craft
               </p>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <Link
                   href="/"
                   aria-current={isActive("/") ? "page" : undefined}

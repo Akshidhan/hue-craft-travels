@@ -74,7 +74,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
             <Link
               data-hero-support
               href="/visa-services"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E0B764] transition-colors hover:underline"
+              className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[#E0B764] transition-colors hover:underline"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               All 22 Visa Countries
@@ -111,7 +111,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                 href={safeExternalHref(country.official_website_url, "/visa-services")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="press-feedback inline-flex items-center gap-2 rounded-full bg-[#C6973F] px-5 py-2.5 text-xs font-bold text-[#0B3B2E] hover:bg-[#d8aa50]"
+                className="press-feedback inline-flex min-h-11 items-center gap-2 rounded-full bg-[#C6973F] px-5 py-2.5 text-xs font-bold text-[#0B3B2E] hover:bg-[#d8aa50]"
               >
                 Official Immigration Website
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -291,9 +291,9 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                   <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#C6973F]">
                     Visa Enquiry Registered
                   </p>
-                  <h3 className="mt-1 font-display text-3xl font-semibold text-[#0B3B2E]">
+                  <h2 className="mt-1 font-display text-3xl font-semibold text-[#0B3B2E]">
                     {mutation.data.bookingRef}
-                  </h3>
+                  </h2>
                   <p className="mt-2 text-xs leading-relaxed text-[#4E5D57]">
                     {mutation.data.message}
                   </p>
@@ -303,7 +303,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="press-feedback mt-6 inline-flex items-center gap-2 rounded-full bg-[#15803D] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#166534]"
+                    className="press-feedback mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#15803D] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#166534]"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     Message Visa Desk on WhatsApp
@@ -340,7 +340,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                       <select
                         value={visaCategory}
                         onChange={(e) => setVisaCategory(e.target.value)}
-                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                       >
                         {country.supported_categories.map((cat) => (
                           <option key={cat} value={cat}>
@@ -359,7 +359,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="As per passport"
-                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                       />
                     </div>
 
@@ -374,7 +374,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="you@example.com"
-                          className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                          className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                         />
                       </div>
                       <div>
@@ -386,7 +386,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="+94 77 123 4567"
-                          className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                          className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                         />
                       </div>
                     </div>
@@ -399,7 +399,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                         type="date"
                         value={travelDate}
                         onChange={(e) => setTravelDate(e.target.value)}
-                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                       />
                     </div>
 
@@ -412,7 +412,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         placeholder="Number of applicants, prior travel history, or questions..."
-                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                       />
                     </div>
 

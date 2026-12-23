@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { RelatedServicesStrip } from "@/components/common/RelatedServicesStrip";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { HeroChoreography } from "@/components/motion/MotionPrimitives";
 import { ContactClient } from "@/components/contact/ContactClient";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Contact Us & Customer Feedback",
   description:
-    "Contact Hue Craft Travels & Tourism in Colombo, Sri Lanka via phone, email, WhatsApp, or enquiry form, or share feedback from your journey.",
-};
+    "Contact Hue Craft Travels & Tourism in Colombo, Sri Lanka via phone, email, WhatsApp, or enquiry form, or share feedback from your recent journey.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
@@ -15,6 +19,12 @@ export default function ContactPage() {
       <HeroChoreography>
         <section className="bg-[#0B3B2E] py-20 text-[#FAF7F2]">
           <div className="section-container max-w-3xl">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Contact Us", href: "/contact" },
+              ]}
+            />
             <p
               data-hero-support
               className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]"
@@ -40,6 +50,15 @@ export default function ContactPage() {
       </HeroChoreography>
 
       <ContactClient />
+
+      <RelatedServicesStrip
+        paths={[
+          "/customise-trip",
+          "/visa-services",
+          "/sri-lanka-tours",
+          "/flights",
+        ]}
+      />
     </SiteShell>
   );
 }

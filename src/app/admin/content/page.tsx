@@ -744,6 +744,7 @@ export default function AdminContentPage() {
       {/* TAB 3: Vehicles (with Supplier Confirmed Availability Toggle) */}
       {tab === "vehicles" && (
         <div className="space-y-3">
+          <h2 className="sr-only">Manage Vehicle Fleet Availability</h2>
           {(vehiclesQuery.data ?? []).map((v) => (
             <div
               key={v.id}
@@ -791,6 +792,7 @@ export default function AdminContentPage() {
       {/* TAB 4: Tour Packages */}
       {tab === "tour_packages" && (
         <div className="space-y-3">
+          <h2 className="sr-only">Manage Tour Packages</h2>
           {(toursQuery.data ?? []).map((t) => (
             <div
               key={t.id}
@@ -891,6 +893,7 @@ export default function AdminContentPage() {
       {/* TAB 6: FAQs */}
       {tab === "faqs" && (
         <div className="space-y-6">
+          <h2 className="sr-only">Manage Frequently Asked Questions</h2>
           <form
             onSubmit={(e) => {
               e.preventDefault();

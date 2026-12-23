@@ -136,7 +136,7 @@ export function FlightBookingClient() {
                     <button
                       type="button"
                       onClick={() => setJourneyType("return")}
-                      className={`press-feedback rounded-full px-4 py-1.5 font-semibold ${
+                      className={`press-feedback min-h-10 rounded-full px-4 py-2 font-semibold ${
                         journeyType === "return"
                           ? "bg-[#0B3B2E] text-white"
                           : "text-[#4E5D57]"
@@ -147,7 +147,7 @@ export function FlightBookingClient() {
                     <button
                       type="button"
                       onClick={() => setJourneyType("one-way")}
-                      className={`press-feedback rounded-full px-4 py-1.5 font-semibold ${
+                      className={`press-feedback min-h-10 rounded-full px-4 py-2 font-semibold ${
                         journeyType === "one-way"
                           ? "bg-[#0B3B2E] text-white"
                           : "text-[#4E5D57]"
@@ -169,7 +169,7 @@ export function FlightBookingClient() {
                       value={departureCity}
                       onChange={(e) => setDepartureCity(e.target.value)}
                       placeholder="e.g., Colombo (CMB)"
-                      className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                      className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                     />
                   </div>
                   <div>
@@ -181,7 +181,7 @@ export function FlightBookingClient() {
                       value={destinationCity}
                       onChange={(e) => setDestinationCity(e.target.value)}
                       placeholder="e.g., Tokyo (NRT), London (LHR), Dubai (DXB)"
-                      className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                      className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                     />
                   </div>
                   <div>
@@ -193,7 +193,7 @@ export function FlightBookingClient() {
                       type="date"
                       value={departureDate}
                       onChange={(e) => setDepartureDate(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                      className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                     />
                   </div>
                   {journeyType === "return" && (
@@ -206,7 +206,7 @@ export function FlightBookingClient() {
                         type="date"
                         value={returnDate}
                         onChange={(e) => setReturnDate(e.target.value)}
-                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                       />
                     </div>
                   )}
@@ -224,7 +224,7 @@ export function FlightBookingClient() {
                       max={30}
                       value={adults}
                       onChange={(e) => setAdults(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                      className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                     />
                   </div>
                   <div>
@@ -237,7 +237,7 @@ export function FlightBookingClient() {
                       max={20}
                       value={children}
                       onChange={(e) => setChildren(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                      className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                     />
                   </div>
                   <div>
@@ -250,7 +250,7 @@ export function FlightBookingClient() {
                       max={10}
                       value={infants}
                       onChange={(e) => setInfants(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                      className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                     />
                   </div>
                 </div>
@@ -263,7 +263,7 @@ export function FlightBookingClient() {
                     <select
                       value={travelClass}
                       onChange={(e) => setTravelClass(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                      className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                     >
                       <option value="Economy">Economy</option>
                       <option value="Premium Economy">Premium Economy</option>
@@ -279,7 +279,7 @@ export function FlightBookingClient() {
                       value={preferredAirline}
                       onChange={(e) => setPreferredAirline(e.target.value)}
                       placeholder="e.g., SriLankan, Emirates, Qatar, Singapore Airlines"
-                      className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                      className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                     />
                   </div>
                 </div>
@@ -299,7 +299,7 @@ export function FlightBookingClient() {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Your full name"
-                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                       />
                     </div>
                     <div>
@@ -312,7 +312,7 @@ export function FlightBookingClient() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                       />
                     </div>
                     <div>
@@ -324,7 +324,7 @@ export function FlightBookingClient() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+94 77 123 4567"
-                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                        className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                       />
                     </div>
                   </div>
@@ -336,7 +336,7 @@ export function FlightBookingClient() {
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Flexible dates +/- 3 days, extra baggage, student fare, or stopover request..."
-                      className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E] focus:bg-white"
+                      className="mt-1 w-full rounded-xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
                     />
                   </div>
                 </div>
@@ -366,9 +366,9 @@ export function FlightBookingClient() {
         <aside className="space-y-5 lg:col-span-4">
           <div className="rounded-3xl bg-[#0B3B2E] p-7 text-[#FAF7F2]">
             <Plane className="h-7 w-7 text-[#E0B764]" />
-            <h3 className="mt-4 font-display text-2xl font-semibold">
+            <h2 className="mt-4 font-display text-2xl font-semibold">
               Why Book With Our Ticketing Team?
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-3 text-xs leading-relaxed text-[#FAF7F2]/85">
               <li>✓ Direct access to student, family, corporate &amp; multi-city fares</li>
               <li>✓ Clear baggage allowance &amp; transit-visa verification before ticketing</li>

@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { LegalDocumentLayout } from "@/components/legal/LegalDocumentLayout";
 import { siteConfig } from "@/i18n/en";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Cancellation & Refund Policy" };
+export const metadata: Metadata = buildPageMetadata({
+  title: "Cancellation & Refund Policy",
+  description:
+    "Clear cancellation tiers, airline ticket rules, visa fee terms, and refund timelines for bookings arranged with Hue Craft Travels & Tourism.",
+  path: "/legal/cancellation-refund-policy",
+});
 
 export default function CancellationPolicyPage() {
   return (

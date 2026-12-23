@@ -22,7 +22,7 @@ export function TourCard({ tour }: TourCardProps) {
       <div className="relative aspect-[16/10] overflow-hidden bg-[#0B3B2E]">
         <Image
           src={coverImage}
-          alt=""
+          alt={`${tour.title} — ${tour.destination} ${badgeLabel.toLowerCase()} tour`}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="hover-zoom-img object-cover"

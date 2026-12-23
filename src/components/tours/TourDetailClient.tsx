@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -44,10 +45,13 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
       <HeroChoreography>
         <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
           <div data-hero-bg className="absolute inset-0">
-            <img
+            <Image
               src={tour.images[0] || "/images/hero-sri-lanka.jpg"}
-              alt=""
-              className="h-full w-full object-cover opacity-40"
+              alt={`${tour.title} — ${tour.destination}`}
+              fill
+              preload
+              sizes="100vw"
+              className="object-cover opacity-40"
             />
           </div>
           <div className="absolute inset-0 bg-gradient-to-t from-[#082B21] via-[#0B3B2E]/60 to-transparent" />

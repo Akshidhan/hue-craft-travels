@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { LegalDocumentLayout } from "@/components/legal/LegalDocumentLayout";
 import { siteConfig } from "@/i18n/en";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Terms & Conditions" };
+export const metadata: Metadata = buildPageMetadata({
+  title: "Terms & Conditions",
+  description:
+    "Booking quotations, visa guidance disclaimers, partner vehicle confirmations, and passport requirements for Hue Craft Travels & Tourism services.",
+  path: "/legal/terms-and-conditions",
+});
 
 export default function TermsPage() {
   return (

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Check, Clock, Compass, HeartHandshake, MapPin } from "lucide-react";
@@ -69,7 +70,7 @@ export function ExperiencesClient() {
             type="button"
             onClick={() => setCategory(cat)}
             className={cn(
-              "press-feedback rounded-full px-4 py-2 text-xs font-semibold",
+              "press-feedback min-h-11 rounded-full px-4 py-2.5 text-xs font-semibold",
               category === cat
                 ? "bg-[#0B3B2E] text-[#FAF7F2]"
                 : "border border-[#E3D9C8] bg-white text-[#4E5D57] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
@@ -88,12 +89,13 @@ export function ExperiencesClient() {
             key={exp.slug}
             className="hover-card-subtle flex flex-col overflow-hidden rounded-2xl border border-[#E3D9C8] bg-white shadow-xs hover:border-[#C6973F]"
           >
-            <div className="relative aspect-[16/10] bg-[#0B3B2E]">
-              <img
+            <div className="relative aspect-[16/10] overflow-hidden bg-[#0B3B2E]">
+              <Image
                 src={exp.image_url || "/images/exp-authentic.jpg"}
-                alt={exp.title}
-                loading="lazy"
-                className="h-full w-full object-cover"
+                alt={`${exp.title} — ${exp.category} in ${exp.location}, Sri Lanka`}
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                className="object-cover"
               />
               <span className="absolute left-3.5 top-3.5 rounded-full bg-[#0B3B2E]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#E0B764]">
                 {exp.category}
@@ -133,7 +135,7 @@ export function ExperiencesClient() {
                 <button
                   type="button"
                   onClick={() => setSelectedExp(exp)}
-                  className="press-feedback w-full rounded-full bg-[#0B3B2E] px-5 py-2.5 text-xs font-semibold text-[#FAF7F2] hover:bg-[#125442]"
+                  className="press-feedback min-h-11 w-full rounded-full bg-[#0B3B2E] px-5 py-2.5 text-xs font-semibold text-[#FAF7F2] hover:bg-[#125442]"
                 >
                   Enquire / Add to Itinerary
                 </button>

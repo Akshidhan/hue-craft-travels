@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { LegalDocumentLayout } from "@/components/legal/LegalDocumentLayout";
 import { siteConfig } from "@/i18n/en";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = buildPageMetadata({
+  title: "Privacy Policy",
+  description:
+    "How Hue Craft Travels & Tourism collects, protects, and uses traveller enquiry and booking information in compliance with Sri Lanka PDPA standards.",
+  path: "/legal/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (

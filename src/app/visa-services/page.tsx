@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { RelatedServicesStrip } from "@/components/common/RelatedServicesStrip";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { HeroChoreography } from "@/components/motion/MotionPrimitives";
 import { VisaHubClient } from "@/components/visa/VisaHubClient";
 import { fetchVisaCountries } from "@/lib/data/catalog";
 import { getQueryClient } from "@/lib/get-query-client";
 import { queryKeys } from "@/lib/query-keys";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Visa Assistance Services (22 Country Guides)",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Visa Assistance Services (22 Countries)",
   description:
-    "Explore visa assistance for Japan, China, Singapore, Malaysia, Thailand, South Korea, India, UAE, Saudi Arabia, Qatar, Oman, Kuwait, UK, France, Germany, Italy, Spain, Switzerland, Australia, New Zealand, USA & Canada.",
-};
+    "22-country visa guidance from Sri Lanka with official embassy links, checkable document checklists, fees & appointment support for Asia, Europe, Middle East & more.",
+  path: "/visa-services",
+  image: "/images/intl-europe.jpg",
+  imageAlt: "Global visa assistance and 22-country document checklists from Sri Lanka",
+});
 
 export const revalidate = 60;
 
@@ -27,13 +34,22 @@ export default async function VisaServicesPage() {
       <HeroChoreography>
         <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
           <div data-hero-bg className="absolute inset-0">
-            <img
+            <Image
               src="/images/intl-europe.jpg"
               alt=""
-              className="h-full w-full object-cover opacity-25"
+              fill
+              preload
+              sizes="100vw"
+              className="object-cover opacity-25"
             />
           </div>
           <div className="section-container relative z-10 max-w-3xl">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Visa Services", href: "/visa-services" },
+              ]}
+            />
             <p
               data-hero-support
               className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]"
@@ -61,6 +77,15 @@ export default async function VisaServicesPage() {
       <HydrationBoundary state={dehydrate(queryClient)}>
         <VisaHubClient />
       </HydrationBoundary>
+
+      <RelatedServicesStrip
+        paths={[
+          "/international-tours",
+          "/flights",
+          "/hotels",
+          "/customise-trip",
+        ]}
+      />
     </SiteShell>
   );
 }

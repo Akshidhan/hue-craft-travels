@@ -135,6 +135,7 @@ export default function AdminSuppliersPage() {
             isAdmin ? "space-y-3 lg:col-span-8" : "space-y-3 lg:col-span-12"
           }
         >
+          <h2 className="sr-only">Partner Suppliers Directory</h2>
           {!isAdmin && me && (
             <div className="rounded-xl border border-[#E3D9C8] bg-white px-4 py-2.5 text-xs text-[#4E5D57]">
               Viewing partner suppliers in read-only mode. Only Administrators

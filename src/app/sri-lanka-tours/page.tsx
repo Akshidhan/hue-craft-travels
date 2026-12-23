@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { MapPin } from "lucide-react";
+import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { RelatedServicesStrip } from "@/components/common/RelatedServicesStrip";
 import { SiteShell } from "@/components/layout/SiteShell";
 import {
   HeroChoreography,
@@ -14,12 +17,16 @@ import {
 import { fetchTours } from "@/lib/data/catalog";
 import { getQueryClient } from "@/lib/get-query-client";
 import { queryKeys } from "@/lib/query-keys";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Sri Lanka Inbound Tourism Packages",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Sri Lanka Inbound Tour Packages",
   description:
-    "Explore Sri Lanka with local experts — Cultural, Wildlife, Adventure, Beach, Honeymoon, Luxury, Village, Food, Tea Plantation, Wellness, Photography & Family tours.",
-};
+    "Explore Sri Lanka with local chauffeur-guides — Cultural, Wildlife, Beach, Honeymoon, Luxury, Tea Country, Wellness, Village & Family tours.",
+  path: "/sri-lanka-tours",
+  image: "/images/hero-sri-lanka.jpg",
+  imageAlt: "Curated Sri Lanka inbound tour packages across Sigiriya, Ella, Yala and Mirissa",
+});
 
 export const revalidate = 60;
 
@@ -36,13 +43,22 @@ export default async function SriLankaToursPage() {
       <HeroChoreography>
         <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
           <div data-hero-bg className="absolute inset-0">
-            <img
+            <Image
               src="/images/hero-sri-lanka.jpg"
               alt=""
-              className="h-full w-full object-cover opacity-35"
+              fill
+              preload
+              sizes="100vw"
+              className="object-cover opacity-35"
             />
           </div>
           <div className="section-container relative z-10 max-w-3xl">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Sri Lanka Tours", href: "/sri-lanka-tours" },
+              ]}
+            />
             <p
               data-hero-support
               className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]"
@@ -97,12 +113,13 @@ export default async function SriLankaToursPage() {
                 key={dest.name}
                 className="overflow-hidden rounded-2xl border border-[#E3D9C8] bg-white shadow-xs"
               >
-                <div className="aspect-[16/10] overflow-hidden bg-[#0B3B2E]">
-                  <img
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#0B3B2E]">
+                  <Image
                     src={dest.image}
-                    alt={dest.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
+                    alt={`${dest.name}, ${dest.region} — ${dest.highlight}`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover"
                   />
                 </div>
                 <div className="p-4">
@@ -122,6 +139,10 @@ export default async function SriLankaToursPage() {
           </StaggerGrid>
         </div>
       </section>
+
+      <RelatedServicesStrip
+        paths={["/experiences", "/vehicles", "/hotels", "/customise-trip"]}
+      />
     </SiteShell>
   );
 }

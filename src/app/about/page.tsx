@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -7,6 +8,8 @@ import {
   HeartHandshake,
   ShieldCheck,
 } from "lucide-react";
+import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { RelatedServicesStrip } from "@/components/common/RelatedServicesStrip";
 import { SiteShell } from "@/components/layout/SiteShell";
 import {
   HeroChoreography,
@@ -14,12 +17,16 @@ import {
   StaggerGrid,
 } from "@/components/motion/MotionPrimitives";
 import { siteConfig } from "@/i18n/en";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Hue Craft Travels & Tourism",
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Us",
   description:
-    "Learn about Hue Craft Travels & Tourism — Sri Lanka's modern full-service travel platform connecting Sri Lankan travellers with the world and welcoming global visitors to Sri Lanka.",
-};
+    "Meet Hue Craft Travels & Tourism in Colombo, Sri Lanka — specialists in Sri Lanka inbound journeys, global holidays, 22-country visa support & private fleets.",
+  path: "/about",
+  image: "/images/sri-lanka-culture.jpg",
+  imageAlt: "Hue Craft Travels & Tourism Sri Lanka heritage",
+});
 
 export default function AboutPage() {
   return (
@@ -27,13 +34,22 @@ export default function AboutPage() {
       <HeroChoreography>
         <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
           <div data-hero-bg className="absolute inset-0">
-            <img
+            <Image
               src="/images/sri-lanka-culture.jpg"
               alt=""
-              className="h-full w-full object-cover opacity-30"
+              fill
+              preload
+              sizes="100vw"
+              className="object-cover opacity-30"
             />
           </div>
           <div className="section-container relative z-10 max-w-3xl">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "About Us", href: "/about" },
+              ]}
+            />
             <p
               data-hero-support
               className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]"
@@ -80,11 +96,13 @@ export default function AboutPage() {
               Lanka.
             </p>
           </div>
-          <div className="overflow-hidden rounded-3xl border border-[#E3D9C8] shadow-lg lg:col-span-6">
-            <img
+          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-[#E3D9C8] bg-[#0B3B2E] shadow-lg lg:col-span-6">
+            <Image
               src="/images/sri-lanka-tea.jpg"
-              alt="Ceylon emerald highlands"
-              className="h-full w-full object-cover"
+              alt="Misty emerald Ceylon tea estates in Sri Lanka's central highlands"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
             />
           </div>
         </ScrollReveal>
@@ -132,21 +150,30 @@ export default function AboutPage() {
 
         <ScrollReveal className="flex flex-col items-center justify-between gap-6 rounded-3xl bg-[#0B3B2E] p-8 text-[#FAF7F2] sm:flex-row sm:p-10">
           <div>
-            <h3 className="font-display text-3xl font-semibold">
+            <h2 className="font-display text-3xl font-semibold">
               Ready to Craft Your Next Journey?
-            </h3>
+            </h2>
             <p className="mt-1 text-sm text-[#FAF7F2]/80">
               Speak directly with our Colombo travel specialists today.
             </p>
           </div>
           <Link
             href="/customise-trip"
-            className="press-feedback inline-flex shrink-0 items-center gap-2 rounded-full bg-[#C6973F] px-6 py-3.5 text-sm font-bold text-[#0B3B2E] hover:bg-[#d8aa50]"
+            className="press-feedback inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-[#C6973F] px-6 py-3.5 text-sm font-bold text-[#0B3B2E] hover:bg-[#d8aa50]"
           >
             Plan My Trip <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </ScrollReveal>
       </section>
+
+      <RelatedServicesStrip
+        paths={[
+          "/sri-lanka-tours",
+          "/international-tours",
+          "/visa-services",
+          "/experiences",
+        ]}
+      />
     </SiteShell>
   );
 }

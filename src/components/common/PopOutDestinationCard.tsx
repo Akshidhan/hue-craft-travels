@@ -244,7 +244,7 @@ export function PopOutDestinationCard({
           >
             <Image
               src={bgImageUrl || "/images/hero-sigiriya-bg.jpg"}
-              alt=""
+              alt={hasSubject ? "" : `${title} (${badge}) — ${subtitle}`}
               fill
               unoptimized={isUnoptimizedBg}
               sizes={sizes}
@@ -300,7 +300,7 @@ export function PopOutDestinationCard({
             >
               <Image
                 src={subjectImageUrl!}
-                alt=""
+                alt={`${title} (${badge}) iconic travel landmark`}
                 fill
                 unoptimized={isUnoptimizedSubject}
                 sizes={sizes}

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { HeroSection } from "@/components/home/HeroSection";
@@ -10,8 +11,10 @@ import { VehicleRentalPreview } from "@/components/home/VehicleRentalPreview";
 import { FeaturedDestinationsGrid } from "@/components/home/FeaturedDestinationsGrid";
 import { UniqueExperiencesSection } from "@/components/home/UniqueExperiencesSection";
 import { TrustAndClosingSections } from "@/components/home/TrustAndClosingSections";
+import { FaqPageJsonLd } from "@/components/seo/JsonLd";
 import { getQueryClient } from "@/lib/get-query-client";
 import { queryKeys } from "@/lib/query-keys";
+import { buildPageMetadata } from "@/lib/seo";
 import { SEED_TESTIMONIALS } from "@/data/vehicles-experiences";
 import {
   fetchExperiences,
@@ -22,6 +25,14 @@ import {
   fetchVehicles,
   fetchVisaCountries,
 } from "@/lib/data/catalog";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Hue Craft Travels & Tourism | Sri Lanka & Global Tours, Visas & Fleet",
+  description:
+    "Sri Lanka's full-service travel platform for bespoke inbound tours, global holidays, 22-country visa guidance, international flights, hotels & chauffeur fleets.",
+  path: "/",
+  absoluteTitle: true,
+});
 
 export const revalidate = 60;
 
@@ -67,6 +78,7 @@ export default async function HomePage() {
 
   return (
     <SiteShell>
+      <FaqPageJsonLd faqs={faqs} />
       <HydrationBoundary state={dehydrate(queryClient)}>
         <HeroSection />
         <CompanyCapabilitiesShowcase visaCountryCount={allVisaCountries.length} />

@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { RelatedServicesStrip } from "@/components/common/RelatedServicesStrip";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { HeroChoreography } from "@/components/motion/MotionPrimitives";
 import { VehiclesClient } from "@/components/vehicles/VehiclesClient";
 import { fetchVehicles } from "@/lib/data/catalog";
 import { getQueryClient } from "@/lib/get-query-client";
 import { queryKeys } from "@/lib/query-keys";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Vehicle Rental & Chauffeur Fleet Services",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Vehicle Rental & Chauffeur Fleet",
   description:
     "Rent reliable Cars, SUVs, Vans, Toyota KDH High-Roof vehicles, Minibuses, Luxury cars, and 24/7 Bandaranaike Airport transfers across Sri Lanka.",
-};
+  path: "/vehicles",
+  image: "/images/vehicle-fleet.jpg",
+  imageAlt: "Chauffeur-driven cars, SUVs, KDH vans and airport transfer fleet in Sri Lanka",
+});
 
 export const revalidate = 60;
 
@@ -27,13 +34,22 @@ export default async function VehiclesPage() {
       <HeroChoreography>
         <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#FAF7F2]">
           <div data-hero-bg className="absolute inset-0">
-            <img
+            <Image
               src="/images/vehicle-fleet.jpg"
               alt=""
-              className="h-full w-full object-cover opacity-35"
+              fill
+              preload
+              sizes="100vw"
+              className="object-cover opacity-35"
             />
           </div>
           <div className="section-container relative z-10 max-w-3xl">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Vehicle Rental", href: "/vehicles" },
+              ]}
+            />
             <p
               data-hero-support
               className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E0B764]"
@@ -61,6 +77,15 @@ export default async function VehiclesPage() {
       <HydrationBoundary state={dehydrate(queryClient)}>
         <VehiclesClient />
       </HydrationBoundary>
+
+      <RelatedServicesStrip
+        paths={[
+          "/sri-lanka-tours",
+          "/domestic-tours",
+          "/hotels",
+          "/customise-trip",
+        ]}
+      />
     </SiteShell>
   );
 }

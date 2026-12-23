@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { LegalDocumentLayout } from "@/components/legal/LegalDocumentLayout";
 import { siteConfig } from "@/i18n/en";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Cookie & Data Protection Notice" };
+export const metadata: Metadata = buildPageMetadata({
+  title: "Cookie & Data Protection Notice",
+  description:
+    "Learn how Hue Craft Travels & Tourism uses essential session cookies and optional consent-gated analytics cookies across our travel website.",
+  path: "/legal/cookie-policy",
+});
 
 export default function CookiePolicyPage() {
   return (

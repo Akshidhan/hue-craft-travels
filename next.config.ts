@@ -37,6 +37,11 @@ const securityHeaders = [
 const noStoreHeaders = [
   { key: "Cache-Control", value: "no-store, private, max-age=0" },
   { key: "Pragma", value: "no-cache" },
+  { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+];
+
+const noIndexHeaders = [
+  { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
 ];
 
 const nextConfig: NextConfig = {
@@ -47,6 +52,7 @@ const nextConfig: NextConfig = {
     "sharp",
   ],
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",
@@ -64,6 +70,10 @@ const nextConfig: NextConfig = {
       {
         source: "/api/admin/:path*",
         headers: noStoreHeaders,
+      },
+      {
+        source: "/api/:path*",
+        headers: noIndexHeaders,
       },
       {
         source: "/admin/:path*",

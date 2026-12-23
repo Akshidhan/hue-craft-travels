@@ -52,7 +52,7 @@ export function VehicleRentalPreview({ vehicles }: VehicleRentalPreviewProps) {
                   <div className="relative aspect-[16/10] overflow-hidden bg-[#0B3B2E]">
                     <Image
                       src={vehicle.images[0] || "/images/vehicle-fleet.jpg"}
-                      alt=""
+                      alt={`${vehicle.name} — chauffeur-driven Sri Lanka rental vehicle`}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                       className="hover-zoom-img object-cover"

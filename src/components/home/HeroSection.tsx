@@ -5,7 +5,7 @@ import { DepthHeroChoreography } from "@/components/motion/MotionPrimitives";
 export function HeroSection() {
   return (
     <DepthHeroChoreography>
-      <section className="relative flex h-[100svh] min-h-[620px] max-h-[1000px] flex-col overflow-hidden bg-[#082B21] [--hero-display-size:clamp(1.9rem,min(8.8vw,10.5svh),7rem)]">
+      <section className="relative flex h-[100svh] min-h-[600px] max-h-[1000px] flex-col overflow-hidden bg-[#082B21] [--hero-display-size:clamp(1.75rem,min(8.4vw,10.5svh),7rem)]">
         {/* LAYER 0: Clean sunrise sky & misty Sri Lankan jungle background */}
         <div
           data-depth-bg
@@ -16,7 +16,7 @@ export function HeroSection() {
               src="/images/hero-sigiriya-bg.jpg"
               alt=""
               fill
-              priority
+              preload
               sizes="100vw"
               className="object-cover object-center"
             />
@@ -52,7 +52,7 @@ export function HeroSection() {
               src="/images/hero-sigiriya-rock.png"
               alt="Sigiriya Lion Rock Fortress rising above misty emerald Sri Lankan jungle at sunrise"
               fill
-              priority
+              preload
               sizes="100vw"
               className="object-cover object-top drop-shadow-[0_18px_36px_rgba(8,43,33,0.48)]"
             />
