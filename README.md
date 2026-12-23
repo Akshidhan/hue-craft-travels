@@ -78,7 +78,7 @@ flowchart LR
     │   ├── admin/                # AdminShell, SubjectPopUploader
     │   ├── brand/                # Official elsewhere SVG Logo wrapper
     │   ├── common/               # CurrencySwitcher, PriceDisplay, PopOutDestinationCard, QuickEnquiryModal, Analytics, CookieBanner, WhatsAppFloat
-    │   ├── home/                 # Homepage bands (Sigiriya Depth Hero, Scroll Capabilities Portal, Sage 4-Service Strip, Tours, Visa, Flights, Fleet, Featured Places, Experiences, 4 Steps, Stories, FAQs, Closing Banner)
+    │   ├── home/                 # Homepage bands (Nine Arch Bridge Depth Hero, Scroll Capabilities Portal, Sage 4-Service Strip, Tours, Visa, Flights, Fleet, Featured Places, Experiences, 4 Steps, Stories, FAQs, Closing Banner)
     │   ├── layout/               # SiteShell, auto-hide Navbar (with USD|LKR switcher), Footer
     │   ├── motion/               # GSAP MotionPrimitives & DepthHeroChoreography
     │   ├── providers/            # TanStack QueryProvider & CurrencyProvider
@@ -103,7 +103,7 @@ flowchart LR
 ## 4. Application Routes & API Surface
 
 ### Public Pages
-- `/` — Hybrid editorial & interactive homepage: 4-layer Sigiriya depth hero, full-screen sticky scroll-through 6-pillar showcase, Sage 4-service strip, Tours showcase, 3D pop-out Visa Spotlight, Flights banner, Vehicle fleet preview, 3D pop-out Featured Places, *Discover Sri Lanka Differently* experiences, Sage 4 Easy Steps, Traveller Stories, animated Good Questions FAQ accordion & *"So, where else?"* closing banner.
+- `/` — Hybrid editorial & interactive homepage: 4-layer Nine Arch Bridge (Ella) depth hero, full-screen sticky scroll-through 6-pillar showcase, Sage 4-service strip, Tours showcase, 3D pop-out Visa Spotlight, Flights banner, Vehicle fleet preview, 3D pop-out Featured Places, *Discover Sri Lanka Differently* experiences, Sage 4 Easy Steps, Traveller Stories, animated Good Questions FAQ accordion & *"So, where else?"* closing banner.
 - `/international-tours`, `/sri-lanka-tours`, `/domestic-tours`, `/tours/[slug]`
 - `/experiences`
 - `/visa-services`, `/visa-services/[slug]`

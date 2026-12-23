@@ -6,14 +6,14 @@ export function HeroSection() {
   return (
     <DepthHeroChoreography>
       <section className="relative flex h-[100svh] min-h-[620px] max-h-[1000px] flex-col overflow-hidden bg-[#0B3B2E] [--hero-display-size:clamp(2.75rem,min(9.6vw,11.5svh),6.75rem)]">
-        {/* LAYER 0: Clean sunrise sky & misty Sri Lankan jungle background */}
+        {/* LAYER 0: Clean golden sunrise sky & misty Ella highland ridges */}
         <div
           data-depth-bg
           className="pointer-events-none absolute inset-0 z-0"
         >
           <div data-depth-bg-tilt className="relative h-full w-full scale-[1.04]">
             <Image
-              src="/images/hero-sigiriya-bg.jpg"
+              src="/images/hero-nine-arch-bg.jpg"
               alt=""
               fill
               preload
@@ -41,15 +41,15 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* LAYER 2: Summit-cropped Sigiriya cutout locked directly below Line 2 */}
+        {/* LAYER 2: Crest-cropped Nine Arch Bridge & blue highland train cutout locked just below Line 2 */}
         <div
           data-depth-rock
-          className="pointer-events-none relative z-20 -mb-[8%] mt-[calc(var(--hero-display-size)*-0.36)] min-h-0 w-full flex-1"
+          className="pointer-events-none relative z-20 -mb-[8%] mt-[calc(var(--hero-display-size)*-0.32)] min-h-0 w-full flex-1"
         >
           <div data-depth-rock-tilt className="relative h-full w-full">
             <Image
-              src="/images/hero-sigiriya-rock.png"
-              alt="Sigiriya Lion Rock Fortress rising above misty emerald Sri Lankan jungle at sunrise"
+              src="/images/hero-nine-arch-bridge.png"
+              alt="Nine Arch Bridge in Ella with a classic blue Sri Lankan highland train crossing above misty emerald tea hills at sunrise"
               fill
               preload
               sizes="100vw"
@@ -61,7 +61,7 @@ export function HeroSection() {
         {/* Forest green grounding scrim behind lower copy & primary Gold CTA */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[25] h-[42%] bg-gradient-to-t from-[#0B3B2E] via-[#0B3B2E]/72 to-transparent" />
 
-        {/* LAYER 3: Uncluttered top layer ABOVE Sigiriya — clear positioning line + Gold special CTA */}
+        {/* LAYER 3: Uncluttered top layer ABOVE the bridge — clear positioning line + Gold special CTA */}
         <div className="section-container pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col items-center pb-8 text-center sm:pb-10 lg:pb-12">
           <p
             data-depth-cta
