@@ -128,6 +128,45 @@ body {
   }
 }
 
+/* Smooth GPU-composited top navbar slide out / slide in (avoids Tailwind v4 translate vs transform split) */
+.navbar-slide {
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 380ms var(--ease-drawer),
+    box-shadow 260ms ease;
+  will-change: transform;
+}
+
+.navbar-slide[data-hidden="true"] {
+  transform: translate3d(0, -100%, 0);
+}
+
+/* Interruptible FAQ accordion expand/collapse */
+.faq-panel-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms var(--ease-drawer);
+}
+
+.faq-panel-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 280ms var(--ease-out);
+}
+
+.faq-panel-grid[data-open="true"] .faq-panel-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* Pointer-fine guarded hover transforms (never stick on touch/coarse devices) */
 .hover-zoom-img {
   transition: transform 240ms var(--ease-out);
@@ -172,6 +211,21 @@ body {
       opacity: 0;
       transform: none !important;
     }
+  }
+
+  .navbar-slide {
+    transition:
+      transform 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .faq-panel-grid {
+    transition: none;
+  }
+
+  .faq-panel-inner {
+    transform: none !important;
+    transition: opacity 150ms ease;
   }
 }
 

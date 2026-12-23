@@ -74,12 +74,15 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<"tours" | "services" | null>(null);
   const [navHidden, setNavHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const toursTriggerRef = useRef<HTMLButtonElement>(null);
   const servicesTriggerRef = useRef<HTMLButtonElement>(null);
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
   const lastScrollYRef = useRef(0);
+  const anchorScrollYRef = useRef(0);
+  const scrollDirRef = useRef<"up" | "down" | null>(null);
   const scrollRafRef = useRef<number | null>(null);
 
   const whatsappHref = buildWhatsAppUrl(
@@ -118,32 +121,67 @@ export function Navbar() {
     };
   }, [openMenu, mobileOpen]);
 
-  // Slide navbar out on scroll down and smoothly back in on scroll up
+  // Reset navbar visibility when navigating to a new route
   useEffect(() => {
-    lastScrollYRef.current = window.scrollY;
+    setNavHidden(false);
+    setOpenMenu(null);
+    setMobileOpen(false);
+    const y = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
+    lastScrollYRef.current = y;
+    anchorScrollYRef.current = y;
+    scrollDirRef.current = null;
+    setScrolled(y > 24);
+  }, [pathname]);
+
+  // Slide fixed navbar up out of viewport on scroll down and smoothly back in on scroll up
+  useEffect(() => {
+    const initialY = Math.max(
+      0,
+      window.scrollY || document.documentElement.scrollTop || 0
+    );
+    lastScrollYRef.current = initialY;
+    anchorScrollYRef.current = initialY;
+    setScrolled(initialY > 24);
 
     const handleScroll = () => {
       if (scrollRafRef.current !== null) return;
       scrollRafRef.current = window.requestAnimationFrame(() => {
         scrollRafRef.current = null;
-        const currentY = Math.max(0, window.scrollY);
-        const delta = currentY - lastScrollYRef.current;
+        const currentY = Math.max(
+          0,
+          window.scrollY || document.documentElement.scrollTop || 0
+        );
+        const step = currentY - lastScrollYRef.current;
+        lastScrollYRef.current = currentY;
 
-        // Keep visible at page top, when menus are open, or when keyboard focus is inside header
-        const focusInsideHeader =
+        setScrolled(currentY > 24);
+
+        if (step === 0) return;
+
+        // Accumulate continuous travel distance in current direction so gentle
+        // trackpad/120Hz scrolling triggers reliably without micro-jitter
+        const nextDir: "down" | "up" = step > 0 ? "down" : "up";
+        if (scrollDirRef.current !== nextDir) {
+          scrollDirRef.current = nextDir;
+          anchorScrollYRef.current = currentY - step;
+        }
+        const travel = Math.abs(currentY - anchorScrollYRef.current);
+
+        // Only lock visible for keyboard focus (:focus-visible), never after mouse clicks
+        const activeEl = document.activeElement;
+        const keyboardFocusInside =
           headerRef.current !== null &&
-          document.activeElement !== null &&
-          headerRef.current.contains(document.activeElement);
+          activeEl instanceof HTMLElement &&
+          headerRef.current.contains(activeEl) &&
+          activeEl.matches(":focus-visible");
 
-        if (currentY <= 72 || mobileOpen || openMenu !== null || focusInsideHeader) {
+        if (currentY <= 32 || mobileOpen || openMenu !== null || keyboardFocusInside) {
           setNavHidden(false);
-        } else if (delta >= 10 && currentY > 96) {
+        } else if (nextDir === "down" && currentY > 48 && travel >= 10) {
           setNavHidden(true);
-        } else if (delta <= -6) {
+        } else if (nextDir === "up" && travel >= 8) {
           setNavHidden(false);
         }
-
-        lastScrollYRef.current = currentY;
       });
     };
 
@@ -157,47 +195,36 @@ export function Navbar() {
   }, [mobileOpen, openMenu]);
 
   return (
-    <header
-      ref={headerRef}
-      onFocusCapture={() => setNavHidden(false)}
-      className={cn(
-        "sticky top-0 z-50 border-b border-[#E3D9C8] bg-[#FAF7F2] transition-transform duration-300 ease-[var(--ease-drawer)] will-change-transform motion-reduce:duration-150",
-        navHidden ? "-translate-y-full" : "translate-y-0"
+    <>
+      {/* Layout spacer on secondary pages so fixed 81px header never covers top page headings;
+          homepage hero spans full 100svh and reserves explicit 81px navbar clearance internally. */}
+      {pathname !== "/" && (
+        <div aria-hidden="true" className="h-[81px] shrink-0" />
       )}
-    >
+
+      <header
+        ref={headerRef}
+        data-hidden={navHidden ? "true" : "false"}
+        onFocusCapture={(e) => {
+          if (e.target instanceof HTMLElement && e.target.matches(":focus-visible")) {
+            setNavHidden(false);
+          }
+        }}
+        className={cn(
+          "navbar-slide fixed inset-x-0 top-0 z-50 border-b border-[#E3D9C8] bg-[#FAF7F2]/98 backdrop-blur-sm",
+          navHidden
+            ? "pointer-events-none shadow-none"
+            : scrolled
+              ? "pointer-events-auto shadow-md shadow-[#082B21]/10"
+              : "pointer-events-auto shadow-none"
+        )}
+      >
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#0B3B2E] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#FAF7F2]"
       >
         Skip to main content
       </a>
-
-      {/* Top slim utility bar */}
-      <div className="hidden border-b border-[#E3D9C8]/40 bg-[#0B3B2E] text-[#FAF7F2]/90 lg:block">
-        <div className="section-container flex h-8 items-center justify-between text-xs">
-          <p>Colombo Travel Desk: Inbound, Outbound &amp; Visa Assistance</p>
-          <div className="flex items-center gap-5">
-            <a
-              href={`tel:${siteConfig.contact.phoneDisplay.replace(/\s+/g, "")}`}
-              className="tabular-nums transition-colors hover:text-[#E0B764]"
-            >
-              {siteConfig.contact.phoneDisplay}
-            </a>
-            <a
-              href={`mailto:${siteConfig.contact.email}`}
-              className="transition-colors hover:text-[#E0B764]"
-            >
-              {siteConfig.contact.email}
-            </a>
-            <Link
-              href="/admin"
-              className="text-[#FAF7F2]/75 transition-colors hover:text-[#E0B764]"
-            >
-              Staff Portal
-            </Link>
-          </div>
-        </div>
-      </div>
 
       {/* Main Nav Bar */}
       <div className="section-container flex h-20 items-center justify-between gap-4">
@@ -675,6 +702,7 @@ export function Navbar() {
           </div>
         </div>
       )}
-    </header>
+      </header>
+    </>
   );
 }

@@ -2,13 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Award,
-  ChevronDown,
   Compass,
   Headphones,
   ShieldCheck,
   Star,
 } from "lucide-react";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { FaqAccordion } from "@/components/home/FaqAccordion";
 import {
   ScrollReveal,
   StaggerGrid,
@@ -208,7 +208,7 @@ export function TrustAndClosingSections({
         </div>
       </section>
 
-      {/* Section 15: Frequently Asked Questions (native HTML disclosure) */}
+      {/* Section 15: Frequently Asked Questions */}
       <section className="border-t border-[#E3D9C8] bg-[#F1EAE0] py-20">
         <div className="section-container max-w-4xl">
           <SectionHeading
@@ -223,33 +223,7 @@ export function TrustAndClosingSections({
               desk directly with any question.
             </p>
           ) : (
-            <div className="mt-10 space-y-3">
-              {faqs.map((faq, idx) => (
-                <details
-                  key={faq.id}
-                  open={idx === 0}
-                  className="group overflow-hidden rounded-2xl border border-[#E3D9C8] bg-white"
-                >
-                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-left [&::-webkit-details-marker]:hidden">
-                    <span className="block">
-                      <span className="block text-xs font-medium text-[#73531C]">
-                        {faq.category}
-                      </span>
-                      <span className="mt-0.5 block text-sm font-semibold text-[#0B3B2E] sm:text-base">
-                        {faq.question}
-                      </span>
-                    </span>
-                    <ChevronDown
-                      aria-hidden="true"
-                      className="h-5 w-5 shrink-0 text-[#4E5D57] transition-transform duration-200 ease-[var(--ease-out)] group-open:rotate-180 group-open:text-[#0B3B2E] motion-reduce:transition-none"
-                    />
-                  </summary>
-                  <div className="border-t border-[#F1EAE0] px-6 py-4 text-sm leading-relaxed text-[#4E5D57]">
-                    {faq.answer}
-                  </div>
-                </details>
-              ))}
-            </div>
+            <FaqAccordion faqs={faqs} />
           )}
         </div>
       </section>

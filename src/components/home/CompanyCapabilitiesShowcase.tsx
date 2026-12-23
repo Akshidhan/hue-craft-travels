@@ -497,10 +497,6 @@ export function CompanyCapabilitiesShowcase({
 
         {/* LAYER 3: Unobtrusive Progress Counter & Side Chapter Jump Dots */}
         <div className="pointer-events-none absolute inset-x-0 bottom-6 z-30 flex items-end justify-between px-6 sm:bottom-8 sm:px-10">
-          <span className="tabular-nums rounded-full border border-[#FAF7F2]/20 bg-[#082B21]/60 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#FAF7F2]/90 backdrop-blur-xs">
-            0{activeSlide + 1} / 0{slides.length}
-          </span>
-
           <div
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full border border-[#FAF7F2]/20 bg-[#082B21]/60 px-3.5 py-1.5 text-xs font-medium text-[#FAF7F2]/85 backdrop-blur-xs transition-opacity duration-300",

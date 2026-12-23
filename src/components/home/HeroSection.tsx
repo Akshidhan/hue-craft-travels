@@ -5,7 +5,7 @@ import { DepthHeroChoreography } from "@/components/motion/MotionPrimitives";
 export function HeroSection() {
   return (
     <DepthHeroChoreography>
-      <section className="relative flex min-h-[82vh] flex-col justify-between overflow-hidden bg-[#082B21] lg:min-h-[88vh]">
+      <section className="relative flex h-[100svh] min-h-[620px] max-h-[1000px] flex-col overflow-hidden bg-[#082B21] [--hero-display-size:clamp(1.9rem,min(8.8vw,10.5svh),7rem)]">
         {/* LAYER 0: Clean sunrise sky & misty Sri Lankan jungle background */}
         <div
           data-depth-bg
@@ -26,24 +26,26 @@ export function HeroSection() {
         {/* Subtle atmospheric tint for display text legibility against the golden sunrise sky */}
         <div className="pointer-events-none absolute inset-0 z-[5] bg-gradient-to-b from-[#082B21]/50 via-[#082B21]/14 to-[#082B21]/28" />
 
-        {/* LAYER 1: Centered monumental Fraunces display headline BEHIND Sigiriya, both lines clearly readable */}
-        <div className="section-container relative z-10 flex flex-col items-center pt-12 text-center sm:pt-14 lg:pt-16 xl:pt-20">
+        {/* LAYER 1: Centered monumental Fraunces display headline cleanly below the 81px fixed navbar; never wraps */}
+        <div className="section-container relative z-10 flex shrink-0 flex-col items-center pt-[calc(81px+clamp(1.5rem,5svh,3.5rem))] text-center">
           <div data-depth-text className="w-full">
             <h1
               data-depth-text-tilt
-              className="mx-auto max-w-6xl select-none font-display text-[clamp(2.75rem,8.4vw,7.4rem)] font-black leading-[0.94] tracking-[-0.035em] text-[#FAF7F2] drop-shadow-[0_10px_34px_rgba(8,43,33,0.48)]"
+              className="mx-auto select-none font-display text-[length:var(--hero-display-size)] font-black leading-[0.96] tracking-[-0.035em] text-[#FAF7F2] drop-shadow-[0_10px_34px_rgba(8,43,33,0.48)]"
             >
-              <span className="block">Discover More.</span>
-              <span className="block text-[#FAF7F2]/95">Travel Better.</span>
+              <span className="block whitespace-nowrap">Discover More.</span>
+              <span className="block whitespace-nowrap text-[#FAF7F2]/95">
+                Travel Better.
+              </span>
               <span className="sr-only"> Experience Differently.</span>
             </h1>
           </div>
         </div>
 
-        {/* LAYER 2: Isolated Sigiriya Lion Rock popping forward — object-top keeps summit pinned cleanly at the lower edge of Line 2 */}
+        {/* LAYER 2: Summit-cropped Sigiriya cutout locked directly below Line 2 so only the bottom edge tucks behind the peak on every viewport */}
         <div
           data-depth-rock
-          className="pointer-events-none absolute inset-x-0 -bottom-[6%] z-20 h-[76%] sm:h-[80%] lg:h-[82%]"
+          className="pointer-events-none relative z-20 -mb-[8%] mt-[calc(var(--hero-display-size)*-0.4)] min-h-0 w-full flex-1"
         >
           <div data-depth-rock-tilt className="relative h-full w-full">
             <Image
@@ -61,7 +63,7 @@ export function HeroSection() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[25] h-[38%] bg-gradient-to-t from-[#082B21]/95 via-[#082B21]/60 to-transparent" />
 
         {/* LAYER 3: Clean, uncluttered top layer ABOVE Sigiriya — closing tagline line + single primary CTA */}
-        <div className="section-container relative z-30 mt-auto flex flex-col items-center pb-10 pt-24 text-center sm:pb-12 lg:pb-14">
+        <div className="section-container pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col items-center pb-8 text-center sm:pb-10 lg:pb-12">
           <p
             aria-hidden="true"
             data-depth-cta
@@ -70,7 +72,7 @@ export function HeroSection() {
             Experience Differently.
           </p>
 
-          <div data-depth-cta className="mt-5">
+          <div data-depth-cta className="pointer-events-auto mt-4 sm:mt-5">
             <Link
               href="/customise-trip"
               className="press-feedback inline-flex min-h-12 items-center justify-center rounded-full bg-[#C6973F] px-8 py-3.5 text-sm font-bold text-[#0B3B2E] shadow-xl shadow-[#082B21]/50 hover:bg-[#d8aa50]"
