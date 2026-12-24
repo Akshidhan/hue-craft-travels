@@ -4,7 +4,6 @@ import { CheckCircle2, Clock, Users } from "lucide-react";
 import { PriceDisplay } from "@/components/common/PriceDisplay";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { StaggerGrid } from "@/components/motion/MotionPrimitives";
-import { getVehicleUsdRate } from "@/lib/currency";
 import { getVehicleAvailabilityDisplay } from "@/lib/validation/enquiries";
 import type { Vehicle, VehicleCategory } from "@/types/domain";
 
@@ -48,7 +47,7 @@ export function VehicleRentalPreview({ vehicles }: VehicleRentalPreviewProps) {
               const avail = getVehicleAvailabilityDisplay(
                 vehicle.supplier_confirmed_available
               );
-              const usdRate = getVehicleUsdRate(vehicle);
+              const isAirportTransfer = vehicle.category === "airport_transfer";
               return (
                 <article
                   key={vehicle.slug}
@@ -106,12 +105,13 @@ export function VehicleRentalPreview({ vehicles }: VehicleRentalPreviewProps) {
                     <div className="mt-auto flex items-end justify-between border-t border-[#DCE6DF] pt-4">
                       <div>
                         <PriceDisplay
-                          amount={usdRate}
-                          baseCurrency="USD"
+                          amount={vehicle.daily_rate_lkr}
+                          baseCurrency="LKR"
+                          fixed
                           className="block font-sans text-[20px] font-bold text-[#0B3B2E]"
                         />
                         <span className="text-[14px] text-[#14231C]/70">
-                          per day
+                          {isAirportTransfer ? "per trip" : "per day"}
                         </span>
                       </div>
                       <Link

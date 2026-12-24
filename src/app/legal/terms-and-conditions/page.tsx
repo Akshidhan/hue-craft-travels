@@ -20,10 +20,11 @@ export default function TermsPage() {
       </p>
       <h2>1. Quotations &amp; Confirmations</h2>
       <p>
-        Published website rates are indicative starting prices in USD or LKR.
-        Exact availability, airline fare rules, and seasonal supplements are
-        confirmed in your written quotation accompanied by a booking reference
-        (`EW-YYYY-XXXX`).
+        Published website rates are indicative starting prices in USD (for
+        international and Sri Lanka inbound tours) or fixed LKR (for local Sri
+        Lanka tours and vehicles). Exact availability, airline fare rules, and
+        seasonal supplements are confirmed in your written quotation accompanied
+        by a booking reference (for example, EW-2026-1001).
       </p>
       <h2>2. Visa Assistance Compliance</h2>
       <p>{siteConfig.legal.visaDisclaimer}</p>

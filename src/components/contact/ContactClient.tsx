@@ -86,7 +86,12 @@ export function ContactClient() {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 shrink-0 text-[#E3B85C]" />
-                <span>{siteConfig.contact.phoneDisplay}</span>
+                <a
+                  href={`tel:${siteConfig.contact.phoneDisplay.replace(/\s+/g, "")}`}
+                  className="inline-flex min-h-10 items-center tabular-nums hover:underline"
+                >
+                  {siteConfig.contact.phoneDisplay}
+                </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 shrink-0 text-[#E3B85C]" />

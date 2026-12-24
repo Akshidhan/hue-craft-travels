@@ -20,27 +20,39 @@ async function fetchJson<T>(url: string): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-export function useToursQuery(filters?: {
-  tourType?: string;
-  destination?: string;
-  category?: string;
-  featured?: boolean;
-}) {
+export function useToursQuery(
+  filters?: {
+    tourType?: string;
+    destination?: string;
+    category?: string;
+    featured?: boolean;
+  },
+  initialData?: TourPackage[]
+) {
+  const normalized = {
+    tourType: filters?.tourType,
+    destination:
+      filters?.destination && filters.destination !== "all"
+        ? filters.destination
+        : undefined,
+    category:
+      filters?.category && filters.category !== "all"
+        ? filters.category
+        : undefined,
+    featured: filters?.featured,
+  };
   const params = new URLSearchParams();
-  if (filters?.tourType) params.set("tourType", filters.tourType);
-  if (filters?.destination && filters.destination !== "all") {
-    params.set("destination", filters.destination);
-  }
-  if (filters?.category && filters.category !== "all") {
-    params.set("category", filters.category);
-  }
-  if (filters?.featured) params.set("featured", "true");
+  if (normalized.tourType) params.set("tourType", normalized.tourType);
+  if (normalized.destination) params.set("destination", normalized.destination);
+  if (normalized.category) params.set("category", normalized.category);
+  if (normalized.featured) params.set("featured", "true");
 
   const qs = params.toString();
   return useQuery({
-    queryKey: queryKeys.tours.list(filters),
+    queryKey: queryKeys.tours.list(normalized),
     queryFn: () =>
       fetchJson<TourPackage[]>(`/api/catalog/tours${qs ? `?${qs}` : ""}`),
+    initialData,
   });
 }
 
@@ -76,23 +88,32 @@ export function useVehiclesQuery(category?: string) {
   });
 }
 
-export function useExperiencesQuery(filters?: {
-  category?: string;
-  featured?: boolean;
-}) {
+export function useExperiencesQuery(
+  filters?: {
+    category?: string;
+    featured?: boolean;
+  },
+  initialData?: Experience[]
+) {
+  const normalized = {
+    category:
+      filters?.category && filters.category !== "all"
+        ? filters.category
+        : undefined,
+    featured: filters?.featured,
+  };
   const params = new URLSearchParams();
-  if (filters?.category && filters.category !== "all") {
-    params.set("category", filters.category);
-  }
-  if (filters?.featured) params.set("featured", "true");
+  if (normalized.category) params.set("category", normalized.category);
+  if (normalized.featured) params.set("featured", "true");
   const qs = params.toString();
 
   return useQuery({
-    queryKey: queryKeys.experiences.list(filters),
+    queryKey: queryKeys.experiences.list(normalized),
     queryFn: () =>
       fetchJson<Experience[]>(
         `/api/catalog/experiences${qs ? `?${qs}` : ""}`
       ),
+    initialData,
   });
 }
 

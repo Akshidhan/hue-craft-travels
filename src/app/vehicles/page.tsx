@@ -24,10 +24,11 @@ export const revalidate = 60;
 
 export default async function VehiclesPage() {
   const queryClient = getQueryClient();
-  await queryClient.prefetchQuery({
-    queryKey: queryKeys.vehicles.list({ category: "all" }),
-    queryFn: () => fetchVehicles(),
-  });
+  const initialVehicles = await fetchVehicles();
+  queryClient.setQueryData(
+    queryKeys.vehicles.list({ category: undefined }),
+    initialVehicles
+  );
 
   return (
     <SiteShell>
@@ -76,7 +77,7 @@ export default async function VehiclesPage() {
       </HeroChoreography>
 
       <HydrationBoundary state={dehydrate(queryClient)}>
-        <VehiclesClient />
+        <VehiclesClient initialVehicles={initialVehicles} />
       </HydrationBoundary>
 
       <RelatedServicesStrip

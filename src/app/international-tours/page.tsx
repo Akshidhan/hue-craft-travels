@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { RelatedServicesStrip } from "@/components/common/RelatedServicesStrip";
 import { SiteShell } from "@/components/layout/SiteShell";
@@ -8,8 +7,6 @@ import { HeroChoreography } from "@/components/motion/MotionPrimitives";
 import { ToursCatalogView } from "@/components/tours/ToursCatalogView";
 import { INTERNATIONAL_DESTINATIONS } from "@/data/tours";
 import { fetchTours } from "@/lib/data/catalog";
-import { getQueryClient } from "@/lib/get-query-client";
-import { queryKeys } from "@/lib/query-keys";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -24,11 +21,7 @@ export const metadata: Metadata = buildPageMetadata({
 export const revalidate = 60;
 
 export default async function InternationalToursPage() {
-  const queryClient = getQueryClient();
-  await queryClient.prefetchQuery({
-    queryKey: queryKeys.tours.list({ tourType: "international" }),
-    queryFn: () => fetchTours({ tourType: "international" }),
-  });
+  const initialTours = await fetchTours({ tourType: "international" });
 
   return (
     <SiteShell>
@@ -75,17 +68,16 @@ export default async function InternationalToursPage() {
         </section>
       </HeroChoreography>
 
-      <HydrationBoundary state={dehydrate(queryClient)}>
-        <ToursCatalogView
-          tourType="international"
-          filterMode="destination"
-          filterOptions={INTERNATIONAL_DESTINATIONS}
-          enquiryType="tour_international"
-          defaultCurrency="USD"
-          customCtaTitle="Request a customised international holiday"
-          customCtaSubtitle="Looking for a multi-country route, honeymoon upgrades, or specific Colombo flight dates? Tell us your idea and we will build your route."
-        />
-      </HydrationBoundary>
+      <ToursCatalogView
+        tourType="international"
+        filterMode="destination"
+        filterOptions={INTERNATIONAL_DESTINATIONS}
+        initialTours={initialTours}
+        enquiryType="tour_international"
+        defaultCurrency="USD"
+        customCtaTitle="Request a customised international holiday"
+        customCtaSubtitle="Looking for a multi-country route, honeymoon upgrades, or specific Colombo flight dates? Tell us your idea and we will build your route."
+      />
 
       <RelatedServicesStrip
         paths={["/visa-services", "/flights", "/hotels", "/customise-trip"]}

@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { RelatedServicesStrip } from "@/components/common/RelatedServicesStrip";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { HeroChoreography } from "@/components/motion/MotionPrimitives";
 import { ToursCatalogView } from "@/components/tours/ToursCatalogView";
-import { DOMESTIC_TOUR_CATEGORIES } from "@/data/tours";
+import { DOMESTIC_TOUR_FILTER_GROUPS } from "@/data/tours";
 import { fetchTours } from "@/lib/data/catalog";
-import { getQueryClient } from "@/lib/get-query-client";
-import { queryKeys } from "@/lib/query-keys";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Local Sri Lanka Tours",
   description:
-    "Sri Lanka holiday packages for families, couples, honeymooners, school holidays, seniors, corporate outings, and weekend escapes — switch easily between USD and LKR.",
+    "Sri Lanka holiday packages for families, couples, honeymooners, school holidays, seniors, corporate outings, and weekend escapes — priced in fixed Sri Lankan Rupees (LKR).",
   path: "/domestic-tours",
   image: "/images/sri-lanka-ella.jpg",
   imageAlt: "Local Sri Lanka holiday packages across Ella, Galle, Sigiriya and Yala",
@@ -24,11 +21,7 @@ export const metadata: Metadata = buildPageMetadata({
 export const revalidate = 60;
 
 export default async function DomesticToursPage() {
-  const queryClient = getQueryClient();
-  await queryClient.prefetchQuery({
-    queryKey: queryKeys.tours.list({ tourType: "domestic" }),
-    queryFn: () => fetchTours({ tourType: "domestic" }),
-  });
+  const initialTours = await fetchTours({ tourType: "domestic" });
 
   return (
     <SiteShell>
@@ -55,7 +48,7 @@ export default async function DomesticToursPage() {
               data-hero-support
               className="text-[15px] font-medium text-[#E3B85C]"
             >
-              Sri Lanka local breaks · USD &amp; LKR
+              Sri Lanka local breaks · Fixed LKR prices
             </p>
             <h1
               data-hero-lead
@@ -76,18 +69,17 @@ export default async function DomesticToursPage() {
         </section>
       </HeroChoreography>
 
-      <HydrationBoundary state={dehydrate(queryClient)}>
-        <ToursCatalogView
-          tourType="domestic"
-          filterMode="category"
-          filterOptions={DOMESTIC_TOUR_CATEGORIES}
-          enquiryType="tour_domestic"
-          defaultCurrency="LKR"
-          showPrivateGroupToggle
-          customCtaTitle="Plan a private family trip or corporate outing"
-          customCtaSubtitle="Need a weekend villa break, school holiday coach trip, or a 100-person office retreat? Request a clear quote in USD or LKR."
-        />
-      </HydrationBoundary>
+      <ToursCatalogView
+        tourType="domestic"
+        filterMode="category"
+        filterGroups={DOMESTIC_TOUR_FILTER_GROUPS}
+        initialTours={initialTours}
+        enquiryType="tour_domestic"
+        defaultCurrency="LKR"
+        showPrivateGroupToggle
+        customCtaTitle="Plan a private family trip or corporate outing"
+        customCtaSubtitle="Need a weekend villa break, school holiday coach trip, or a 100-person office retreat? Request a clear quote in Sri Lankan Rupees (LKR)."
+      />
 
       <RelatedServicesStrip
         paths={["/vehicles", "/hotels", "/experiences", "/customise-trip"]}

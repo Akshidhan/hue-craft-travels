@@ -121,7 +121,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
               <span className="text-[14px] text-[#F7F5E9]/75">
-                Source: Official embassy / immigration portal
+                Source: Official embassy / immigration portal · Last checked: 24 December 2026
               </span>
             </div>
           </div>
@@ -133,7 +133,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
         <div className="mb-10 flex items-start gap-3.5 rounded-2xl border border-[#C9D6CE] bg-[#DCE6DF]/70 p-5">
           <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#0B3B2E]" />
           <p className="text-[14px] leading-relaxed text-[#14231C]/85">
-            <strong className="text-[#0B3B2E]">Compliance notice:</strong>{" "}
+            <strong className="text-[#0B3B2E]">Please note:</strong>{" "}
             {siteConfig.legal.visaDisclaimer}
           </p>
         </div>

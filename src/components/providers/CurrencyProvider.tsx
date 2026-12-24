@@ -45,7 +45,13 @@ async function fetchExchangeRate(): Promise<ExchangeRatePayload> {
   return res.json();
 }
 
-export function CurrencyProvider({ children }: { children: ReactNode }) {
+export function CurrencyProvider({
+  children,
+  initialRate,
+}: {
+  children: ReactNode;
+  initialRate?: ExchangeRatePayload;
+}) {
   // Always start in USD during SSR so initial HTML hydrates cleanly with zero mismatch
   const [currency, setCurrencyState] = useState<CurrencyCode>("USD");
 
@@ -72,13 +78,15 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
   const { data, isLoading } = useQuery({
     queryKey: ["exchange-rate", "USD", "LKR"],
     queryFn: fetchExchangeRate,
+    initialData: initialRate,
     staleTime: 60 * 60 * 1000,
     gcTime: 24 * 60 * 60 * 1000,
     retry: 1,
   });
 
-  const usdToLkrRate = data?.rate ?? DEFAULT_USD_TO_LKR_RATE;
-  const rateSource = data?.source ?? "fallback";
+  const usdToLkrRate =
+    data?.rate ?? initialRate?.rate ?? DEFAULT_USD_TO_LKR_RATE;
+  const rateSource = data?.source ?? initialRate?.source ?? "fallback";
 
   const value = useMemo<CurrencyContextValue>(
     () => ({

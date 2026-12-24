@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { RelatedServicesStrip } from "@/components/common/RelatedServicesStrip";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { HeroChoreography } from "@/components/motion/MotionPrimitives";
 import { ExperiencesClient } from "@/components/experiences/ExperiencesClient";
 import { fetchExperiences } from "@/lib/data/catalog";
-import { getQueryClient } from "@/lib/get-query-client";
-import { queryKeys } from "@/lib/query-keys";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -16,18 +13,14 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Small, local experiences that support village families — tea estate walks, spice cooking, Ceylon cinnamon peeling, wildlife photo safaris, trekking & homestays.",
   path: "/experiences",
-  image: "/images/exp-authentic.jpg",
+  image: "/images/real/exp-cooking.jpg",
   imageAlt: "Meet the real Sri Lanka — authentic local travel experiences",
 });
 
 export const revalidate = 60;
 
 export default async function ExperiencesPage() {
-  const queryClient = getQueryClient();
-  await queryClient.prefetchQuery({
-    queryKey: queryKeys.experiences.list({ category: "all" }),
-    queryFn: () => fetchExperiences(),
-  });
+  const initialExperiences = await fetchExperiences();
 
   return (
     <SiteShell>
@@ -35,7 +28,7 @@ export default async function ExperiencesPage() {
         <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#F7F5E9]">
           <div data-hero-bg className="absolute inset-0">
             <Image
-              src="/images/exp-authentic.jpg"
+              src="/images/real/exp-cooking.jpg"
               alt=""
               fill
               preload
@@ -74,9 +67,7 @@ export default async function ExperiencesPage() {
         </section>
       </HeroChoreography>
 
-      <HydrationBoundary state={dehydrate(queryClient)}>
-        <ExperiencesClient />
-      </HydrationBoundary>
+      <ExperiencesClient initialExperiences={initialExperiences} />
 
       <RelatedServicesStrip
         paths={[

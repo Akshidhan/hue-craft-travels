@@ -121,32 +121,35 @@ async function run() {
   if (expErr) throw new Error(`Experiences upsert error: ${expErr.message}`);
   console.log(`✓ Unique travel experiences seeded (${expRows.length})`);
 
-  // 6. Testimonials (insert only if table is empty)
-  const { count: testCount } = await supabase
+  // 6. Testimonials: do not auto-seed placeholder reviews; unpublish legacy sample rows if present
+  const sampleNames = SEED_TESTIMONIALS.map((t) => t.customer_name);
+  await supabase
     .from("testimonials")
-    .select("id", { count: "exact", head: true });
-  if (!testCount || testCount === 0) {
-    const testRows = SEED_TESTIMONIALS.map(({ id: _id, ...rest }) => rest);
-    const { error: testErr } = await supabase
-      .from("testimonials")
-      .insert(testRows);
-    if (testErr) throw new Error(`Testimonials insert error: ${testErr.message}`);
-    console.log(`✓ Testimonials seeded (${testRows.length})`);
-  } else {
-    console.log(`✓ Testimonials already present (${testCount})`);
-  }
+    .update({ is_approved: false })
+    .in("customer_name", sampleNames);
+  console.log("✓ Sample placeholder testimonials hidden (awaiting real client reviews)");
 
-  // 7. FAQs (insert only if table is empty)
-  const { count: faqCount } = await supabase
+  // 7. FAQs: insert if empty, and refresh FAQ #4 pricing wording
+  const { data: existingFaqs } = await supabase
     .from("faqs")
-    .select("id", { count: "exact", head: true });
-  if (!faqCount || faqCount === 0) {
+    .select("id, sort_order");
+  if (!existingFaqs || existingFaqs.length === 0) {
     const faqRows = SEED_FAQS.map(({ id: _id, ...rest }) => rest);
     const { error: faqErr } = await supabase.from("faqs").insert(faqRows);
     if (faqErr) throw new Error(`FAQs insert error: ${faqErr.message}`);
     console.log(`✓ FAQs seeded (${faqRows.length})`);
   } else {
-    console.log(`✓ FAQs already present (${faqCount})`);
+    const pricingFaq = SEED_FAQS.find((f) => f.sort_order === 4);
+    if (pricingFaq) {
+      await supabase
+        .from("faqs")
+        .update({
+          question: pricingFaq.question,
+          answer: pricingFaq.answer,
+        })
+        .eq("sort_order", 4);
+    }
+    console.log(`✓ FAQs synced (${existingFaqs.length})`);
   }
 
   // 8. Featured Destinations (upsert by slug)

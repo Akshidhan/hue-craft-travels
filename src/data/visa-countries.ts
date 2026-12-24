@@ -61,11 +61,11 @@ const VISA_POPOUT_MEDIA: Record<
 > = {
   // Asia
   japan: {
-    bg_image_url: "/images/popout/bg-japan-europe.jpg",
+    bg_image_url: "/images/intl-japan.jpg",
     subject_image_url: "/images/popout/subj-japan-pagoda.png",
   },
   china: {
-    bg_image_url: "/images/popout/bg-japan-europe.jpg",
+    bg_image_url: "/images/real/china.jpg",
     subject_image_url: "/images/popout/subj-visa-china.png",
   },
   singapore: {
@@ -73,82 +73,82 @@ const VISA_POPOUT_MEDIA: Record<
     subject_image_url: "/images/popout/subj-visa-singapore.png",
   },
   malaysia: {
-    bg_image_url: "/images/intl-asia.jpg",
+    bg_image_url: "/images/real/malaysia.jpg",
     subject_image_url: "",
   },
   thailand: {
-    bg_image_url: "/images/sri-lanka-beach.jpg",
+    bg_image_url: "/images/real/thailand.jpg",
     subject_image_url: "",
   },
   "south-korea": {
-    bg_image_url: "/images/popout/bg-japan-europe.jpg",
+    bg_image_url: "/images/real/south-korea.jpg",
     subject_image_url: "",
   },
   india: {
-    bg_image_url: "/images/sri-lanka-culture.jpg",
+    bg_image_url: "/images/real/india.jpg",
     subject_image_url: "",
   },
   // Middle East
   uae: {
-    bg_image_url: "/images/intl-dubai-maldives.jpg",
+    bg_image_url: "/images/real/dubai.jpg",
     subject_image_url: "/images/popout/subj-visa-uae.png",
   },
   "saudi-arabia": {
-    bg_image_url: "/images/hero-sigiriya-bg.jpg",
+    bg_image_url: "/images/real/saudi-arabia.jpg",
     subject_image_url: "",
   },
   qatar: {
-    bg_image_url: "/images/intl-dubai-maldives.jpg",
+    bg_image_url: "/images/real/qatar.jpg",
     subject_image_url: "",
   },
   oman: {
-    bg_image_url: "/images/sri-lanka-beach.jpg",
+    bg_image_url: "/images/real/oman.jpg",
     subject_image_url: "",
   },
   kuwait: {
-    bg_image_url: "/images/intl-dubai-maldives.jpg",
+    bg_image_url: "/images/real/kuwait.jpg",
     subject_image_url: "",
   },
   // Europe
   "united-kingdom": {
-    bg_image_url: "/images/popout/bg-japan-europe.jpg",
+    bg_image_url: "/images/real/uk.jpg",
     subject_image_url: "/images/popout/subj-visa-uk.png",
   },
   france: {
-    bg_image_url: "/images/popout/bg-japan-europe.jpg",
+    bg_image_url: "/images/real/france.jpg",
     subject_image_url: "/images/popout/subj-visa-france.png",
   },
   switzerland: {
-    bg_image_url: "/images/popout/bg-ella.jpg",
+    bg_image_url: "/images/intl-europe.jpg",
     subject_image_url: "/images/popout/subj-visa-switzerland.png",
   },
   germany: {
-    bg_image_url: "/images/intl-europe.jpg",
+    bg_image_url: "/images/real/germany.jpg",
     subject_image_url: "",
   },
   italy: {
-    bg_image_url: "/images/sri-lanka-culture.jpg",
+    bg_image_url: "/images/real/italy.jpg",
     subject_image_url: "",
   },
   spain: {
-    bg_image_url: "/images/sri-lanka-beach.jpg",
+    bg_image_url: "/images/real/spain.jpg",
     subject_image_url: "",
   },
   // Other
   australia: {
-    bg_image_url: "/images/intl-dubai-maldives.jpg",
+    bg_image_url: "/images/real/australia.jpg",
     subject_image_url: "/images/popout/subj-visa-australia.png",
   },
   "new-zealand": {
-    bg_image_url: "/images/popout/bg-ella.jpg",
+    bg_image_url: "/images/real/new-zealand.jpg",
     subject_image_url: "/images/popout/subj-visa-nz.png",
   },
   usa: {
-    bg_image_url: "/images/intl-asia.jpg",
+    bg_image_url: "/images/real/usa.jpg",
     subject_image_url: "",
   },
   canada: {
-    bg_image_url: "/images/intl-europe.jpg",
+    bg_image_url: "/images/real/canada.jpg",
     subject_image_url: "",
   },
 };
@@ -204,7 +204,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
       "Tax returns / salary slips (last 3 months) as supporting financial proof",
     ],
     government_fees_info:
-      "Single-entry short-term visa fee is approximately JPY 3,000 (payable in LKR as published monthly by the Embassy of Japan in Colombo). Fee schedules are subject to official revision.",
+      "Single-entry short-term visa fee is JPY 15,000 since 1 July 2026 (payable in LKR as published monthly by the Embassy of Japan in Colombo). Fee schedules are subject to official revision.",
     appointment_info:
       "Submissions are accepted Monday–Friday during published morning hours at the Embassy of Japan in Colombo or authorised submission partner. Advance slot verification is advised during cherry blossom (Mar–Apr) and autumn (Oct–Nov) peaks.",
     processing_time_info:
@@ -220,7 +220,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     region: "Asia",
     flag_code: "CN",
     overview:
-      "Sri Lankan travellers visiting Mainland China for tourism (L visa), business (M visa), study (X visa), or family visits (Q/S visa) must complete the online COVA application and submit biometrics where required at the Embassy of the People's Republic of China in Colombo.",
+      "Sri Lankan travellers visiting Mainland China for tourism (L visa), business (M visa), study (X visa), or family visits (Q/S visa) must complete the China Online Visa Application (COVA) form and submit biometrics where required at the Embassy of the People's Republic of China in Colombo.",
     official_website_url: "https://lk.china-embassy.gov.cn/eng/",
     application_process: [
       { step: 1, title: "Online COVA Form Completion", description: "Complete the China Online Visa Application (COVA) accurately matching passport bio-data." },
@@ -251,7 +251,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     region: "Asia",
     flag_code: "SG",
     overview:
-      "Sri Lankan citizens require an entry visa before travelling to Singapore, alongside submitting the SG Arrival Card within 3 days prior to arrival. Applications are processed via ICA authorised visa agents or local contacts in Singapore.",
+      "Sri Lankan citizens require an entry visa before travelling to Singapore, alongside submitting the Singapore Arrival Card (SG Arrival Card) within 3 days prior to arrival. Applications are processed via Immigration & Checkpoints Authority (ICA) authorised visa agents or local contacts in Singapore.",
     official_website_url: "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements",
     application_process: [
       { step: 1, title: "Form 14A & Document Review", description: "Complete ICA Form 14A and verify photo dimensions, passport validity, and employment/financial proofs." },
@@ -313,28 +313,28 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     region: "Asia",
     flag_code: "TH",
     overview:
-      "Thailand offers visa-exempt short stays for eligible Sri Lankan ordinary passport holders under current policy updates, while longer stays, education, business, or multiple-entry visits require a formal Thai e-Visa through the official Royal Thai Embassy portal.",
+      "Sri Lankans need a visa before travelling to Thailand. This rule changed on 15 September 2026 — a new 30-day visa-free deal between Sri Lanka and Thailand has been signed, but it has not started yet. Until it begins, Sri Lankan passport holders must apply online through the official Royal Thai Embassy e-Visa portal before departure.",
     official_website_url: "https://www.thaievisa.go.th/",
     application_process: [
-      { step: 1, title: "Entry Rule Verification", description: "Verify current Sri Lanka passport visa-exemption duration vs. formal e-Visa requirements for your exact travel dates." },
-      { step: 2, title: "e-Visa File Preparation", description: "Compile passport scans, flight/hotel details, financial proof, and invitation letters for non-exempt stays." },
-      { step: 3, title: "Online Submission & Approval", description: "Lodge via the official Thai e-Visa system and receive confirmation electronically." },
+      { step: 1, title: "Entry Rule & Category Check", description: "Confirm the latest Royal Thai Embassy advisory for your travel dates and select tourist, business, transit, or student e-Visa." },
+      { step: 2, title: "e-Visa File Preparation", description: "Compile passport scans, flight and hotel bookings, financial proof, and any required invitation letter." },
+      { step: 3, title: "Online Submission & Approval", description: "Lodge your application via the official Royal Thai Embassy e-Visa portal (thaievisa.go.th) and download your electronic approval before flying." },
     ],
     document_checklist: [
       "Passport valid for at least 6 months",
       "Confirmed return flight ticket and proof of accommodation",
-      "Proof of adequate funds (bank statements showing required balance)",
-      "Employment/business letter or university/host invitation letter (for business/student visas)",
-      "Digital passport photo meeting Thai e-Visa specs",
+      "Proof of adequate funds (recent bank statements showing required balance)",
+      "Employment/business letter or university/host invitation letter (for business or student visas)",
+      "Digital passport photo meeting Thai e-Visa specifications",
     ],
     government_fees_info:
-      "Single-entry tourist e-Visa fee is approximately USD 40 (or LKR equivalent published by the Royal Thai Embassy in Colombo). Visa-exempt short stays carry no visa fee.",
+      "Single-entry tourist e-Visa fee is approximately USD 40 (or the LKR equivalent published by the Royal Thai Embassy in Colombo). Check the embassy website before applying as fees and visa-free launch dates can change.",
     appointment_info:
       "Most visa categories are submitted online via thaievisa.go.th without an in-person embassy visit unless specifically summoned.",
     processing_time_info:
       "Typically 5 to 10 working days for e-Visa categories through the Royal Thai Embassy in Colombo.",
     faqs: [
-      { question: "Do Sri Lankan tourists always need a visa for Thailand?", answer: "Short-stay visa exemption policies can be updated by Thai authorities; elsewhere checks the latest official Royal Thai Embassy advisory before your departure." },
+      { question: "Can Sri Lankans visit Thailand without a visa right now?", answer: "No — Sri Lankans need a visa before travelling to Thailand. This changed on 15 September 2026. A new 30-day visa-free deal has been signed, but it has not started yet. We always verify the latest Royal Thai Embassy notice before you apply." },
     ],
   }),
   makeVisaCountry(6, {
@@ -352,7 +352,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
       { step: 4, title: "Online Visa Grant Notice", description: "Track status via the Korea Visa Portal and print the official Visa Grant Notice upon approval." },
     ],
     document_checklist: [
-      "Original passport valid for at least 6 months + copies of prior OECD/travel visas",
+      "Original passport valid for at least 6 months + copies of prior Organisation for Economic Co-operation and Development (OECD) / travel visas",
       "Completed Visa Application Form with 35mm x 45mm white-background photograph",
       "6 months personal bank statements with bank certification & balance confirmation",
       "Employment letter with salary breakdown, EPF/ETF history or Business Registration & Tax clearance",
@@ -391,7 +391,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     government_fees_info:
       "India periodically offers special or concessional e-Tourist visa fees for Sri Lankan passport holders; exact published fees are displayed on indianvisaonline.gov.in at submission.",
     appointment_info:
-      "e-Visas require no appointment; regular sticker visas require submission at the IVS/High Commission centre in Colombo.",
+      "e-Visas require no appointment; regular sticker visas require submission at the India Visa Service (IVS) / High Commission centre in Colombo.",
     processing_time_info:
       "Typically 72 hours (3–4 working days) for Indian e-Visa; apply at least 4 days prior to travel.",
     faqs: [
@@ -411,7 +411,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     application_process: [
       { step: 1, title: "Choose Duration & Entry Type", description: "Select 48/96-hour transit, 30-day, or 60-day single/multiple entry tourist visa." },
       { step: 2, title: "Digital Document Check", description: "Verify passport scan clarity, photo specs, return flights, and hotel/host details." },
-      { step: 3, title: "Authorised Sponsor Filing", description: "Application is lodged via authorised UAE immigration channel (GDRFA / ICP)." },
+      { step: 3, title: "Authorised Sponsor Filing", description: "Application is lodged via an authorised UAE immigration channel — the General Directorate of Residency and Foreigners Affairs (GDRFA) for Dubai, or the Federal Authority for Identity, Citizenship, Customs and Port Security (ICP) for other Emirates." },
       { step: 4, title: "PDF e-Visa Delivery", description: "Receive approved UAE e-Visa electronically prior to departure." },
     ],
     document_checklist: [
@@ -437,7 +437,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     region: "Middle East",
     flag_code: "SA",
     overview:
-      "Saudi Arabia issues tourist, business, family visit, transit/stopover, and pilgrimage visas via the official Ministry of Foreign Affairs (MOFA) platform, VFS Tasheer centres in Sri Lanka, or eligible e-Visa pathways for holders of valid US/UK/Schengen visas.",
+      "Saudi Arabia issues tourist, business, family visit, transit/stopover, and pilgrimage visas via the official Ministry of Foreign Affairs (MOFA) platform, VFS Tasheer (Saudi Arabia's authorised visa and biometric submission centre in Sri Lanka), or eligible e-Visa pathways for holders of valid US, UK, or Schengen visas.",
     official_website_url: "https://visa.visitsaudi.com/",
     application_process: [
       { step: 1, title: "Eligibility Check", description: "Verify whether you qualify for Saudi e-Visa / Stopover Visa or require VFS Tasheer biometric submission in Colombo." },
@@ -468,7 +468,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     region: "Middle East",
     flag_code: "QA",
     overview:
-      "Sri Lankan travellers visiting Doha for tourism, transit stopovers, or business apply through Qatar's official Hayya platform (A1 Tourist Visa, A3 ETA for qualifying visa holders) or via Qatar Airways Discover Qatar hotel packages.",
+      "Sri Lankan travellers visiting Doha for tourism, transit stopovers, or business apply through Qatar's official Hayya platform — A1 Tourist Visa or A3 Electronic Travel Authorisation (ETA) for qualifying visa holders — or via Qatar Airways Discover Qatar hotel packages.",
     official_website_url: "https://hayya.qa/",
     application_process: [
       { step: 1, title: "Select Hayya Visa Category", description: "Identify A1 Tourist Visa, A3 ETA, or Family/Business visa via official Hayya portal." },
@@ -496,22 +496,22 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     region: "Middle East",
     flag_code: "OM",
     overview:
-      "Royal Oman Police operates an official online eVisa platform for tourist (10-day / 30-day sponsored or unsponsored for qualifying GCC/OECD visa holders), business, and family visit applications.",
+      "Royal Oman Police (ROP) operates an official online eVisa platform for tourist (10-day or 30-day), business, and family visit applications. Sri Lankan travellers can apply without an Omani sponsor if they hold a valid, used visa or residence permit from the US, UK, Schengen Area, Canada, Australia, or Japan, or eligible Gulf Cooperation Council (GCC) residency; otherwise, a local Omani sponsor is required.",
     official_website_url: "https://evisa.rop.gov.om/",
     application_process: [
-      { step: 1, title: "Confirm Sponsored vs Unsponsored Route", description: "Check if you qualify directly via valid US/UK/Schengen/GCC residency or require an Omani local sponsor." },
-      { step: 2, title: "ROP Portal Filing", description: "Submit passport bio scan, photo, travel bookings, and sponsor credentials on evisa.rop.gov.om." },
-      { step: 3, title: "eVisa Printout", description: "Download and carry printed Oman eVisa for entry." },
+      { step: 1, title: "Confirm Sponsored vs Unsponsored Route", description: "Check whether you qualify without a sponsor using a valid, used US, UK, Schengen, Canada, Australia, or Japan visa/residence permit or eligible GCC residency — or arrange an Omani local sponsor." },
+      { step: 2, title: "Royal Oman Police (ROP) Portal Filing", description: "Submit passport bio scan, photo, travel bookings, and qualifying visa or sponsor credentials on evisa.rop.gov.om." },
+      { step: 3, title: "eVisa Printout", description: "Download and carry a printed copy of your Oman eVisa for entry." },
     ],
     document_checklist: [
       "Passport valid for at least 6 months",
       "Digital passport photo (white background)",
       "Confirmed return air ticket and hotel booking",
-      "Valid qualifying visa/residence permit OR Omani sponsor documentation",
+      "Valid, used US/UK/Schengen/Canada/Australia/Japan visa or residence permit, eligible GCC residency, OR Omani local sponsor documentation",
     ],
     government_fees_info:
       "Published Royal Oman Police eVisa fees are approximately OMR 5 (10-day) to OMR 20 (30-day single entry).",
-    appointment_info: "Online via Royal Oman Police eVisa portal; Embassy in Colombo handles special diplomatic/attestation cases.",
+    appointment_info: "Online via the Royal Oman Police eVisa portal; the Embassy of Oman in Colombo handles special diplomatic or document attestation cases.",
     processing_time_info: "Typically 2 to 5 working days.",
     faqs: [
       { question: "Can Oman eVisas be extended?", answer: "Extensions are governed strictly by Royal Oman Police rules at the time of stay; check before booking extended trips." },
@@ -523,12 +523,12 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     region: "Middle East",
     flag_code: "KW",
     overview:
-      "Sri Lankan nationals visiting Kuwait for tourism, business, or family visits require an entry visa arranged either via Kuwait's official e-Visa portal (for eligible GCC residents) or via a local Kuwaiti hotel/corporate/family sponsor through the Ministry of Interior.",
+      "Sri Lankan nationals visiting Kuwait for tourism, business, or family visits require an entry visa arranged either via Kuwait's official e-Visa portal (for eligible Gulf Cooperation Council (GCC) residents) or via a local Kuwaiti hotel, corporate, or family sponsor through the Kuwait Ministry of Interior (MOI).",
     official_website_url: "https://evisa.moi.gov.kw/",
     application_process: [
-      { step: 1, title: "Sponsor & Eligibility Verification", description: "Confirm hotel, business, or family sponsor requirements under Kuwait MOI rules." },
-      { step: 2, title: "Document Preparation & Authentication", description: "Prepare passport scans, employment/financial proof, and sponsor NOC." },
-      { step: 3, title: "MOI Approval & Embassy Endorsement", description: "Obtain MOI entry permit and complete Embassy verification if applicable." },
+      { step: 1, title: "Sponsor & Eligibility Verification", description: "Confirm hotel, business, or family sponsor requirements under Kuwait Ministry of Interior (MOI) rules." },
+      { step: 2, title: "Document Preparation & Authentication", description: "Prepare passport scans, employment/financial proof, and your sponsor's No Objection Certificate (NOC)." },
+      { step: 3, title: "MOI Approval & Embassy Endorsement", description: "Obtain the Ministry of Interior entry permit and complete Embassy verification if applicable." },
     ],
     document_checklist: [
       "Passport valid for at least 6 months",
@@ -552,11 +552,11 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     region: "Europe",
     flag_code: "GB",
     overview:
-      "Sri Lankan citizens require a UK Standard Visitor Visa (6 months, 2, 5, or 10 years), Student Visa, or Business Visit Visa to enter the United Kingdom. Applications are completed online via GOV.UK followed by biometric enrolment at VFS Global in Colombo.",
+      "Sri Lankan citizens require a UK Standard Visitor Visa (6 months, 2, 5, or 10 years), Student Visa, or Business Visit Visa to enter the United Kingdom. Applications are completed online via GOV.UK (UK Visas and Immigration, or UKVI) followed by biometric enrolment at VFS Global (the UK's authorised visa application centre in Colombo).",
     official_website_url: "https://www.gov.uk/standard-visitor",
     application_process: [
       { step: 1, title: "Profile & Ties Assessment", description: "Review strong home-country ties, financial history, travel purpose, and host details." },
-      { step: 2, title: "GOV.UK Online Application", description: "Complete the UK Visas & Immigration (UKVI) form accurately and pay official UKVI fee." },
+      { step: 2, title: "GOV.UK Online Application", description: "Complete the UK Visas and Immigration (UKVI) form accurately and pay the official UKVI fee." },
       { step: 3, title: "Document Upload & VFS Colombo Biometrics", description: "Upload organised supporting PDFs and attend VFS Global Colombo for fingerprints and photograph." },
       { step: 4, title: "UKVI Decision & Passport Return", description: "Track notification and collect passport / eVisa instructions." },
     ],
@@ -566,10 +566,10 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
       "6 months personal bank statements + source-of-funds explanation for any large deposits",
       "Employment letter confirming role, salary, leave approval OR Business Registration, audited accounts & tax filings",
       "Property deeds / family ties documents in Sri Lanka",
-      "Hotel bookings OR UK host invitation letter, passport/BRP copy & proof of address",
+      "Hotel bookings OR UK host invitation letter, passport/Biometric Residence Permit (BRP) or eVisa share code & proof of address",
     ],
     government_fees_info:
-      "Published UKVI fee for a 6-month Standard Visitor Visa is GBP 115 (subject to UK Home Office annual updates); optional Priority services carry additional official fees.",
+      "Published UK Visas and Immigration (UKVI) fee for a 6-month Standard Visitor Visa is GBP 135 since 8 April 2026 (subject to UK Home Office updates); optional Priority services carry additional official fees.",
     appointment_info:
       "Biometric appointments are scheduled online at VFS Global Colombo (access slots fill quickly during May–August and December).",
     processing_time_info:
@@ -594,7 +594,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     ],
     document_checklist: [
       "Passport issued within last 10 years, valid 3+ months beyond Schengen departure",
-      "Signed France-Visas application form & biometric ICAO photographs",
+      "Signed France-Visas application form & International Civil Aviation Organization (ICAO) biometric photographs",
       "Schengen travel medical insurance (minimum coverage EUR 30,000 across all Schengen states)",
       "Flight itinerary & hotel bookings for every night in the Schengen Area",
       "Last 3–6 months bank statements, salary slips, employment/BR & tax records",
@@ -616,7 +616,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     region: "Europe",
     flag_code: "DE",
     overview:
-      "Sri Lankan applicants travelling to Germany for tourism, trade fairs, business meetings, or study apply under Schengen (short-stay) or National Visa (long-stay) rules through VIDEX and VFS Global / Embassy of Germany in Colombo.",
+      "Sri Lankan applicants travelling to Germany for tourism, trade fairs, business meetings, or study apply under Schengen (short-stay) or National Visa (long-stay) rules through VIDEX (Germany's official online visa application form) and VFS Global (authorised visa submission centre) or the Embassy of Germany in Colombo.",
     official_website_url: "https://colombo.diplo.de/",
     application_process: [
       { step: 1, title: "VIDEX Online Form", description: "Complete the German Federal Foreign Office VIDEX Schengen form cleanly with barcode printout." },
@@ -647,7 +647,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     region: "Europe",
     flag_code: "IT",
     overview:
-      "Italy Schengen visa applications from Sri Lanka for tourism, business, cultural visits, or family invitations are lodged through VFS Global Colombo for assessment by the Embassy of Italy in Colombo.",
+      "Italy Schengen visa applications from Sri Lanka for tourism, business, cultural visits, or family invitations are lodged through VFS Global Colombo (Italy's authorised visa application centre) for assessment by the Embassy of Italy in Colombo.",
     official_website_url: "https://ambcolombo.esteri.it/en/",
     application_process: [
       { step: 1, title: "Itinerary & Document Alignment", description: "Structure Italy-focused itinerary, accommodation bookings, and financial documentation." },
@@ -656,7 +656,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     ],
     document_checklist: [
       "Valid passport with at least 2 blank pages",
-      "Completed Schengen visa form & ICAO photographs",
+      "Completed Schengen visa form & International Civil Aviation Organization (ICAO) biometric photographs",
       "EUR 30,000 Schengen travel medical insurance",
       "Flight reservation & hotel vouchers / Lettera di Invito from Italian host",
       "Bank statements (last 6 months), employment/business records, and Sri Lanka civil ties",
@@ -675,7 +675,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     region: "Europe",
     flag_code: "ES",
     overview:
-      "Spain Schengen visas for Sri Lankan residents are handled via Spain's authorised representation / BLS or designated visa channel serving Sri Lanka (and Consulate General in Mumbai/New Delhi where required for certain national categories).",
+      "Spain Schengen visas for Sri Lankan residents are handled via Spain's authorised representation or BLS International (Spain's official visa application partner) serving Sri Lanka, with certain national visa categories routed through the Consulate General in Mumbai or New Delhi.",
     official_website_url: "https://www.exteriores.gob.es/en/ServiciosAlCiudadano/Paginas/Visados.aspx",
     application_process: [
       { step: 1, title: "Verify Active Representation Channel", description: "Confirm current Colombo representation / BLS submission protocol for your Spain visa category." },
@@ -703,7 +703,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     region: "Europe",
     flag_code: "CH",
     overview:
-      "Sri Lankan travellers heading to Switzerland for alpine holidays, business, or family visits submit Schengen applications through the Embassy of Switzerland in Colombo / VFS Global using the official Swiss online visa system.",
+      "Sri Lankan travellers heading to Switzerland for alpine holidays, business, or family visits submit Schengen applications through the Embassy of Switzerland in Colombo or VFS Global (authorised visa application centre) using the official Swiss online visa system.",
     official_website_url: "https://www.swiss-visa.ch/",
     application_process: [
       { step: 1, title: "Online Swiss Visa Registration", description: "Complete your Schengen visa form on swiss-visa.ch and book your Colombo appointment." },
@@ -733,7 +733,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     region: "Other",
     flag_code: "AU",
     overview:
-      "Australia operates a fully digital visa system via ImmiAccount for Visitor Visas (Subclass 600 — Tourist, Sponsored Family, Business Visitor) and Student Visas (Subclass 500). Sri Lankan applicants complete biometric collection at VFS Global Colombo after online lodgement.",
+      "Australia operates a fully digital visa system via ImmiAccount for Visitor Visas (Subclass 600 — Tourist, Sponsored Family, Business Visitor) and Student Visas (Subclass 500). Sri Lankan applicants complete biometric collection at VFS Global Colombo (Australia's authorised biometric centre) after online lodgement.",
     official_website_url: "https://immi.homeaffairs.gov.au/",
     application_process: [
       { step: 1, title: "ImmiAccount Preparation", description: "Assess Subclass 600 stream (Tourist / Family / Business) or Subclass 500 student requirements." },
@@ -746,11 +746,11 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
       "National Identity Card (NIC) & family composition details (Form 54 where applicable)",
       "6 months bank statements, fixed deposits, salary slips & tax returns",
       "Employment letter confirming approved leave OR Business Registration & financial statements",
-      "Detailed Australia itinerary, hotel bookings, or Australian host invitation & citizenship/PR proof",
+      "Detailed Australia itinerary, hotel bookings, or Australian host invitation & citizenship / Permanent Residency (PR) proof",
       "Health examination (if requested for longer stays or age 75+)",
     ],
     government_fees_info:
-      "Published Department of Home Affairs fee for Visitor Visa (Subclass 600) starts from AUD 195 (subject to official annual indexation), plus VFS biometrics fee.",
+      "Published Department of Home Affairs fee for Visitor Visa (Subclass 600) starts from AUD 250 since 1 July 2026 (subject to official annual updates), plus VFS Global biometrics service fee.",
     appointment_info:
       "Biometrics appointment at VFS Global Colombo is booked immediately after receiving the ImmiAccount biometrics letter.",
     processing_time_info:
@@ -765,7 +765,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     region: "Other",
     flag_code: "NZ",
     overview:
-      "Sri Lankan citizens visiting New Zealand for holidays, visiting family, business, or study apply online through Immigration New Zealand (RealMe). Most visitor applications are entirely paperless.",
+      "Sri Lankan citizens visiting New Zealand for holidays, visiting family, business, or study apply online through Immigration New Zealand (INZ) using a RealMe account. Most visitor applications are entirely paperless.",
     official_website_url: "https://www.immigration.govt.nz/",
     application_process: [
       { step: 1, title: "Visa Stream & Financial Review", description: "Confirm Visitor Visa requirements, genuine-tourist evidence, and funding minimums (NZD 1,000/month or NZD 400 with prepaid accommodation)." },
@@ -781,7 +781,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     ],
     government_fees_info:
       "Published Immigration New Zealand Visitor Visa fee + International Visitor Conservation and Tourism Levy (IVL) total approximately NZD 441 (subject to INZ updates).",
-    appointment_info: "Online lodgement via immigration.govt.nz; passport verification via VFS only if explicitly requested by INZ.",
+    appointment_info: "Online lodgement via immigration.govt.nz; passport verification via VFS Global (authorised visa centre) only if explicitly requested by Immigration New Zealand (INZ).",
     processing_time_info: "Typically 3 to 6 weeks depending on seasonal volume.",
     faqs: [
       { question: "Can a family apply together on one New Zealand Visitor Visa?", answer: "Yes, a partner and dependent children under 19 can generally be included in one family visitor application." },
@@ -797,7 +797,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     official_website_url: "https://lk.usembassy.gov/visas/",
     application_process: [
       { step: 1, title: "Form DS-160 Completion", description: "Carefully prepare and submit the official online DS-160 Nonimmigrant Visa Application." },
-      { step: 2, title: "MRV Fee & Interview Scheduling", description: "Pay the official MRV application fee and book your U.S. Embassy Colombo interview slot via the official appointment portal." },
+      { step: 2, title: "MRV Fee & Interview Scheduling", description: "Pay the official Machine Readable Visa (MRV) application fee and book your U.S. Embassy Colombo interview slot via the official appointment portal." },
       { step: 3, title: "Interview Preparation & Supporting File", description: "Organise concise supporting documents showing strong social, career, and financial ties to Sri Lanka." },
       { step: 4, title: "U.S. Embassy Colombo Interview", description: "Attend in-person consular interview; approved passports are returned via official courier/pickup." },
     ],
@@ -824,7 +824,7 @@ export const SEED_VISA_COUNTRIES: VisaCountry[] = [
     region: "Other",
     flag_code: "CA",
     overview:
-      "Sri Lankan travellers applying for a Canada Temporary Resident Visa (Visitor Visa — tourism, family visit, or business) or Study Permit submit online through Immigration, Refugees and Citizenship Canada (IRCC) and provide biometrics at VFS Global Colombo.",
+      "Sri Lankan travellers applying for a Canada Temporary Resident Visa (Visitor Visa — tourism, family visit, or business) or Study Permit submit online through Immigration, Refugees and Citizenship Canada (IRCC) and provide biometrics at VFS Global Colombo (Canada's authorised visa application centre).",
     official_website_url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html",
     application_process: [
       { step: 1, title: "IRCC Portal Eligibility & Document Plan", description: "Prepare purpose-of-travel letter, financial history, family information (IMM 5645), and Sri Lanka ties." },

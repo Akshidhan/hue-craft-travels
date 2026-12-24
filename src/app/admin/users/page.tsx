@@ -410,7 +410,7 @@ export default function AdminUsersPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="staff@huecrafttravels.com"
+                placeholder="staff@elsewheretravels.lk"
                 className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C] outline-none focus:border-[#0B3B2E]"
               />
             </div>

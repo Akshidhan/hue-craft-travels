@@ -202,7 +202,7 @@ export function Footer() {
               href="/legal/cookie-policy"
               className="inline-flex min-h-10 items-center py-1 transition-colors hover:text-white"
             >
-              Cookie &amp; Data Notice
+              Cookie &amp; Data Protection Notice
             </Link>
             <Link
               href="/legal/terms-and-conditions"

@@ -62,9 +62,11 @@ export default async function HomePage() {
   ]);
 
   const featuredExperiences = allExperiences.filter((exp) => exp.is_featured);
-  const seedQuotes = new Set(SEED_TESTIMONIALS.map((item) => item.quote));
+  const seedCustomerNames = new Set(
+    SEED_TESTIMONIALS.map((item) => item.customer_name.toLowerCase())
+  );
   const sampleTestimonialIds = testimonials
-    .filter((item) => seedQuotes.has(item.quote))
+    .filter((item) => seedCustomerNames.has(item.customer_name.toLowerCase()))
     .map((item) => item.id);
 
   queryClient.setQueryData(
@@ -83,13 +85,13 @@ export default async function HomePage() {
         <HeroSection />
         <CompanyCapabilitiesShowcase visaCountryCount={allVisaCountries.length} />
         <DeskMetricsStrip visaCountryCount={allVisaCountries.length} />
-        <VisaSpotlightSection totalCountries={allVisaCountries.length} />
-        <FlightBookingBanner />
         <ToursShowcaseSections
           international={international}
           inbound={inbound}
           domestic={domestic}
         />
+        <VisaSpotlightSection totalCountries={allVisaCountries.length} />
+        <FlightBookingBanner />
         <VehicleRentalPreview vehicles={vehicles} />
         <FeaturedDestinationsGrid initialDestinations={featuredDestinations} />
         <UniqueExperiencesSection

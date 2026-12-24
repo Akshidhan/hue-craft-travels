@@ -24,6 +24,7 @@ import {
 } from "@/components/motion/MotionPrimitives";
 import { useCurrency } from "@/components/providers/CurrencyProvider";
 import { siteConfig } from "@/i18n/en";
+import { formatCurrencyAmount } from "@/lib/currency";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
 import type { EnquiryType, TourPackage } from "@/types/domain";
 
@@ -32,6 +33,7 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
   const [openDay, setOpenDay] = useState<number>(1);
   const { currency, formatPrice } = useCurrency();
 
+  const isDomestic = tour.tour_type === "domestic";
   const enquiryType: EnquiryType =
     tour.tour_type === "international"
       ? "tour_international"
@@ -39,9 +41,17 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
         ? "tour_inbound"
         : "tour_domestic";
 
-  const formattedCurrent = formatPrice(tour.starting_price, tour.currency);
+  const dayLabel = `${tour.duration_days} ${tour.duration_days === 1 ? "day" : "days"}`;
+  const durationDisplay =
+    tour.duration_nights === 0
+      ? `${dayLabel} trip`
+      : `${dayLabel} / ${tour.duration_nights} ${tour.duration_nights === 1 ? "night" : "nights"}`;
+
+  const formattedCurrent = isDomestic
+    ? formatCurrencyAmount(tour.starting_price, "LKR")
+    : formatPrice(tour.starting_price, tour.currency);
   const whatsappUrl = buildWhatsAppUrl(
-    `Hello ${siteConfig.brandName}, I'm interested in "${tour.title}" (${tour.duration_days}D/${tour.duration_nights}N, starting ${formattedCurrent}).`
+    `Hello ${siteConfig.brandName}, I'm interested in "${tour.title}" (${durationDisplay}, starting ${formattedCurrent}).`
   );
 
   return (
@@ -113,7 +123,7 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
                   Duration &amp; dates
                 </p>
                 <p className="mt-1 text-[16px] font-bold text-[#0B3B2E]">
-                  {tour.duration_days} days / {tour.duration_nights} nights
+                  {durationDisplay}
                 </p>
                 <p className="mt-1 text-[14px] text-[#14231C]/75">
                   {tour.travel_dates_info}
@@ -252,6 +262,7 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
                 <PriceDisplay
                   amount={tour.starting_price}
                   baseCurrency={tour.currency}
+                  fixed={isDomestic}
                   className="font-sans text-[32px] font-bold text-[#0B3B2E]"
                 />
               </p>
@@ -286,7 +297,7 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
               </div>
 
               <div className="mt-6 space-y-2 border-t border-[#DCE6DF] pt-5 text-[14px] text-[#14231C]/80">
-                <p>✓ Instant reference number (`EW-YYYY-XXXX`)</p>
+                <p>✓ Instant reference number (for example, EW-2026-1001)</p>
                 <p>✓ Flights, hotels &amp; visa help bundled on request</p>
                 <p>✓ One dedicated specialist in Colombo</p>
               </div>
@@ -301,11 +312,11 @@ export function TourDetailClient({ tour }: { tour: TourPackage }) {
         enquiryType={enquiryType}
         subjectTitle={tour.title}
         sourcePage={`/tours/${tour.slug}`}
-        defaultCurrency={currency}
+        defaultCurrency={isDomestic ? "LKR" : currency}
         extraDetails={{
           package_slug: tour.slug,
           destination: tour.destination,
-          duration: `${tour.duration_days}D/${tour.duration_nights}N`,
+          duration: durationDisplay,
           starting_price: formattedCurrent,
         }}
       />

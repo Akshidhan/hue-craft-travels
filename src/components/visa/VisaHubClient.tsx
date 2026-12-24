@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { FileCheck2, Search, ShieldCheck } from "lucide-react";
-import { PopOutDestinationCard } from "@/components/common/PopOutDestinationCard";
+import { VisaDestinationCard } from "@/components/common/VisaDestinationCard";
 import { useVisaCountriesQuery } from "@/hooks/queries/use-catalog";
 import { VISA_SERVICE_CATEGORIES } from "@/data/visa-countries";
 import { siteConfig } from "@/i18n/en";
@@ -12,10 +12,10 @@ import type { VisaRegion } from "@/types/domain";
 const REGION_TABS = ["All", "Asia", "Middle East", "Europe", "Other"] as const;
 
 const REGION_FALLBACK_BG: Record<VisaRegion, string> = {
-  Asia: "/images/popout/bg-japan-europe.jpg",
-  "Middle East": "/images/intl-dubai-maldives.jpg",
+  Asia: "/images/intl-japan.jpg",
+  "Middle East": "/images/real/dubai.jpg",
   Europe: "/images/intl-europe.jpg",
-  Other: "/images/popout/bg-ella.jpg",
+  Other: "/images/real/australia.jpg",
 };
 
 export function VisaHubClient() {
@@ -34,7 +34,7 @@ export function VisaHubClient() {
         <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#0B3B2E]" />
         <div>
           <h2 className="font-sans text-[16px] font-bold text-[#0B3B2E]">
-            Important visa compliance notice
+            Please note
           </h2>
           <p className="mt-1 text-[14px] leading-relaxed text-[#14231C]/85">
             {siteConfig.legal.visaDisclaimer}
@@ -119,9 +119,9 @@ export function VisaHubClient() {
             ))}
           </div>
         ) : (
-          <div className="mt-8 grid gap-x-5 gap-y-6 overflow-visible sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {countries.map((c) => (
-              <PopOutDestinationCard
+              <VisaDestinationCard
                 key={c.slug}
                 href={`/visa-services/${c.slug}`}
                 title={c.country_name}
@@ -129,9 +129,7 @@ export function VisaHubClient() {
                 topRightTag={c.flag_code}
                 subtitle={c.overview}
                 actionLabel="Open checklist & guide"
-                bgImageUrl={c.bg_image_url || REGION_FALLBACK_BG[c.region]}
-                subjectImageUrl={c.subject_image_url}
-                size="compact"
+                imageUrl={c.bg_image_url || REGION_FALLBACK_BG[c.region]}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               />
             ))}

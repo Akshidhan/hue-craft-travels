@@ -38,7 +38,7 @@ export function TourCard({ tour }: TourCardProps) {
           </span>
           <span className="tabular-nums inline-flex items-center gap-1 rounded-full bg-[#0B3B2E]/85 px-2.5 py-0.5">
             <Calendar className="h-3 w-3 text-[#E3B85C]" aria-hidden="true" />
-            {tour.duration_days} days
+            {tour.duration_days} {tour.duration_days === 1 ? "day" : "days"}
           </span>
         </div>
       </div>
@@ -67,6 +67,7 @@ export function TourCard({ tour }: TourCardProps) {
             <PriceDisplay
               amount={tour.starting_price}
               baseCurrency={tour.currency}
+              fixed={tour.tour_type === "domestic"}
               className="font-sans text-[20px] font-bold text-[#0B3B2E]"
             />
           </div>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { MapPin } from "lucide-react";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { RelatedServicesStrip } from "@/components/common/RelatedServicesStrip";
@@ -12,11 +11,9 @@ import {
 import { ToursCatalogView } from "@/components/tours/ToursCatalogView";
 import {
   SRI_LANKA_DESTINATIONS,
-  SRI_LANKA_INBOUND_CATEGORIES,
+  SRI_LANKA_INBOUND_FILTER_GROUPS,
 } from "@/data/tours";
 import { fetchTours } from "@/lib/data/catalog";
-import { getQueryClient } from "@/lib/get-query-client";
-import { queryKeys } from "@/lib/query-keys";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -24,18 +21,14 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Explore Sri Lanka with local chauffeur-guides — cultural kingdoms, wildlife safaris, tea country, beaches, wellness, village life, and family tours.",
   path: "/sri-lanka-tours",
-  image: "/images/hero-sri-lanka.jpg",
+  image: "/images/real/sigiriya.jpg",
   imageAlt: "Private Sri Lanka tour packages across Sigiriya, Ella, Yala and Mirissa",
 });
 
 export const revalidate = 60;
 
 export default async function SriLankaToursPage() {
-  const queryClient = getQueryClient();
-  await queryClient.prefetchQuery({
-    queryKey: queryKeys.tours.list({ tourType: "inbound" }),
-    queryFn: () => fetchTours({ tourType: "inbound" }),
-  });
+  const initialTours = await fetchTours({ tourType: "inbound" });
 
   return (
     <SiteShell>
@@ -43,7 +36,7 @@ export default async function SriLankaToursPage() {
         <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#F7F5E9]">
           <div data-hero-bg className="absolute inset-0">
             <Image
-              src="/images/hero-sri-lanka.jpg"
+              src="/images/real/sigiriya.jpg"
               alt=""
               fill
               preload
@@ -62,7 +55,7 @@ export default async function SriLankaToursPage() {
               data-hero-support
               className="text-[15px] font-medium text-[#E3B85C]"
             >
-              Sri Lanka Inbound Desk
+              Sri Lanka tours
             </p>
             <h1
               data-hero-lead
@@ -83,17 +76,16 @@ export default async function SriLankaToursPage() {
         </section>
       </HeroChoreography>
 
-      <HydrationBoundary state={dehydrate(queryClient)}>
-        <ToursCatalogView
-          tourType="inbound"
-          filterMode="category"
-          filterOptions={SRI_LANKA_INBOUND_CATEGORIES}
-          enquiryType="tour_inbound"
-          defaultCurrency="USD"
-          customCtaTitle="Design your personalised Sri Lanka journey"
-          customCtaSubtitle="Combine any of our 12 tour themes — wildlife photography, honeymoon luxury, wellness, tea country, or village life — into a bespoke route."
-        />
-      </HydrationBoundary>
+      <ToursCatalogView
+        tourType="inbound"
+        filterMode="category"
+        filterGroups={SRI_LANKA_INBOUND_FILTER_GROUPS}
+        initialTours={initialTours}
+        enquiryType="tour_inbound"
+        defaultCurrency="USD"
+        customCtaTitle="Design your personalised Sri Lanka journey"
+        customCtaSubtitle="Combine cultural kingdoms, wildlife photography, honeymoon luxury, wellness, tea country, or village life into a bespoke route."
+      />
 
       <section className="border-t border-[#C9D6CE] bg-[#DCE6DF] py-20">
         <div className="section-container">

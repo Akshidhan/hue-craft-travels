@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/i18n/en";
 
-export const DEFAULT_SITE_URL = "https://huecrafttravels.com";
+export const DEFAULT_SITE_URL = "https://elsewheretravels.lk";
 
 export function getSiteUrl(): string {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();

@@ -5,6 +5,7 @@ import { CurrencyProvider } from "@/components/providers/CurrencyProvider";
 import { TravelAgencyJsonLd, WebSiteJsonLd } from "@/components/seo/JsonLd";
 import { Analytics } from "@/components/common/Analytics";
 import { siteConfig } from "@/i18n/en";
+import { getLiveExchangeRate } from "@/lib/exchange-rate";
 import { getSiteUrl } from "@/lib/seo";
 import "./globals.css";
 
@@ -76,11 +77,13 @@ export const metadata: Metadata = {
     : undefined,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const initialRate = await getLiveExchangeRate();
+
   return (
     <html
       lang="en"
@@ -92,7 +95,9 @@ export default function RootLayout({
         <WebSiteJsonLd />
         <Analytics />
         <QueryProvider>
-          <CurrencyProvider>{children}</CurrencyProvider>
+          <CurrencyProvider initialRate={initialRate}>
+            {children}
+          </CurrencyProvider>
         </QueryProvider>
       </body>
     </html>

@@ -8,12 +8,12 @@ export const siteConfig = {
   supportedLocales: ["en"] as const,
   plannedLocales: ["en", "si", "ta"] as const,
   contact: {
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@huecrafttravels.com",
-    phoneDisplay: "+94 11 234 5678",
-    whatsappDisplay: "+94 77 000 0000",
-    whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "94770000000",
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "elsewheretravelstours@gmail.com",
+    phoneDisplay: "+94 75 018 9329",
+    whatsappDisplay: "+94 75 018 9329",
+    whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "94750189329",
     address: "No. 42, Galle Road, Colombo 03, Sri Lanka",
-    hours: "Mon – Sat: 8:30 AM – 6:30 PM (IST) · 24/7 WhatsApp Travel Desk",
+    hours: "Mon – Sat: 8:30 AM – 6:30 PM (Sri Lanka time) · 24/7 WhatsApp Travel Desk",
   },
   social: {
     instagram: "https://instagram.com",

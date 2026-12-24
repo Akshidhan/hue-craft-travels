@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import { SectionHeading } from "@/components/common/SectionHeading";
-import { PopOutDestinationCard } from "@/components/common/PopOutDestinationCard";
+import { VisaDestinationCard } from "@/components/common/VisaDestinationCard";
 import { useVisaCountriesQuery } from "@/hooks/queries/use-catalog";
 import { siteConfig } from "@/i18n/en";
 import { cn } from "@/lib/utils";
@@ -12,10 +12,10 @@ import type { VisaRegion } from "@/types/domain";
 const REGIONS: VisaRegion[] = ["Asia", "Middle East", "Europe", "Other"];
 
 const REGION_FALLBACK_BG: Record<VisaRegion, string> = {
-  Asia: "/images/popout/bg-japan-europe.jpg",
-  "Middle East": "/images/intl-dubai-maldives.jpg",
+  Asia: "/images/intl-japan.jpg",
+  "Middle East": "/images/real/dubai.jpg",
   Europe: "/images/intl-europe.jpg",
-  Other: "/images/popout/bg-ella.jpg",
+  Other: "/images/real/australia.jpg",
 };
 
 interface VisaSpotlightSectionProps {
@@ -120,9 +120,9 @@ export function VisaSpotlightSection({
             No published visa guides found for {region}.
           </p>
         ) : (
-          <div className="mt-8 grid gap-x-5 gap-y-6 overflow-visible sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {orderedCountries.map((country) => (
-              <PopOutDestinationCard
+              <VisaDestinationCard
                 key={country.slug}
                 href={`/visa-services/${country.slug}`}
                 title={country.country_name}
@@ -130,11 +130,9 @@ export function VisaSpotlightSection({
                 topRightTag={country.flag_code}
                 subtitle={country.processing_time_info}
                 actionLabel="View checklist & guide"
-                bgImageUrl={
+                imageUrl={
                   country.bg_image_url || REGION_FALLBACK_BG[country.region]
                 }
-                subjectImageUrl={country.subject_image_url}
-                size="compact"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               />
             ))}

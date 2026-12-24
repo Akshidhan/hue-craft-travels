@@ -12,20 +12,29 @@ import {
 } from "lucide-react";
 import { PriceDisplay } from "@/components/common/PriceDisplay";
 import { QuickEnquiryModal } from "@/components/common/QuickEnquiryModal";
-import { useCurrency } from "@/components/providers/CurrencyProvider";
 import { VEHICLE_CATEGORIES } from "@/data/vehicles-experiences";
 import { useVehiclesQuery } from "@/hooks/queries/use-catalog";
 import { siteConfig } from "@/i18n/en";
-import { getVehicleUsdRate } from "@/lib/currency";
 import { cn } from "@/lib/utils";
 import { getVehicleAvailabilityDisplay } from "@/lib/validation/enquiries";
 import type { Vehicle } from "@/types/domain";
 
-export function VehiclesClient() {
+interface VehiclesClientProps {
+  initialVehicles?: Vehicle[];
+}
+
+export function VehiclesClient({ initialVehicles }: VehiclesClientProps) {
   const [category, setCategory] = useState<string>("all");
   const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null);
-  const { data: vehicles = [] } = useVehiclesQuery(category);
-  const { currency } = useCurrency();
+  const { data: queriedVehicles } = useVehiclesQuery();
+  const allVehicles =
+    queriedVehicles && queriedVehicles.length > 0
+      ? queriedVehicles
+      : (initialVehicles ?? []);
+  const vehicles =
+    category === "all"
+      ? allVehicles
+      : allVehicles.filter((v) => v.category === category);
 
   return (
     <div className="section-container space-y-10 py-14">
@@ -34,7 +43,7 @@ export function VehiclesClient() {
         <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#0B3B2E]" />
         <p>
           <strong className="text-[#0B3B2E]">
-            Supplier-verified fleet transparency:
+            How we confirm your vehicle:
           </strong>{" "}
           {siteConfig.legal.vehicleAvailabilityNote} Live availability badges
           only appear when actively confirmed by our partner vehicle providers.
@@ -66,7 +75,7 @@ export function VehiclesClient() {
           const avail = getVehicleAvailabilityDisplay(
             v.supplier_confirmed_available
           );
-          const usdRate = getVehicleUsdRate(v);
+          const isAirportTransfer = v.category === "airport_transfer";
           return (
             <article
               key={v.slug}
@@ -156,12 +165,13 @@ export function VehiclesClient() {
                 <div className="mt-auto flex items-end justify-between border-t border-[#DCE6DF] pt-5">
                   <div>
                     <PriceDisplay
-                      amount={usdRate}
-                      baseCurrency="USD"
+                      amount={v.daily_rate_lkr}
+                      baseCurrency="LKR"
+                      fixed
                       className="block font-sans text-[20px] font-bold text-[#0B3B2E]"
                     />
                     <span className="text-[14px] text-[#14231C]/70">
-                      per day
+                      {isAirportTransfer ? "per trip" : "per day"}
                     </span>
                   </div>
                   <button
@@ -184,7 +194,7 @@ export function VehiclesClient() {
         enquiryType="vehicle"
         subjectTitle={selectedVehicle?.name || "Vehicle Rental"}
         sourcePage="/vehicles"
-        defaultCurrency={currency}
+        defaultCurrency="LKR"
         extraDetails={{
           vehicle_slug: selectedVehicle?.slug,
           vehicle_category: selectedVehicle?.category,

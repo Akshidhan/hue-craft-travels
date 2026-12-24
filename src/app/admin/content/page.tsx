@@ -14,7 +14,6 @@ import {
 import {
   convertCurrency,
   formatCurrencyAmount,
-  getVehicleUsdRate,
 } from "@/lib/currency";
 import { cn } from "@/lib/utils";
 import type {
@@ -54,11 +53,11 @@ export default function AdminContentPage() {
   const [inlineBusyId, setInlineBusyId] = useState<string | null>(null);
   const [inlineNotice, setInlineNotice] = useState<string | null>(null);
 
-  // Inline USD price drafts keyed by record ID
-  const [vehicleUsdDrafts, setVehicleUsdDrafts] = useState<
+  // Inline price drafts keyed by record ID (LKR for vehicles & domestic tours; USD for inbound/international tours)
+  const [vehicleLkrDrafts, setVehicleLkrDrafts] = useState<
     Record<number, string>
   >({});
-  const [tourUsdDrafts, setTourUsdDrafts] = useState<Record<number, string>>(
+  const [tourPriceDrafts, setTourPriceDrafts] = useState<Record<number, string>>(
     {}
   );
 
@@ -180,29 +179,29 @@ export default function AdminContentPage() {
   }
 
   function handleSaveVehiclePrice(v: Vehicle) {
-    const currentUsd = getVehicleUsdRate(v);
-    const raw = vehicleUsdDrafts[v.id] ?? String(currentUsd);
-    const parsedUsd = Number(raw);
-    if (!Number.isFinite(parsedUsd) || parsedUsd <= 0) {
-      setInlineNotice("Please enter a valid positive USD daily rate.");
+    const currentLkr = v.daily_rate_lkr;
+    const raw = vehicleLkrDrafts[v.id] ?? String(currentLkr);
+    const parsedLkr = Math.round(Number(raw));
+    if (!Number.isFinite(parsedLkr) || parsedLkr <= 0) {
+      setInlineNotice("Please enter a valid positive fixed LKR rate.");
       return;
     }
-    const roundedUsd = Math.round(parsedUsd * 100) / 100;
-    const syncedLkr = convertCurrency(roundedUsd, "USD", "LKR", usdToLkrRate);
+    const syncedUsd = convertCurrency(parsedLkr, "LKR", "USD", usdToLkrRate);
+    const unit = v.category === "airport_transfer" ? "/trip" : "/day";
     vehicleMut.update.mutate(
       {
         id: v.id,
         patch: {
-          daily_rate_usd: roundedUsd,
-          daily_rate_lkr: syncedLkr,
+          daily_rate_lkr: parsedLkr,
+          daily_rate_usd: syncedUsd,
         },
       },
       {
         onSuccess: () => {
           setInlineNotice(
-            `Updated ${v.name} to ${formatCurrencyAmount(roundedUsd, "USD")}/day (≈ ${formatCurrencyAmount(syncedLkr, "LKR")}/day).`
+            `Updated ${v.name} to fixed ${formatCurrencyAmount(parsedLkr, "LKR")}${unit}.`
           );
-          setVehicleUsdDrafts((prev) => {
+          setVehicleLkrDrafts((prev) => {
             const next = { ...prev };
             delete next[v.id];
             return next;
@@ -213,32 +212,50 @@ export default function AdminContentPage() {
   }
 
   function handleSaveTourPrice(t: TourPackage) {
-    const currentUsd =
-      t.currency === "USD"
+    const isFixedLkr = t.tour_type === "domestic";
+    const targetCurrency: "USD" | "LKR" = isFixedLkr ? "LKR" : "USD";
+    const currentValue =
+      t.currency === targetCurrency
         ? t.starting_price
-        : convertCurrency(t.starting_price, t.currency, "USD", usdToLkrRate);
-    const raw = tourUsdDrafts[t.id] ?? String(currentUsd);
-    const parsedUsd = Number(raw);
-    if (!Number.isFinite(parsedUsd) || parsedUsd <= 0) {
-      setInlineNotice("Please enter a valid positive USD starting price.");
+        : convertCurrency(
+            t.starting_price,
+            t.currency,
+            targetCurrency,
+            usdToLkrRate
+          );
+    const raw = tourPriceDrafts[t.id] ?? String(currentValue);
+    const parsed = Number(raw);
+    if (!Number.isFinite(parsed) || parsed <= 0) {
+      setInlineNotice(
+        `Please enter a valid positive ${targetCurrency} starting price.`
+      );
       return;
     }
-    const roundedUsd = Math.round(parsedUsd * 100) / 100;
-    const previewLkr = convertCurrency(roundedUsd, "USD", "LKR", usdToLkrRate);
+    const savedAmount = isFixedLkr
+      ? Math.round(parsed)
+      : Math.round(parsed * 100) / 100;
+    const previewLkr = convertCurrency(
+      savedAmount,
+      "USD",
+      "LKR",
+      usdToLkrRate
+    );
     tourMut.update.mutate(
       {
         id: t.id,
         patch: {
-          starting_price: roundedUsd,
-          currency: "USD",
+          starting_price: savedAmount,
+          currency: targetCurrency,
         },
       },
       {
         onSuccess: () => {
           setInlineNotice(
-            `Updated ${t.title} to ${formatCurrencyAmount(roundedUsd, "USD")} (≈ ${formatCurrencyAmount(previewLkr, "LKR")} when switched to LKR).`
+            isFixedLkr
+              ? `Updated ${t.title} to fixed ${formatCurrencyAmount(savedAmount, "LKR")}.`
+              : `Updated ${t.title} to ${formatCurrencyAmount(savedAmount, "USD")} (≈ ${formatCurrencyAmount(previewLkr, "LKR")} when switched to LKR).`
           );
-          setTourUsdDrafts((prev) => {
+          setTourPriceDrafts((prev) => {
             const next = { ...prev };
             delete next[t.id];
             return next;
@@ -270,8 +287,8 @@ export default function AdminContentPage() {
             [
               ["featured_destinations", "Featured Destinations (3D Pop-Out)"],
               ["visa_countries", "Visa Destinations (3D Pop-Out)"],
-              ["vehicles", "Vehicles & USD Rates"],
-              ["tour_packages", "Tour Packages & USD Rates"],
+              ["vehicles", "Vehicles (Fixed LKR)"],
+              ["tour_packages", "Tour Packages & Rates"],
               ["testimonials", "Customer Feedback"],
               ["faqs", "FAQs"],
             ] as const
@@ -826,38 +843,25 @@ export default function AdminContentPage() {
         </div>
       )}
 
-      {/* TAB 3: Vehicles (Canonical USD Daily Rates + Live LKR Preview + Supplier Confirmation) */}
+      {/* TAB 3: Vehicles (Fixed LKR Rates + Supplier Confirmation) */}
       {tab === "vehicles" && (
         <div className="space-y-4">
-          <h2 className="sr-only">Manage Vehicle Fleet USD Rates &amp; Availability</h2>
+          <h2 className="sr-only">Manage Vehicle Fleet Fixed LKR Rates &amp; Availability</h2>
           <div className="rounded-2xl border border-[#C9D6CE] bg-[#DCE6DF]/55 px-4 py-3 text-xs text-[#0B3B2E]">
-            <strong>Canonical USD Pricing:</strong> Enter daily vehicle rates in{" "}
-            <strong>USD</strong>. Visitors switching to <strong>LKR</strong> in the navbar see
-            live converted rates (currently{" "}
-            <span className="font-semibold tabular-nums">
-              1 USD ≈ {Math.round(usdToLkrRate)} LKR
-            </span>{" "}
-            {rateSource === "live" ? "live API" : "fallback rate"}).
+            <strong>Fixed Sri Lankan Rupee (LKR) Fleet Rates:</strong> All vehicles display
+            fixed <strong>LKR</strong> prices on the public site so local rates never fluctuate
+            with daily exchange rates (airport transfers show <strong>/trip</strong>; all other
+            vehicles show <strong>/day</strong>).
           </div>
 
           <div className="space-y-3">
             {(vehiclesQuery.data ?? []).map((v) => {
-              const currentUsd = getVehicleUsdRate(v);
-              const draftVal = vehicleUsdDrafts[v.id] ?? String(currentUsd);
-              const parsedDraft = Number(draftVal);
-              const previewUsd =
-                Number.isFinite(parsedDraft) && parsedDraft > 0
-                  ? parsedDraft
-                  : currentUsd;
-              const previewLkr = convertCurrency(
-                previewUsd,
-                "USD",
-                "LKR",
-                usdToLkrRate
-              );
+              const currentLkr = v.daily_rate_lkr;
+              const draftVal = vehicleLkrDrafts[v.id] ?? String(currentLkr);
+              const unit = v.category === "airport_transfer" ? "/trip" : "/day";
               const hasChanged =
-                vehicleUsdDrafts[v.id] !== undefined &&
-                Number(vehicleUsdDrafts[v.id]) !== currentUsd;
+                vehicleLkrDrafts[v.id] !== undefined &&
+                Math.round(Number(vehicleLkrDrafts[v.id])) !== currentLkr;
 
               return (
                 <div
@@ -870,9 +874,10 @@ export default function AdminContentPage() {
                     </h3>
                     <p className="text-xs text-[#14231C]/70">
                       Category: {v.category.replace("_", " ")} ·{" "}
-                      {v.seating_capacity} seats · Live LKR preview:{" "}
+                      {v.seating_capacity} seats · Fixed public price:{" "}
                       <span className="font-semibold tabular-nums text-[#0B3B2E]">
-                        {formatCurrencyAmount(previewLkr, "LKR")}/day
+                        {formatCurrencyAmount(currentLkr, "LKR")}
+                        {unit}
                       </span>
                     </p>
                   </div>
@@ -880,23 +885,25 @@ export default function AdminContentPage() {
                   <div className="flex flex-wrap items-center gap-2.5">
                     <div className="flex items-center gap-1.5 rounded-full border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-1">
                       <span className="text-[11px] font-semibold text-[#0B3B2E]">
-                        USD
+                        LKR
                       </span>
                       <input
                         type="number"
-                        min={1}
-                        step="1"
-                        aria-label={`Daily rate in USD for ${v.name}`}
+                        min={500}
+                        step="500"
+                        aria-label={`Fixed LKR rate for ${v.name}`}
                         value={draftVal}
                         onChange={(e) =>
-                          setVehicleUsdDrafts((prev) => ({
+                          setVehicleLkrDrafts((prev) => ({
                             ...prev,
                             [v.id]: e.target.value,
                           }))
                         }
-                        className="w-20 bg-transparent text-xs font-bold tabular-nums text-[#14231C] outline-none"
+                        className="w-24 bg-transparent text-xs font-bold tabular-nums text-[#14231C] outline-none"
                       />
-                      <span className="text-[11px] text-[#14231C]/65">/day</span>
+                      <span className="text-[11px] text-[#14231C]/65">
+                        {unit}
+                      </span>
                     </div>
 
                     <button
@@ -910,7 +917,7 @@ export default function AdminContentPage() {
                           : "border border-[#C9D6CE] bg-[#F7F5E9] text-[#14231C]/50"
                       )}
                     >
-                      Save USD
+                      Save LKR
                     </button>
 
                     <button
@@ -946,46 +953,47 @@ export default function AdminContentPage() {
         </div>
       )}
 
-      {/* TAB 4: Tour Packages (Canonical USD Pricing + Live LKR Preview) */}
+      {/* TAB 4: Tour Packages (Fixed LKR for Domestic; USD + live LKR for Inbound/International) */}
       {tab === "tour_packages" && (
         <div className="space-y-4">
-          <h2 className="sr-only">Manage Tour Packages &amp; USD Pricing</h2>
+          <h2 className="sr-only">Manage Tour Packages &amp; Pricing</h2>
           <div className="rounded-2xl border border-[#C9D6CE] bg-[#DCE6DF]/55 px-4 py-3 text-xs text-[#0B3B2E]">
-            <strong>Canonical USD Pricing:</strong> All tour package prices are stored
-            in <strong>USD</strong> and convert live to <strong>LKR</strong> (currently{" "}
+            <strong>Tour Pricing Policy:</strong> Local Sri Lanka (<strong>domestic</strong>)
+            tours are priced in <strong>fixed LKR</strong>. Sri Lanka inbound &amp;
+            international tours are priced in <strong>USD</strong> and convert live to{" "}
+            <strong>LKR</strong> (currently{" "}
             <span className="font-semibold tabular-nums">
               1 USD ≈ {Math.round(usdToLkrRate)} LKR
-            </span>
-            ) whenever visitors select LKR in the top navbar.
+            </span>{" "}
+            {rateSource === "live" ? "live API" : "fallback rate"}).
           </div>
 
           <div className="space-y-3">
             {(toursQuery.data ?? []).map((t) => {
-              const currentUsd =
-                t.currency === "USD"
+              const isFixedLkr = t.tour_type === "domestic";
+              const targetCurrency: "USD" | "LKR" = isFixedLkr ? "LKR" : "USD";
+              const currentValue =
+                t.currency === targetCurrency
                   ? t.starting_price
                   : convertCurrency(
                       t.starting_price,
                       t.currency,
-                      "USD",
+                      targetCurrency,
                       usdToLkrRate
                     );
-              const draftVal = tourUsdDrafts[t.id] ?? String(currentUsd);
+              const draftVal = tourPriceDrafts[t.id] ?? String(currentValue);
               const parsedDraft = Number(draftVal);
-              const previewUsd =
+              const previewVal =
                 Number.isFinite(parsedDraft) && parsedDraft > 0
                   ? parsedDraft
-                  : currentUsd;
-              const previewLkr = convertCurrency(
-                previewUsd,
-                "USD",
-                "LKR",
-                usdToLkrRate
-              );
+                  : currentValue;
+              const previewLkr = isFixedLkr
+                ? Math.round(previewVal)
+                : convertCurrency(previewVal, "USD", "LKR", usdToLkrRate);
               const hasChanged =
-                tourUsdDrafts[t.id] !== undefined &&
-                (Number(tourUsdDrafts[t.id]) !== currentUsd ||
-                  t.currency !== "USD");
+                tourPriceDrafts[t.id] !== undefined &&
+                (Number(tourPriceDrafts[t.id]) !== currentValue ||
+                  t.currency !== targetCurrency);
 
               return (
                 <div
@@ -995,12 +1003,14 @@ export default function AdminContentPage() {
                   <div>
                     <span className="inline-block rounded-full bg-[#DCE6DF] px-2.5 py-0.5 text-[11px] font-semibold capitalize text-[#0B3B2E]">
                       {t.tour_type} · {t.destination}
+                      {isFixedLkr ? " · Fixed LKR" : ""}
                     </span>
                     <h3 className="mt-1 font-sans text-lg font-bold text-[#0B3B2E]">
                       {t.title}
                     </h3>
                     <p className="text-xs text-[#14231C]/70">
-                      {t.duration_days}D/{t.duration_nights}N · Live LKR preview:{" "}
+                      {t.duration_days}D/{t.duration_nights}N ·{" "}
+                      {isFixedLkr ? "Fixed public LKR:" : "Live LKR preview:"}{" "}
                       <span className="font-semibold tabular-nums text-[#0B3B2E]">
                         {formatCurrencyAmount(previewLkr, "LKR")}
                       </span>
@@ -1010,16 +1020,16 @@ export default function AdminContentPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <div className="flex items-center gap-1.5 rounded-full border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-1">
                       <span className="text-[11px] font-semibold text-[#0B3B2E]">
-                        USD
+                        {targetCurrency}
                       </span>
                       <input
                         type="number"
                         min={1}
-                        step="1"
-                        aria-label={`Starting price in USD for ${t.title}`}
+                        step={isFixedLkr ? "500" : "1"}
+                        aria-label={`Starting price in ${targetCurrency} for ${t.title}`}
                         value={draftVal}
                         onChange={(e) =>
-                          setTourUsdDrafts((prev) => ({
+                          setTourPriceDrafts((prev) => ({
                             ...prev,
                             [t.id]: e.target.value,
                           }))
@@ -1039,7 +1049,7 @@ export default function AdminContentPage() {
                           : "border border-[#C9D6CE] bg-[#F7F5E9] text-[#14231C]/50"
                       )}
                     >
-                      Save USD
+                      Save {targetCurrency}
                     </button>
 
                     <button

@@ -106,15 +106,20 @@ describe("elsewhere Requirements Catalog Integrity", () => {
     }
   });
 
-  it("stores all tours in canonical USD for live USD/LKR conversion", () => {
+  it("stores domestic tours & vehicles in fixed LKR and inbound/international tours in USD", () => {
     const domestic = SEED_TOURS.filter((t) => t.tour_type === "domestic");
+    const usdTours = SEED_TOURS.filter((t) => t.tour_type !== "domestic");
     expect(domestic.length).toBeGreaterThanOrEqual(6);
-    for (const tour of SEED_TOURS) {
+    for (const tour of domestic) {
+      expect(tour.currency).toBe("LKR");
+      expect(tour.starting_price).toBeGreaterThan(0);
+    }
+    for (const tour of usdTours) {
       expect(tour.currency).toBe("USD");
       expect(tour.starting_price).toBeGreaterThan(0);
     }
     for (const vehicle of SEED_VEHICLES) {
-      expect(vehicle.daily_rate_usd).toBeGreaterThan(0);
+      expect(vehicle.daily_rate_lkr).toBeGreaterThan(0);
     }
   });
 
@@ -125,16 +130,15 @@ describe("elsewhere Requirements Catalog Integrity", () => {
     expect(vehicleCategories.size).toBe(7);
   });
 
-  it("provides pop-out visual layers for all seeded featured destinations and visa backgrounds", () => {
+  it("provides valid on-disk images for all seeded featured destinations, tours, vehicles, experiences, and visa countries", () => {
     const publicDir = path.resolve(process.cwd(), "public");
     expect(SEED_FEATURED_DESTINATIONS.length).toBeGreaterThanOrEqual(5);
     for (const dest of SEED_FEATURED_DESTINATIONS) {
       expect(dest.bg_image_url).toBeTruthy();
-      expect(dest.subject_image_url).toBeTruthy();
       if (dest.bg_image_url.startsWith("/")) {
         expect(existsSync(path.join(publicDir, dest.bg_image_url))).toBe(true);
       }
-      if (dest.subject_image_url.startsWith("/")) {
+      if (dest.subject_image_url && dest.subject_image_url.startsWith("/")) {
         expect(existsSync(path.join(publicDir, dest.subject_image_url))).toBe(true);
       }
     }
@@ -143,8 +147,24 @@ describe("elsewhere Requirements Catalog Integrity", () => {
       if (country.bg_image_url.startsWith("/")) {
         expect(existsSync(path.join(publicDir, country.bg_image_url))).toBe(true);
       }
-      if (country.subject_image_url && country.subject_image_url.startsWith("/")) {
-        expect(existsSync(path.join(publicDir, country.subject_image_url))).toBe(true);
+    }
+    for (const tour of SEED_TOURS) {
+      for (const img of tour.images) {
+        if (img.startsWith("/")) {
+          expect(existsSync(path.join(publicDir, img))).toBe(true);
+        }
+      }
+    }
+    for (const vehicle of SEED_VEHICLES) {
+      for (const img of vehicle.images) {
+        if (img.startsWith("/")) {
+          expect(existsSync(path.join(publicDir, img))).toBe(true);
+        }
+      }
+    }
+    for (const exp of SEED_EXPERIENCES) {
+      if (exp.image_url.startsWith("/")) {
+        expect(existsSync(path.join(publicDir, exp.image_url))).toBe(true);
       }
     }
   });

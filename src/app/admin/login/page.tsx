@@ -100,7 +100,7 @@ function AdminLoginForm() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@huecrafttravels.com"
+              placeholder="elsewheretravelstours@gmail.com"
               className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#0B3B2E]"
             />
           </div>

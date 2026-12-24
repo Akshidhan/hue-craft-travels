@@ -69,7 +69,7 @@ export default async function TourDetailPage({ params }: Props) {
       />
       <TourDetailClient tour={tour} />
       <RelatedServicesStrip
-        heading="Pair This Package With Seamless Travel Support"
+        heading="Add to your trip"
         paths={relatedPaths}
       />
     </SiteShell>

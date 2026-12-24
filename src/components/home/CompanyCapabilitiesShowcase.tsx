@@ -56,46 +56,10 @@ function buildSlides(visaCountryCount: number): CapabilitySlide[] {
       titleRegular: "Clear",
       titleItalic: "checklists",
       tagline:
-        "Careful form checks, embassy links, and compliant documentation guidance across 4 global regions.",
+        "Careful form checks, official embassy links, and compliant documentation guidance across 4 global regions.",
       ctaLabel: "See all countries",
       href: "/visa-services",
       image: "/images/intl-europe.jpg",
-    },
-    {
-      id: "flights-fleet",
-      number: "04",
-      eyebrow: "Flights and cars",
-      titleRegular: "A comfortable",
-      titleItalic: "ride",
-      tagline:
-        "Human international flight ticketing, curated hotels, and private chauffeur cars, SUVs & KDH vans.",
-      ctaLabel: "Flights & vehicles",
-      href: "/flights",
-      image: "/images/vehicle-fleet.jpg",
-    },
-    {
-      id: "domestic",
-      number: "05",
-      eyebrow: "Local tours",
-      titleRegular: "Island",
-      titleItalic: "breaks",
-      tagline:
-        "Family getaways, honeymoons, senior comfort journeys & corporate retreats across Sri Lanka.",
-      ctaLabel: "Browse local tours",
-      href: "/domestic-tours",
-      image: "/images/sri-lanka-beach.jpg",
-    },
-    {
-      id: "experiences",
-      number: "06",
-      eyebrow: "Local experiences",
-      titleRegular: "Meet the real",
-      titleItalic: "Sri Lanka",
-      tagline:
-        "Pick silver-tip Ceylon tea, cook clay-pot curries with village families, trek The Pekoe Trail & support rural craft.",
-      ctaLabel: "All 12 experiences",
-      href: "/experiences",
-      image: "/images/exp-authentic.jpg",
     },
   ];
 }
@@ -119,6 +83,13 @@ export function CompanyCapabilitiesShowcase({
     const outer = outerRef.current;
     if (!outer) return;
 
+    // Immediately honor prefers-reduced-motion before building any scroll timeline
+    if (window.matchMedia(MOTION_MEDIA.reduced).matches) {
+      setReducedMotion(true);
+      setShowScrollHint(false);
+      return;
+    }
+
     const { gsap } = getGsap();
     const mm = gsap.matchMedia();
 
@@ -131,137 +102,107 @@ export function CompanyCapabilitiesShowcase({
       const metas = metaRefs.current;
       const veil = veilRef.current;
 
+      // Slide 0 words and button appear IMMEDIATELY with the first photo (no blank wait!)
       bgs.forEach((bg, idx) => {
-        if (bg) gsap.set(bg, { opacity: idx === 0 ? 1 : 0, scale: 1.03 });
+        if (bg) gsap.set(bg, { opacity: idx === 0 ? 1 : 0, scale: 1.02 });
       });
-      titles.forEach((title) => {
-        if (title) gsap.set(title, { opacity: 0, scale: 0.9, y: 18 });
+      titles.forEach((title, idx) => {
+        if (title) {
+          gsap.set(title, {
+            opacity: idx === 0 ? 1 : 0,
+            scale: idx === 0 ? 1 : 0.94,
+            y: idx === 0 ? 0 : 12,
+          });
+        }
       });
-      metas.forEach((meta) => {
-        if (meta) gsap.set(meta, { opacity: 0, y: 18 });
+      metas.forEach((meta, idx) => {
+        if (meta) {
+          gsap.set(meta, {
+            opacity: idx === 0 ? 1 : 0,
+            y: idx === 0 ? 0 : 12,
+          });
+        }
       });
       if (veil) gsap.set(veil, { opacity: 0 });
 
-      const tl = gsap.timeline({
-        defaults: { ease: "none" },
-      });
-
-      const holdPoints: number[] = [];
-      let cursor = 0;
-
-      tl.fromTo(
-        titles[0],
-        { opacity: 0, scale: 0.9, y: 20 },
-        { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: MOTION_EASE.out },
-        cursor
-      );
-      tl.fromTo(
-        metas[0],
-        { opacity: 0, y: 18 },
-        { opacity: 1, y: 0, duration: 0.4, ease: MOTION_EASE.out },
-        cursor + 0.08
-      );
-      cursor += 0.45;
-
-      holdPoints.push(cursor + 0.25);
-      cursor += 0.55;
+      const tl = gsap.timeline({ defaults: { ease: "none" } });
+      const holdPoints: number[] = [0.05];
+      let cursor = 0.55; // Hold slide 0 cleanly right away
 
       for (let i = 0; i < n - 1; i++) {
         const tStart = cursor;
-        const tPeak = tStart + 0.62;
+        const tPeak = tStart + 0.34; // Snappy, decisive transition — never lingers half-faded
 
         if (metas[i]) {
           tl.to(
             metas[i],
-            { opacity: 0, y: 14, duration: 0.22, ease: "power2.in" },
+            { opacity: 0, y: 8, duration: 0.14, ease: "power2.in" },
             tStart
           );
         }
-
         if (titles[i]) {
           tl.to(
             titles[i],
-            {
-              scale: 15,
-              duration: 0.62,
-              ease: "power2.in",
-            },
+            { scale: 11, duration: 0.34, ease: "power2.in" },
             tStart
           );
         }
-
         if (veil) {
           tl.to(
             veil,
-            {
-              opacity: 1,
-              duration: 0.34,
-              ease: "power2.in",
-            },
-            tStart + 0.28
+            { opacity: 1, duration: 0.2, ease: "power2.in" },
+            tStart + 0.14
           );
         }
 
-        if (bgs[i]) {
-          tl.to(bgs[i], { opacity: 0, duration: 0.001 }, tPeak);
-        }
-        if (bgs[i + 1]) {
-          tl.to(bgs[i + 1], { opacity: 1, duration: 0.001 }, tPeak);
-        }
+        if (bgs[i]) tl.to(bgs[i], { opacity: 0, duration: 0.001 }, tPeak);
+        if (bgs[i + 1]) tl.to(bgs[i + 1], { opacity: 1, duration: 0.001 }, tPeak);
 
         if (titles[i]) {
           tl.to(
             titles[i],
-            {
-              scale: 24,
-              opacity: 0,
-              duration: 0.34,
-              ease: "power2.out",
-            },
+            { scale: 18, opacity: 0, duration: 0.16, ease: "power2.out" },
             tPeak
           );
         }
         if (veil) {
           tl.to(
             veil,
-            {
-              opacity: 0,
-              duration: 0.38,
-              ease: "power2.out",
-            },
-            tPeak + 0.02
+            { opacity: 0, duration: 0.2, ease: "power2.out" },
+            tPeak + 0.01
           );
         }
 
+        // Next title & button snap in quickly and completely
         if (titles[i + 1]) {
           tl.fromTo(
             titles[i + 1],
-            { opacity: 0, scale: 0.88, y: 18 },
+            { opacity: 0, scale: 0.94, y: 12 },
             {
               opacity: 1,
               scale: 1,
               y: 0,
-              duration: 0.45,
+              duration: 0.22,
               ease: MOTION_EASE.out,
             },
-            tPeak + 0.16
+            tPeak + 0.06
           );
         }
         if (metas[i + 1]) {
           tl.fromTo(
             metas[i + 1],
-            { opacity: 0, y: 18 },
-            { opacity: 1, y: 0, duration: 0.4, ease: MOTION_EASE.out },
-            tPeak + 0.24
+            { opacity: 0, y: 12 },
+            { opacity: 1, y: 0, duration: 0.2, ease: MOTION_EASE.out },
+            tPeak + 0.1
           );
         }
 
-        cursor = tPeak + 0.62;
-        holdPoints.push(cursor + 0.22);
+        cursor = tPeak + 0.3;
+        holdPoints.push(cursor + 0.18);
         cursor += 0.55;
       }
 
-      tl.to({}, { duration: 0.35 }, cursor);
+      tl.to({}, { duration: 0.25 }, cursor);
       const totalDuration = tl.duration();
       holdProgressPointsRef.current = holdPoints.map((pt) => pt / totalDuration);
 
@@ -269,21 +210,19 @@ export function CompanyCapabilitiesShowcase({
         trigger: outer,
         start: "top top",
         end: "bottom bottom",
-        scrub: 0.5,
+        scrub: 0.25,
         animation: tl,
         onUpdate: (self) => {
           const p = self.progress;
-          setShowScrollHint(p < 0.035);
+          setShowScrollHint(p < 0.08);
 
           const t = p * totalDuration;
           let idx = 0;
-          let probe = 1.0;
+          let probe = 0.55;
           for (let i = 0; i < n - 1; i++) {
-            const peak = probe + 0.62;
-            if (t >= peak) {
-              idx = i + 1;
-            }
-            probe = peak + 0.62 + 0.55;
+            const peak = probe + 0.34;
+            if (t >= peak) idx = i + 1;
+            probe = peak + 0.3 + 0.55;
           }
           setActiveSlide((prev) => (prev === idx ? prev : idx));
         },
@@ -319,64 +258,49 @@ export function CompanyCapabilitiesShowcase({
     window.scrollTo({ top, behavior: "smooth" });
   }
 
+  // Still-photo static 3-card layout when the user turns on Reduce Motion
   if (reducedMotion) {
-    const current = slides[activeSlide] ?? slides[0];
     return (
       <section
         ref={outerRef}
-        aria-label="elsewhere travel services showcase"
-        className="relative flex min-h-[86svh] w-full flex-col justify-center overflow-hidden bg-[#0B3B2E] text-[#F7F5E9]"
+        aria-label="elsewhere core travel services"
+        className="bg-[#0B3B2E] py-16 text-[#F7F5E9] lg:py-20"
       >
-        <div className="pointer-events-none absolute inset-0 z-0">
-          <Image
-            src={current.image}
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B3B2E]/88 via-[#0B3B2E]/50 to-[#0B3B2E]/60" />
-        </div>
-
-        <div className="section-container relative z-10 flex flex-col items-center py-24 text-center">
-          <p className="text-sm font-medium text-[#E3B85C]">
-            {current.number} · {current.eyebrow}
-          </p>
-          <h2 className="mt-3 font-display text-[clamp(2.75rem,8vw,6.2rem)] font-normal leading-[0.98] tracking-[-0.02em] text-[#F7F5E9]">
-            {current.titleRegular}{" "}
-            <em className="italic text-[#E3B85C]">{current.titleItalic}</em>
-          </h2>
-          <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-[#F7F5E9]/90">
-            {current.tagline}
-          </p>
-          <Link href={current.href} className="btn-special mt-7">
-            {current.ctaLabel}
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-
-          <div
-            role="tablist"
-            aria-label="elsewhere services"
-            className="mt-10 flex flex-wrap justify-center gap-2"
-          >
-            {slides.map((s, idx) => (
-              <button
-                key={s.id}
-                type="button"
-                role="tab"
-                aria-selected={idx === activeSlide}
-                onClick={() => setActiveSlide(idx)}
-                className={cn(
-                  "min-h-10 rounded-full px-4 py-1.5 text-sm font-medium",
-                  idx === activeSlide
-                    ? "bg-[#F7F5E9] text-[#0B3B2E]"
-                    : "border border-[#F7F5E9]/30 bg-[#0B3B2E]/60 text-[#F7F5E9]/85 hover:border-[#E3B85C]"
-                )}
-              >
-                {s.eyebrow}
-              </button>
-            ))}
-          </div>
+        <div className="section-container grid gap-6 md:grid-cols-3">
+          {slides.map((slide) => (
+            <div
+              key={slide.id}
+              className="flex flex-col overflow-hidden rounded-2xl border border-[#F7F5E9]/15 bg-[#072B21]"
+            >
+              <div className="relative aspect-[16/10] w-full">
+                <Image
+                  src={slide.image}
+                  alt={slide.eyebrow}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover object-center"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <p className="text-xs font-medium text-[#E3B85C]">
+                  {slide.number} · {slide.eyebrow}
+                </p>
+                <h2 className="mt-2 font-display text-3xl font-normal leading-tight text-[#F7F5E9]">
+                  {slide.titleRegular}{" "}
+                  <em className="italic text-[#E3B85C]">{slide.titleItalic}</em>
+                </h2>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-[#F7F5E9]/85">
+                  {slide.tagline}
+                </p>
+                <div className="mt-auto pt-5">
+                  <Link href={slide.href} className="btn-special !px-5 !py-2.5 text-sm">
+                    {slide.ctaLabel}
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
     );
@@ -386,7 +310,7 @@ export function CompanyCapabilitiesShowcase({
     <section
       ref={outerRef}
       aria-label="elsewhere travel services showcase"
-      className="relative h-[740vh] w-full bg-[#0B3B2E]"
+      className="relative h-[300vh] w-full bg-[#0B3B2E]"
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#0B3B2E]">
         {slides.map((slide, idx) => (
@@ -409,7 +333,7 @@ export function CompanyCapabilitiesShowcase({
           </div>
         ))}
 
-        {/* Cream (#F7F5E9) screen-fill veil synced to the zooming title peak */}
+        {/* Cream (#F7F5E9) transition veil */}
         <div
           ref={veilRef}
           aria-hidden="true"
@@ -417,7 +341,7 @@ export function CompanyCapabilitiesShowcase({
           className="pointer-events-none absolute inset-0 z-10 bg-[#F7F5E9]"
         />
 
-        <div className="relative z-20 flex h-full w-full items-center justify-center px-5 text-center sm:px-8">
+        <div className="relative z-20 flex h-full w-full items-center justify-center px-6 text-center sm:px-10">
           {slides.map((slide, idx) => {
             const isActive = idx === activeSlide;
             return (
@@ -425,7 +349,7 @@ export function CompanyCapabilitiesShowcase({
                 key={`slide-${slide.id}`}
                 aria-hidden={!isActive}
                 className={cn(
-                  "absolute inset-0 flex flex-col items-center justify-center px-5 pb-16 pt-20 text-center sm:px-8",
+                  "absolute inset-0 flex flex-col items-center justify-center px-6 pb-16 pt-20 text-center sm:px-10",
                   isActive ? "pointer-events-auto" : "pointer-events-none"
                 )}
               >
@@ -433,8 +357,8 @@ export function CompanyCapabilitiesShowcase({
                   ref={(el) => {
                     titleRefs.current[idx] = el;
                   }}
-                  style={{ opacity: 0 }}
-                  className="pointer-events-none max-w-6xl origin-center select-none font-display text-[clamp(2.75rem,8.5vw,7.5rem)] font-normal leading-[0.96] tracking-[-0.02em] text-[#F7F5E9] drop-shadow-[0_14px_40px_rgba(11,59,46,0.55)] will-change-transform"
+                  style={{ opacity: idx === 0 ? 1 : 0 }}
+                  className="pointer-events-none max-w-4xl origin-center select-none font-display text-[clamp(2.35rem,6.2vw,5.25rem)] font-normal leading-[1.02] tracking-[-0.02em] text-[#F7F5E9] drop-shadow-[0_14px_40px_rgba(11,59,46,0.55)] will-change-transform"
                 >
                   {slide.titleRegular}{" "}
                   <em className="italic text-[#E3B85C]">{slide.titleItalic}</em>
@@ -444,13 +368,13 @@ export function CompanyCapabilitiesShowcase({
                   ref={(el) => {
                     metaRefs.current[idx] = el;
                   }}
-                  style={{ opacity: 0 }}
-                  className="mt-5 flex max-w-2xl flex-col items-center sm:mt-6"
+                  style={{ opacity: idx === 0 ? 1 : 0 }}
+                  className="mt-4 flex max-w-xl flex-col items-center sm:mt-5"
                 >
                   <p className="text-sm font-medium text-[#E3B85C] drop-shadow-[0_2px_10px_rgba(11,59,46,0.85)] sm:text-base">
                     {slide.eyebrow}
                   </p>
-                  <p className="mt-2.5 max-w-xl text-[17px] leading-relaxed text-[#F7F5E9]/92 drop-shadow-[0_2px_12px_rgba(11,59,46,0.75)]">
+                  <p className="mt-2 max-w-lg text-[16px] leading-relaxed text-[#F7F5E9]/92 drop-shadow-[0_2px_12px_rgba(11,59,46,0.75)] sm:text-[17px]">
                     {slide.tagline}
                   </p>
                   <Link
@@ -470,7 +394,7 @@ export function CompanyCapabilitiesShowcase({
         <div className="pointer-events-none absolute inset-x-0 bottom-6 z-30 flex items-end justify-between px-6 sm:bottom-8 sm:px-10">
           <div
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full border border-[#F7F5E9]/25 bg-[#0B3B2E]/65 px-4 py-1.5 text-xs font-medium text-[#F7F5E9]/90 backdrop-blur-xs transition-opacity duration-300",
+              "inline-flex items-center gap-1.5 rounded-full border border-[#F7F5E9]/25 bg-[#0B3B2E]/65 px-4 py-1.5 text-xs font-medium text-[#F7F5E9]/90 backdrop-blur-xs transition-opacity duration-200",
               showScrollHint ? "opacity-100" : "opacity-0"
             )}
           >

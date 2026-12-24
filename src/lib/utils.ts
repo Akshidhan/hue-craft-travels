@@ -12,7 +12,7 @@ export function formatCurrency(amount: number, currency: "USD" | "LKR" = "USD") 
 
 export function buildWhatsAppUrl(message: string) {
   const rawNumber =
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "94770000000";
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "94750189329";
   const cleanNumber = rawNumber.replace(/[^\d]/g, "");
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
 }

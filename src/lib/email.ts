@@ -43,7 +43,7 @@ function getTeamRoutingDesk(enquiryType: string): string {
       return "Hotels & Villas Desk";
     case "tour_inbound":
     case "experience":
-      return "Sri Lanka Inbound Desk";
+      return "Sri Lanka Tours Desk";
     case "tour_domestic":
       return "Domestic Tourism Desk";
     default:
@@ -57,7 +57,7 @@ export async function sendEnquiryNotifications(
   const apiKey = process.env.RESEND_API_KEY;
   const from =
     process.env.NOTIFICATION_FROM_EMAIL ||
-    `${siteConfig.brandName} <no-reply@huecrafttravels.com>`;
+    `${siteConfig.brandName} <no-reply@elsewheretravels.lk>`;
   const teamEmail =
     process.env.NOTIFICATION_TEAM_EMAIL || siteConfig.contact.email;
   const desk = getTeamRoutingDesk(params.enquiryType);

@@ -35,7 +35,10 @@ export default function PrivacyPolicyPage() {
       <p>
         Enquiry and customer records are stored securely with encrypted database
         transport and strict staff-only Row Level Security access controls. We
-        never sell personal data to third-party brokers.
+        keep your enquiry and booking details for up to 3 years after your last
+        trip or enquiry for accounting, repeat-booking support, and legal
+        obligations, unless you ask us to delete them earlier. We never sell
+        personal data to third-party brokers.
       </p>
       <h2>4. Your Rights</h2>
       <p>

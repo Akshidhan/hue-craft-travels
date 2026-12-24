@@ -480,6 +480,26 @@ export function Navbar() {
             className="drawer-enter border-t border-[#C9D6CE] bg-[#F7F5E9] lg:hidden"
           >
             <div className="section-container max-h-[80vh] space-y-5 overflow-y-auto py-6">
+              {/* Primary CTAs right at the top on mobile */}
+              <div className="flex flex-col gap-2.5 sm:flex-row">
+                <Link
+                  href="/customise-trip"
+                  onClick={() => setMobileOpen(false)}
+                  className="btn-main w-full sm:flex-1"
+                >
+                  Plan my trip
+                </Link>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-quiet w-full bg-white sm:flex-1"
+                >
+                  <MessageCircle className="h-4 w-4 text-[#0B3B2E]" aria-hidden="true" />
+                  Chat on WhatsApp
+                </a>
+              </div>
+
               <div>
                 <p className="mb-2 text-sm font-bold text-[#0B3B2E]">
                   Tours &amp; Experiences
@@ -604,7 +624,7 @@ export function Navbar() {
                 <p className="mb-2 text-sm font-bold text-[#0B3B2E]">
                   elsewhere
                 </p>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                   <Link
                     href="/"
                     aria-current={isActive("/") ? "page" : undefined}
@@ -632,19 +652,6 @@ export function Navbar() {
                     About us
                   </Link>
                   <Link
-                    href="/customise-trip"
-                    aria-current={isActive("/customise-trip") ? "page" : undefined}
-                    onClick={() => setMobileOpen(false)}
-                    className={cn(
-                      "rounded-xl border px-3.5 py-3 text-[15px] font-medium",
-                      isActive("/customise-trip")
-                        ? "border-[#0B3B2E] bg-[#DCE6DF] text-[#0B3B2E]"
-                        : "border-[#C9D6CE] bg-white text-[#14231C]"
-                    )}
-                  >
-                    Plan my trip
-                  </Link>
-                  <Link
                     href="/contact"
                     aria-current={isActive("/contact") ? "page" : undefined}
                     onClick={() => setMobileOpen(false)}
@@ -658,25 +665,6 @@ export function Navbar() {
                     Contact
                   </Link>
                 </div>
-              </div>
-
-              <div className="flex flex-col gap-3 pt-2">
-                <Link
-                  href="/customise-trip"
-                  onClick={() => setMobileOpen(false)}
-                  className="btn-main w-full"
-                >
-                  Plan my trip
-                </Link>
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-quiet w-full bg-white"
-                >
-                  <MessageCircle className="h-4 w-4 text-[#0B3B2E]" aria-hidden="true" />
-                  Chat on WhatsApp
-                </a>
               </div>
             </div>
           </div>

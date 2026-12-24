@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Check, Clock, Compass, HeartHandshake, MapPin } from "lucide-react";
 import { QuickEnquiryModal } from "@/components/common/QuickEnquiryModal";
 import { useExperiencesQuery } from "@/hooks/queries/use-catalog";
@@ -25,10 +25,27 @@ const EXPERIENCE_CATEGORIES = [
   "Rural homestays",
 ];
 
-export function ExperiencesClient() {
+interface ExperiencesClientProps {
+  initialExperiences?: Experience[];
+}
+
+export function ExperiencesClient({
+  initialExperiences,
+}: ExperiencesClientProps) {
   const [category, setCategory] = useState("all");
   const [selectedExp, setSelectedExp] = useState<Experience | null>(null);
-  const { data: experiences = [] } = useExperiencesQuery({ category });
+  const { data: allExperiences = [] } = useExperiencesQuery(
+    undefined,
+    initialExperiences
+  );
+
+  const experiences = useMemo(() => {
+    if (category === "all") return allExperiences;
+    const needle = category.toLowerCase();
+    return allExperiences.filter(
+      (exp) => exp.category.toLowerCase() === needle
+    );
+  }, [allExperiences, category]);
 
   return (
     <div className="section-container py-14">

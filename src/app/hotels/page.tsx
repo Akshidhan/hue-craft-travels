@@ -12,7 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Book luxury hotels, boutique stays, private villas, resorts, guest houses, and homestays across Sri Lanka and worldwide with elsewhere Travels & Tours.",
   path: "/hotels",
-  image: "/images/intl-dubai-maldives.jpg",
+  image: "/images/real/sri-lanka-hotel.jpg",
   imageAlt: "Luxury resorts, boutique villas and hotels across Sri Lanka and worldwide",
 });
 
@@ -23,7 +23,7 @@ export default function HotelsPage() {
         <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#F7F5E9]">
           <div data-hero-bg className="absolute inset-0">
             <Image
-              src="/images/intl-dubai-maldives.jpg"
+              src="/images/real/sri-lanka-hotel.jpg"
               alt=""
               fill
               preload

@@ -20,9 +20,10 @@ export default function CancellationPolicyPage() {
       </p>
       <h2>1. Tour Packages &amp; Hotel Bookings</h2>
       <ul>
-        <li>30+ days before arrival: Full refund less non-refundable deposits, bank charges, and already-issued permits/train tickets.</li>
-        <li>15–29 days before arrival: Subject to 50% cancellation fee or partner hotel actuals (whichever applies).</li>
-        <li>Under 14 days / No-show: Non-refundable unless supplier waivers are obtained on compassionate grounds.</li>
+        <li>Booking deposit: A 30% non-refundable deposit confirms your hotels, transport, and itinerary allocation. The remaining balance is due 30 days before arrival.</li>
+        <li>30+ days before arrival: Full refund of any balance paid above the 30% non-refundable deposit, less bank charges and already-issued permits or train tickets.</li>
+        <li>15–29 days before arrival: 50% cancellation fee, or the actual non-refundable partner hotel cost if higher.</li>
+        <li>14 days or less / No-show: Non-refundable unless supplier waivers are obtained on compassionate grounds.</li>
       </ul>
       <h2>2. Flight Tickets</h2>
       <p>

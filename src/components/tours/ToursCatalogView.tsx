@@ -1,18 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ArrowRight, Compass, Sparkles } from "lucide-react";
 import { TourCard } from "@/components/tours/TourCard";
 import { QuickEnquiryModal } from "@/components/common/QuickEnquiryModal";
 import { useToursQuery } from "@/hooks/queries/use-catalog";
 import { cn } from "@/lib/utils";
-import type { EnquiryType, TourType } from "@/types/domain";
+import type { EnquiryType, TourPackage, TourType } from "@/types/domain";
+
+export interface TourFilterGroup {
+  label: string;
+  categories: readonly string[];
+}
 
 interface ToursCatalogViewProps {
   tourType: TourType;
   filterMode: "destination" | "category";
-  filterOptions: readonly string[];
+  filterOptions?: readonly string[];
+  filterGroups?: readonly TourFilterGroup[];
+  initialTours?: TourPackage[];
   enquiryType: EnquiryType;
   defaultCurrency?: "USD" | "LKR";
   showPrivateGroupToggle?: boolean;
@@ -23,7 +30,9 @@ interface ToursCatalogViewProps {
 export function ToursCatalogView({
   tourType,
   filterMode,
-  filterOptions,
+  filterOptions = [],
+  filterGroups,
+  initialTours,
   enquiryType,
   defaultCurrency = "USD",
   showPrivateGroupToggle = false,
@@ -36,11 +45,47 @@ export function ToursCatalogView({
   );
   const [modalOpen, setModalOpen] = useState(false);
 
-  const { data: tours = [], isLoading } = useToursQuery({
-    tourType,
-    destination: filterMode === "destination" ? selected : undefined,
-    category: filterMode === "category" ? selected : undefined,
-  });
+  // Always load the full tourType catalog with instant SSR initialData so pages
+  // never flash empty skeleton boxes on first load or when switching filters.
+  const { data: allTours = [], isLoading } = useToursQuery(
+    { tourType },
+    initialTours
+  );
+
+  const buttonLabels = useMemo(() => {
+    if (filterGroups && filterGroups.length > 0) {
+      return filterGroups.map((g) => g.label);
+    }
+    return [...filterOptions];
+  }, [filterGroups, filterOptions]);
+
+  const tours = useMemo(() => {
+    if (selected === "all") return allTours;
+
+    if (filterMode === "destination") {
+      const needle = selected.toLowerCase();
+      return allTours.filter((t) =>
+        t.destination.toLowerCase().includes(needle)
+      );
+    }
+
+    if (filterGroups && filterGroups.length > 0) {
+      const matchedGroup = filterGroups.find((g) => g.label === selected);
+      if (matchedGroup) {
+        const allowed = new Set(
+          matchedGroup.categories.map((c) => c.toLowerCase())
+        );
+        return allTours.filter((t) =>
+          t.categories.some((c) => allowed.has(c.toLowerCase()))
+        );
+      }
+    }
+
+    const needle = selected.toLowerCase();
+    return allTours.filter((t) =>
+      t.categories.some((c) => c.toLowerCase() === needle)
+    );
+  }, [allTours, filterGroups, filterMode, selected]);
 
   return (
     <div className="section-container py-14">
@@ -48,7 +93,7 @@ export function ToursCatalogView({
         <div className="mb-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#C9D6CE] bg-white p-6 sm:flex-row sm:items-center">
           <div>
             <p className="text-[14px] font-medium text-[#0B3B2E]">
-              Local Sri Lanka options · Switch USD / LKR anytime above
+              Fixed Sri Lankan Rupee (LKR) prices for local tours
             </p>
             <p className="mt-1 text-[16px] font-semibold text-[#0B3B2E]">
               Enquire for either a private family or corporate tour, or a
@@ -98,9 +143,9 @@ export function ToursCatalogView({
               : "border border-[#C9D6CE] bg-white text-[#14231C] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
           )}
         >
-          All {filterMode === "destination" ? "destinations" : "categories"}
+          All {filterMode === "destination" ? "destinations" : "tours"}
         </button>
-        {filterOptions.map((option) => (
+        {buttonLabels.map((option) => (
           <button
             key={option}
             type="button"
@@ -118,7 +163,7 @@ export function ToursCatalogView({
       </div>
 
       {/* Results Grid */}
-      {isLoading ? (
+      {isLoading && allTours.length === 0 ? (
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((n) => (
             <div

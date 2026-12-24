@@ -81,7 +81,7 @@ export function ToursShowcaseSections({
                 Local breaks across the <em className="italic">island</em>
               </>
             }
-            subtitle="Curated stays for families, couples, senior travellers, and office groups — view rates in USD or LKR."
+            subtitle="Curated stays for families, couples, senior travellers, and office groups — priced in fixed Sri Lankan Rupees (LKR)."
             actionHref="/domestic-tours"
             actionLabel="All local tours"
           />
