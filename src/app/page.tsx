@@ -10,7 +10,10 @@ import { ToursShowcaseSections } from "@/components/home/ToursShowcaseSections";
 import { VehicleRentalPreview } from "@/components/home/VehicleRentalPreview";
 import { FeaturedDestinationsGrid } from "@/components/home/FeaturedDestinationsGrid";
 import { UniqueExperiencesSection } from "@/components/home/UniqueExperiencesSection";
-import { TrustAndClosingSections } from "@/components/home/TrustAndClosingSections";
+import {
+  ClosingCtaBand,
+  TrustAndClosingSections,
+} from "@/components/home/TrustAndClosingSections";
 import { FaqPageJsonLd } from "@/components/seo/JsonLd";
 import { getQueryClient } from "@/lib/get-query-client";
 import { queryKeys } from "@/lib/query-keys";
@@ -79,7 +82,7 @@ export default async function HomePage() {
   );
 
   return (
-    <SiteShell>
+    <SiteShell closingBanner={<ClosingCtaBand />}>
       <FaqPageJsonLd faqs={faqs} />
       <HydrationBoundary state={dehydrate(queryClient)}>
         <HeroSection />

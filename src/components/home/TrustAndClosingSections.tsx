@@ -161,25 +161,38 @@ export function TrustAndClosingSections({
           )}
         </div>
       </section>
-
-      {/* Signature Closing CTA Band — Forest green #0B3B2E */}
-      <section className="bg-[#0B3B2E] py-20 text-[#F7F5E9] lg:py-24">
-        <div className="section-container">
-          <ScrollReveal className="flex flex-col items-center text-center">
-            <h2 className="font-display text-[44px] font-normal leading-[1.04] tracking-[-0.015em] text-[#F7F5E9] sm:text-[64px] lg:text-[76px]">
-              So, <em className="italic text-[#E3B85C]">where else?</em>
-            </h2>
-            <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-[#F7F5E9]/85 sm:text-[19px]">
-              Tell us your idea and we will plan the rest.
-            </p>
-            <div className="mt-8">
-              <Link href="/customise-trip" className="btn-special">
-                Plan my trip
-              </Link>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
     </>
+  );
+}
+
+/**
+ * Compact closing CTA band designed to sit directly inside SiteShell's shared
+ * twilight Ceylon tea hills backdrop, flowing seamlessly into the Footer below.
+ */
+export function ClosingCtaBand() {
+  return (
+    <section
+      aria-label="Start planning your trip"
+      className="py-14 text-[#F7F5E9] sm:py-16 lg:py-20"
+    >
+      <div className="section-container">
+        <ScrollReveal className="flex flex-col items-center text-center">
+          <h2 className="font-display text-[40px] font-normal leading-[1.04] tracking-[-0.015em] text-[#F7F5E9] drop-shadow-[0_6px_22px_rgba(11,59,46,0.65)] sm:text-[56px] lg:text-[68px]">
+            So, <em className="italic text-[#E3B85C]">where else?</em>
+          </h2>
+          <p className="mt-3 max-w-xl text-[17px] leading-relaxed text-[#F7F5E9]/92 drop-shadow-[0_2px_10px_rgba(11,59,46,0.75)] sm:text-[18px]">
+            Tell us your idea and we will plan the rest.
+          </p>
+          <div className="mt-7">
+            <Link
+              href="/customise-trip"
+              className="btn-special shadow-xl shadow-[#0B3B2E]/45"
+            >
+              Plan my trip
+            </Link>
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
   );
 }

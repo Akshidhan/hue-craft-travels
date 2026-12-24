@@ -12,14 +12,33 @@ import { CookiePreferencesButton } from "@/components/common/CookieBanner";
 import { siteConfig } from "@/i18n/en";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
-export function Footer() {
+interface FooterProps {
+  transparent?: boolean;
+  hasSeamlessTop?: boolean;
+}
+
+export function Footer({
+  transparent = false,
+  hasSeamlessTop = false,
+}: FooterProps = {}) {
   const year = new Date().getFullYear();
   const whatsappHref = buildWhatsAppUrl(
     `Hello ${siteConfig.brandName}, I have a travel enquiry.`
   );
 
   return (
-    <footer className="border-t border-[#F7F5E9]/15 bg-[#0B3B2E] text-[#F7F5E9]">
+    <footer
+      className={
+        transparent
+          ? "relative z-10 bg-transparent text-[#F7F5E9]"
+          : "border-t border-[#F7F5E9]/15 bg-[#0B3B2E] text-[#F7F5E9]"
+      }
+    >
+      {hasSeamlessTop && (
+        <div className="section-container">
+          <div className="border-t border-[#F7F5E9]/20" />
+        </div>
+      )}
       <div className="section-container py-16">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
@@ -181,7 +200,7 @@ export function Footer() {
         </div>
 
         {/* Legal Notice + Compliance Strip */}
-        <div className="mt-12 rounded-2xl border border-[#F7F5E9]/15 bg-[#072B21] p-4 text-[13px] leading-relaxed text-[#F7F5E9]/80">
+        <div className="mt-12 rounded-2xl border border-[#F7F5E9]/15 bg-[#072B21]/75 p-4 text-[13px] leading-relaxed text-[#F7F5E9]/85 backdrop-blur-xs">
           <div className="flex items-start gap-2.5">
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#E3B85C]" aria-hidden="true" />
             <p>{siteConfig.legal.visaDisclaimer}</p>
