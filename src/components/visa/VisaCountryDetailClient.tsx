@@ -72,12 +72,12 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
     <>
       {/* Hero */}
       <HeroChoreography>
-        <section className="bg-[#0B3B2E] py-16 text-[#F7F5E9]">
+        <section className="bg-forest py-16 text-cream">
           <div className="section-container">
             <Link
               data-hero-support
               href="/visa-services"
-              className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-medium text-[#E3B85C] transition-colors hover:underline"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-sun-gold transition-colors hover:underline"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               All 22 visa countries
@@ -86,23 +86,23 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
             <div className="mt-5 flex flex-wrap items-center gap-4">
               <span
                 data-hero-support
-                className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-[#E3B85C]/40 bg-[#072B21] text-lg font-bold tracking-wider text-[#E3B85C]"
+                className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-sun-gold/40 bg-forest-deep text-lg font-bold tracking-wider text-sun-gold"
               >
                 {country.flag_code}
               </span>
               <div>
                 <p
                   data-hero-support
-                  className="text-[14px] font-medium text-[#E3B85C]"
+                  className="text-sm font-medium text-sun-gold"
                 >
                   {country.region} visa guide
                 </p>
                 <h1
                   data-hero-lead
-                  className="font-display text-[44px] font-normal leading-[1.05] sm:text-[60px]"
+                  className="font-display text-display-sm font-normal leading-display sm:text-6xl"
                 >
                   {country.country_name}{" "}
-                  <em className="italic text-[#E3B85C]">visa help</em>
+                  <em className="italic text-sun-gold">visa help</em>
                 </h1>
               </div>
             </div>
@@ -115,12 +115,12 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                 href={safeExternalHref(country.official_website_url, "/visa-services")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-special !px-6 !py-3 text-[15px]"
+                className="btn-special !px-6 !py-3 text-body-sm"
               >
                 Official immigration website
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
-              <span className="text-[14px] text-[#F7F5E9]/75">
+              <span className="text-sm text-cream/75">
                 Source: Official embassy / immigration portal · Last checked: 24 December 2026
               </span>
             </div>
@@ -130,10 +130,10 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
 
       <div className="section-container py-14">
         {/* Mandatory Legal Compliance Banner */}
-        <div className="mb-10 flex items-start gap-3.5 rounded-2xl border border-[#C9D6CE] bg-[#DCE6DF]/70 p-5">
-          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#0B3B2E]" />
-          <p className="text-[14px] leading-relaxed text-[#14231C]/85">
-            <strong className="text-[#0B3B2E]">Please note:</strong>{" "}
+        <div className="mb-10 flex items-start gap-3.5 rounded-2xl border border-sage-border bg-sage/70 p-5">
+          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-forest" />
+          <p className="text-sm leading-relaxed text-ink/85">
+            <strong className="text-forest">Please note:</strong>{" "}
             {siteConfig.legal.visaDisclaimer}
           </p>
         </div>
@@ -141,18 +141,18 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Left 7 cols */}
           <div className="space-y-8 lg:col-span-7">
-            <section className="rounded-2xl border border-[#C9D6CE] bg-white p-6">
-              <h2 className="font-display text-[32px] font-normal text-[#0B3B2E]">
+            <section className="rounded-2xl border border-sage-border bg-white p-6">
+              <h2 className="font-display text-heading-sm font-normal text-forest">
                 General visa information
               </h2>
-              <p className="mt-3 text-[16px] leading-relaxed text-[#14231C]/85">
+              <p className="mt-3 text-base leading-relaxed text-ink/85">
                 {country.overview}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {country.supported_categories.map((cat) => (
                   <span
                     key={cat}
-                    className="rounded-full bg-[#DCE6DF] px-3.5 py-1 text-[13px] font-medium text-[#0B3B2E]"
+                    className="rounded-full bg-sage px-3.5 py-1 text-caption font-medium text-forest"
                   >
                     {cat}
                   </span>
@@ -161,50 +161,50 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
             </section>
 
             <StaggerGrid className="grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-[#C9D6CE] bg-white p-5">
-                <Landmark className="h-5 w-5 text-[#0B3B2E]" aria-hidden="true" />
-                <h3 className="mt-2.5 font-sans text-[16px] font-bold text-[#0B3B2E]">
+              <div className="rounded-2xl border border-sage-border bg-white p-5">
+                <Landmark className="h-5 w-5 text-forest" aria-hidden="true" />
+                <h3 className="mt-2.5 font-sans text-base font-bold text-forest">
                   Published gov. fees
                 </h3>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-[#14231C]/80">
+                <p className="mt-1.5 text-sm leading-relaxed text-ink/80">
                   {country.government_fees_info}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#C9D6CE] bg-white p-5">
-                <CalendarClock className="h-5 w-5 text-[#0B3B2E]" aria-hidden="true" />
-                <h3 className="mt-2.5 font-sans text-[16px] font-bold text-[#0B3B2E]">
+              <div className="rounded-2xl border border-sage-border bg-white p-5">
+                <CalendarClock className="h-5 w-5 text-forest" aria-hidden="true" />
+                <h3 className="mt-2.5 font-sans text-base font-bold text-forest">
                   Appointment info
                 </h3>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-[#14231C]/80">
+                <p className="mt-1.5 text-sm leading-relaxed text-ink/80">
                   {country.appointment_info}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#C9D6CE] bg-white p-5">
-                <Clock className="h-5 w-5 text-[#0B3B2E]" aria-hidden="true" />
-                <h3 className="mt-2.5 font-sans text-[16px] font-bold text-[#0B3B2E]">
+              <div className="rounded-2xl border border-sage-border bg-white p-5">
+                <Clock className="h-5 w-5 text-forest" aria-hidden="true" />
+                <h3 className="mt-2.5 font-sans text-base font-bold text-forest">
                   Processing time
                 </h3>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-[#14231C]/80">
+                <p className="mt-1.5 text-sm leading-relaxed text-ink/80">
                   {country.processing_time_info}
                 </p>
               </div>
             </StaggerGrid>
 
-            <section className="rounded-2xl border border-[#C9D6CE] bg-white p-6">
-              <h2 className="font-display text-[32px] font-normal text-[#0B3B2E]">
+            <section className="rounded-2xl border border-sage-border bg-white p-6">
+              <h2 className="font-display text-heading-sm font-normal text-forest">
                 Application process
               </h2>
               <ol className="mt-5 space-y-4">
                 {country.application_process.map((step) => (
                   <li key={step.step} className="flex items-start gap-4">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0B3B2E] text-xs font-bold text-[#E3B85C]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest text-xs font-bold text-sun-gold">
                       {step.step}
                     </span>
                     <div>
-                      <h3 className="font-sans text-[17px] font-bold text-[#0B3B2E]">
+                      <h3 className="font-sans text-body font-bold text-forest">
                         {step.title}
                       </h3>
-                      <p className="mt-1 text-[14px] leading-relaxed text-[#14231C]/80">
+                      <p className="mt-1 text-sm leading-relaxed text-ink/80">
                         {step.description}
                       </p>
                     </div>
@@ -213,17 +213,17 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
               </ol>
             </section>
 
-            <section className="rounded-2xl border border-[#C9D6CE] bg-white p-6">
+            <section className="rounded-2xl border border-sage-border bg-white p-6">
               <div className="flex items-center justify-between gap-4">
-                <h2 className="font-display text-[32px] font-normal text-[#0B3B2E]">
+                <h2 className="font-display text-heading-sm font-normal text-forest">
                   Document checklist
                 </h2>
-                <span className="rounded-full bg-[#DCE6DF] px-3.5 py-1 text-[13px] font-semibold text-[#0B3B2E]">
+                <span className="rounded-full bg-sage px-3.5 py-1 text-caption font-semibold text-forest">
                   {Object.values(checkedDocs).filter(Boolean).length} /{" "}
                   {country.document_checklist.length} ready
                 </span>
               </div>
-              <p className="mt-1 text-[14px] text-[#14231C]/75">
+              <p className="mt-1 text-sm text-ink/75">
                 Tick off items as you prepare your file for our document check.
               </p>
               <ul className="mt-4 space-y-2.5">
@@ -234,18 +234,18 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                       <button
                         type="button"
                         onClick={() => toggleDoc(idx)}
-                        className="flex w-full items-start gap-3 rounded-xl border border-[#DCE6DF] bg-[#F7F5E9]/70 p-3.5 text-left text-[14px] transition-colors hover:border-[#0B3B2E]"
+                        className="flex w-full items-start gap-3 rounded-xl border border-sage bg-cream/70 p-3.5 text-left text-sm transition-colors hover:border-forest"
                       >
                         {done ? (
-                          <CheckSquare className="mt-0.5 h-4 w-4 shrink-0 text-[#0B3B2E]" />
+                          <CheckSquare className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
                         ) : (
-                          <Square className="mt-0.5 h-4 w-4 shrink-0 text-[#14231C]/60" />
+                          <Square className="mt-0.5 h-4 w-4 shrink-0 text-ink/60" />
                         )}
                         <span
                           className={
                             done
-                              ? "text-[#14231C]/55 line-through"
-                              : "text-[#14231C]"
+                              ? "text-ink/55 line-through"
+                              : "text-ink"
                           }
                         >
                           {doc}
@@ -258,20 +258,20 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
             </section>
 
             {country.faqs.length > 0 && (
-              <section className="rounded-2xl border border-[#C9D6CE] bg-white p-6">
-                <h2 className="font-display text-[32px] font-normal text-[#0B3B2E]">
+              <section className="rounded-2xl border border-sage-border bg-white p-6">
+                <h2 className="font-display text-heading-sm font-normal text-forest">
                   Good questions — {country.country_name}
                 </h2>
                 <div className="mt-4 space-y-4">
                   {country.faqs.map((faq) => (
                     <div
                       key={faq.question}
-                      className="rounded-xl bg-[#F7F5E9] p-4"
+                      className="rounded-xl bg-cream p-4"
                     >
-                      <h3 className="font-sans text-[16px] font-bold text-[#0B3B2E]">
+                      <h3 className="font-sans text-base font-bold text-forest">
                         {faq.question}
                       </h3>
-                      <p className="mt-1.5 text-[14px] leading-relaxed text-[#14231C]/80">
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink/80">
                         {faq.answer}
                       </p>
                     </div>
@@ -283,17 +283,17 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
 
           {/* Right 5 cols: Dedicated Visa Enquiry Form */}
           <aside className="lg:col-span-5">
-            <div className="sticky top-28 rounded-3xl border border-[#C9D6CE] bg-white p-6 shadow-lg sm:p-8">
+            <div className="sticky top-28 rounded-3xl border border-sage-border bg-white p-6 shadow-lg sm:p-8">
               {mutation.isSuccess ? (
                 <SettleIn scale={0.97} className="py-8 text-center">
-                  <CheckCircle2 className="mx-auto h-12 w-12 text-[#0B3B2E]" aria-hidden="true" />
-                  <p className="mt-3 text-[14px] font-medium text-[#0B3B2E]">
+                  <CheckCircle2 className="mx-auto h-12 w-12 text-forest" aria-hidden="true" />
+                  <p className="mt-3 text-sm font-medium text-forest">
                     Visa enquiry registered
                   </p>
-                  <h2 className="mt-1 font-display text-[36px] font-normal text-[#0B3B2E]">
+                  <h2 className="mt-1 font-display text-4xl font-normal text-forest">
                     {mutation.data.bookingRef}
                   </h2>
-                  <p className="mt-2 text-[14px] leading-relaxed text-[#14231C]/80">
+                  <p className="mt-2 text-sm leading-relaxed text-ink/80">
                     {mutation.data.message}
                   </p>
                   <a
@@ -304,19 +304,19 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                     rel="noopener noreferrer"
                     className="btn-main mt-6"
                   >
-                    <MessageCircle className="h-4 w-4 text-[#E3B85C]" aria-hidden="true" />
+                    <MessageCircle className="h-4 w-4 text-sun-gold" aria-hidden="true" />
                     Message visa desk on WhatsApp
                   </a>
                 </SettleIn>
               ) : (
                 <>
-                  <p className="text-[14px] font-medium text-[#0B3B2E]">
+                  <p className="text-sm font-medium text-forest">
                     Visa assistance form
                   </p>
-                  <h2 className="mt-1 font-display text-[32px] font-normal leading-tight text-[#0B3B2E]">
+                  <h2 className="mt-1 font-display text-heading-sm font-normal leading-tight text-forest">
                     Enquire for {country.country_name} visa
                   </h2>
-                  <p className="mt-1.5 text-[14px] text-[#14231C]/75">
+                  <p className="mt-1.5 text-sm text-ink/75">
                     Speak with our visa guidance team for document checks and
                     application preparation.
                   </p>
@@ -333,13 +333,13 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                     />
 
                     <div>
-                      <label className="block text-[14px] font-semibold text-[#14231C]">
+                      <label className="block text-sm font-semibold text-ink">
                         Visa Category *
                       </label>
                       <select
                         value={visaCategory}
                         onChange={(e) => setVisaCategory(e.target.value)}
-                        className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                        className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                       >
                         {country.supported_categories.map((cat) => (
                           <option key={cat} value={cat}>
@@ -350,7 +350,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                     </div>
 
                     <div>
-                      <label className="block text-[14px] font-semibold text-[#14231C]">
+                      <label className="block text-sm font-semibold text-ink">
                         Full Name *
                       </label>
                       <input
@@ -358,13 +358,13 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="As per passport"
-                        className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                        className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                       />
                     </div>
 
                     <div className="grid gap-3 sm:grid-cols-2">
                       <div>
-                        <label className="block text-[14px] font-semibold text-[#14231C]">
+                        <label className="block text-sm font-semibold text-ink">
                           Email *
                         </label>
                         <input
@@ -373,11 +373,11 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="you@example.com"
-                          className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                          className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                         />
                       </div>
                       <div>
-                        <label className="block text-[14px] font-semibold text-[#14231C]">
+                        <label className="block text-sm font-semibold text-ink">
                           Phone / WhatsApp *
                         </label>
                         <input
@@ -385,25 +385,25 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="+94 77 123 4567"
-                          className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                          className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-[14px] font-semibold text-[#14231C]">
+                      <label className="block text-sm font-semibold text-ink">
                         Intended Travel Date
                       </label>
                       <input
                         type="date"
                         value={travelDate}
                         onChange={(e) => setTravelDate(e.target.value)}
-                        className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                        className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[14px] font-semibold text-[#14231C]">
+                      <label className="block text-sm font-semibold text-ink">
                         Additional Context
                       </label>
                       <textarea
@@ -411,7 +411,7 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         placeholder="Number of applicants, prior travel history, or questions..."
-                        className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                        className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                       />
                     </div>
 
@@ -426,13 +426,13 @@ export function VisaCountryDetailClient({ country }: { country: VisaCountry }) {
                       disabled={mutation.isPending}
                       className="btn-main w-full disabled:opacity-60"
                     >
-                      <Send className="h-4 w-4 text-[#E3B85C]" />
+                      <Send className="h-4 w-4 text-sun-gold" />
                       {mutation.isPending
                         ? "Submitting..."
                         : "Submit visa enquiry"}
                     </button>
 
-                    <p className="text-[12px] leading-relaxed text-[#14231C]/70">
+                    <p className="text-xs leading-relaxed text-ink/70">
                       By submitting, you acknowledge that visa approval is
                       solely decided by {country.country_name}&apos;s
                       immigration authorities.

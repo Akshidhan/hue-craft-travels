@@ -34,7 +34,7 @@ export function DeskMetricsStrip({
   return (
     <section
       aria-label="elsewhere travel services overview"
-      className="border-y border-[#C9D6CE] bg-[#DCE6DF] py-12 sm:py-14"
+      className="border-y border-sage-border bg-sage py-12 sm:py-14"
     >
       <div className="section-container">
         <StaggerGrid className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -42,12 +42,12 @@ export function DeskMetricsStrip({
             <Link
               key={pillar.title}
               href={pillar.href}
-              className="hover-card-subtle group rounded-2xl border border-[#0B3B2E]/10 bg-[#F7F5E9]/70 p-6 transition-colors hover:border-[#0B3B2E]/35 hover:bg-white"
+              className="hover-card-subtle group rounded-2xl border border-forest/10 bg-cream/70 p-6 transition-colors hover:border-forest/35 hover:bg-white"
             >
-              <h2 className="font-sans text-[22px] font-bold leading-snug text-[#0B3B2E]">
+              <h2 className="font-sans text-card font-bold leading-snug text-forest">
                 {pillar.title}
               </h2>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-[#14231C]/80">
+              <p className="mt-1.5 text-body-sm leading-relaxed text-ink/80">
                 {pillar.description}
               </p>
             </Link>

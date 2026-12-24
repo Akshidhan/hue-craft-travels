@@ -90,25 +90,25 @@ export function ToursCatalogView({
   return (
     <div className="section-container py-14">
       {showPrivateGroupToggle && (
-        <div className="mb-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#C9D6CE] bg-white p-6 sm:flex-row sm:items-center">
+        <div className="mb-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-sage-border bg-white p-6 sm:flex-row sm:items-center">
           <div>
-            <p className="text-[14px] font-medium text-[#0B3B2E]">
+            <p className="text-sm font-medium text-forest">
               Fixed Sri Lankan Rupee (LKR) prices for local tours
             </p>
-            <p className="mt-1 text-[16px] font-semibold text-[#0B3B2E]">
+            <p className="mt-1 text-base font-semibold text-forest">
               Enquire for either a private family or corporate tour, or a
               scheduled group departure.
             </p>
           </div>
-          <div className="inline-flex shrink-0 rounded-full border border-[#C9D6CE] bg-[#DCE6DF] p-1">
+          <div className="inline-flex shrink-0 rounded-full border border-sage-border bg-sage p-1">
             <button
               type="button"
               onClick={() => setDepartureStyle("private")}
               className={cn(
-                "press-feedback min-h-10 rounded-full px-4 py-2 text-[14px] font-semibold",
+                "press-feedback min-h-10 rounded-full px-4 py-2 text-sm font-semibold",
                 departureStyle === "private"
-                  ? "bg-[#0B3B2E] text-[#F7F5E9]"
-                  : "text-[#14231C]/80"
+                  ? "bg-forest text-cream"
+                  : "text-ink/80"
               )}
             >
               Private tour
@@ -117,10 +117,10 @@ export function ToursCatalogView({
               type="button"
               onClick={() => setDepartureStyle("group")}
               className={cn(
-                "press-feedback min-h-10 rounded-full px-4 py-2 text-[14px] font-semibold",
+                "press-feedback min-h-10 rounded-full px-4 py-2 text-sm font-semibold",
                 departureStyle === "group"
-                  ? "bg-[#0B3B2E] text-[#F7F5E9]"
-                  : "text-[#14231C]/80"
+                  ? "bg-forest text-cream"
+                  : "text-ink/80"
               )}
             >
               Group departure
@@ -137,10 +137,10 @@ export function ToursCatalogView({
           type="button"
           onClick={() => setSelected("all")}
           className={cn(
-            "press-feedback min-h-11 rounded-full px-5 py-2.5 text-[14px] font-medium",
+            "press-feedback min-h-11 rounded-full px-5 py-2.5 text-sm font-medium",
             selected === "all"
-              ? "bg-[#0B3B2E] text-[#F7F5E9]"
-              : "border border-[#C9D6CE] bg-white text-[#14231C] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
+              ? "bg-forest text-cream"
+              : "border border-sage-border bg-white text-ink hover:border-forest hover:text-forest"
           )}
         >
           All {filterMode === "destination" ? "destinations" : "tours"}
@@ -151,10 +151,10 @@ export function ToursCatalogView({
             type="button"
             onClick={() => setSelected(option)}
             className={cn(
-              "press-feedback min-h-11 rounded-full px-5 py-2.5 text-[14px] font-medium",
+              "press-feedback min-h-11 rounded-full px-5 py-2.5 text-sm font-medium",
               selected === option
-                ? "bg-[#0B3B2E] text-[#F7F5E9]"
-                : "border border-[#C9D6CE] bg-white text-[#14231C] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
+                ? "bg-forest text-cream"
+                : "border border-sage-border bg-white text-ink hover:border-forest hover:text-forest"
             )}
           >
             {option}
@@ -168,16 +168,16 @@ export function ToursCatalogView({
           {[1, 2, 3].map((n) => (
             <div
               key={n}
-              className="h-96 animate-pulse rounded-2xl bg-[#DCE6DF]"
+              className="h-96 animate-pulse rounded-2xl bg-sage"
             />
           ))}
         </div>
       ) : tours.length === 0 ? (
-        <div className="mt-10 rounded-3xl border border-[#C9D6CE] bg-white p-10 text-center">
-          <p className="font-display text-[32px] font-normal text-[#0B3B2E]">
+        <div className="mt-10 rounded-3xl border border-sage-border bg-white p-10 text-center">
+          <p className="font-display text-heading-sm font-normal text-forest">
             Bespoke packages available for &ldquo;{selected}&rdquo;
           </p>
-          <p className="mx-auto mt-2 max-w-lg text-[16px] text-[#14231C]/80">
+          <p className="mx-auto mt-2 max-w-lg text-base text-ink/80">
             Our Colombo specialists tailor routes on demand for this category.
             Send a quick request or use our trip planner for a clear quotation.
           </p>
@@ -207,17 +207,17 @@ export function ToursCatalogView({
       )}
 
       {/* Custom Package Banner */}
-      <div className="mt-16 rounded-3xl bg-[#0B3B2E] p-8 text-[#F7F5E9] sm:p-12">
+      <div className="mt-16 rounded-3xl bg-forest p-8 text-cream sm:p-12">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#E3B85C]">
+            <p className="inline-flex items-center gap-1.5 text-sm font-medium text-sun-gold">
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               Tailor-made options
             </p>
-            <h2 className="mt-2 font-display text-[34px] font-normal leading-[1.1] sm:text-[42px]">
+            <h2 className="mt-2 font-display text-heading font-normal leading-sub sm:text-display-xs">
               {customCtaTitle}
             </h2>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#F7F5E9]/85">
+            <p className="mt-3 text-base leading-relaxed text-cream/85">
               {customCtaSubtitle}
             </p>
           </div>
@@ -231,7 +231,7 @@ export function ToursCatalogView({
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
             <Link href="/customise-trip" className="btn-quiet-dark">
-              <Compass className="h-4 w-4 text-[#E3B85C]" aria-hidden="true" />
+              <Compass className="h-4 w-4 text-sun-gold" aria-hidden="true" />
               Plan my trip
             </Link>
           </div>

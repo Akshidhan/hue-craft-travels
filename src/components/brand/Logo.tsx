@@ -40,7 +40,7 @@ export function Logo({
       height={54}
       decoding="async"
       className={cn(
-        "block h-11 w-auto shrink-0 select-none sm:h-[52px]",
+        "block h-11 w-auto shrink-0 select-none sm:h-13",
         className
       )}
     />

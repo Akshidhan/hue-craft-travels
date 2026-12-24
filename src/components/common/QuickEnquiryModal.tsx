@@ -90,28 +90,28 @@ export function QuickEnquiryModal({
         if (e.target === e.currentTarget) handleResetAndClose();
       }}
     >
-      <div className="modal-panel-enter relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[#C9D6CE] bg-[#F7F5E9] p-6 shadow-2xl sm:p-8">
+      <div className="modal-panel-enter relative max-h-modal w-full max-w-lg overflow-y-auto rounded-3xl border border-sage-border bg-cream p-6 shadow-2xl sm:p-8">
         <button
           type="button"
           onClick={handleResetAndClose}
           aria-label="Close enquiry dialog"
-          className="press-feedback absolute right-5 top-5 inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-[#C9D6CE] bg-white p-2 text-[#14231C] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
+          className="press-feedback absolute right-5 top-5 inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-sage-border bg-white p-2 text-ink hover:border-forest hover:text-forest"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
         {mutation.isSuccess ? (
           <SettleIn scale={0.97} className="py-6 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#DCE6DF] text-[#0B3B2E]">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sage text-forest">
               <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
             </div>
-            <p className="mt-4 text-[14px] font-medium text-[#0B3B2E]">
+            <p className="mt-4 text-sm font-medium text-forest">
               Enquiry registered
             </p>
-            <h3 className="tabular-nums mt-1 font-sans text-[28px] font-bold text-[#0B3B2E]">
+            <h3 className="tabular-nums mt-1 font-sans text-stat font-bold text-forest">
               Ref: {mutation.data.bookingRef}
             </h3>
-            <p className="mt-3 text-[15px] text-[#14231C]/80">
+            <p className="mt-3 text-body-sm text-ink/80">
               {mutation.data.message}
             </p>
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
@@ -123,7 +123,7 @@ export function QuickEnquiryModal({
                 rel="noopener noreferrer"
                 className="btn-main"
               >
-                <MessageCircle className="h-4 w-4 text-[#E3B85C]" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4 text-sun-gold" aria-hidden="true" />
                 Continue on WhatsApp
               </a>
               <button
@@ -137,13 +137,13 @@ export function QuickEnquiryModal({
           </SettleIn>
         ) : (
           <>
-            <p className="text-[14px] font-medium text-[#0B3B2E]">
+            <p className="text-sm font-medium text-forest">
               Direct travel desk enquiry
             </p>
-            <h3 className="mt-1 pr-10 font-sans text-[22px] font-bold leading-snug text-[#0B3B2E]">
+            <h3 className="mt-1 pr-10 font-sans text-card font-bold leading-snug text-forest">
               {subjectTitle}
             </h3>
-            <p className="mt-1.5 text-[14px] text-[#14231C]/75">
+            <p className="mt-1.5 text-sm text-ink/75">
               Tell us your dates and group size to receive a day-by-day route
               and clear price.
             </p>
@@ -162,7 +162,7 @@ export function QuickEnquiryModal({
               <div>
                 <label
                   htmlFor="qem-full-name"
-                  className="block text-[14px] font-semibold text-[#14231C]"
+                  className="block text-sm font-semibold text-ink"
                 >
                   Full Name *
                 </label>
@@ -174,7 +174,7 @@ export function QuickEnquiryModal({
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Your full name"
-                  className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-base focus:border-[#0B3B2E] sm:text-sm"
+                  className="mt-1 w-full rounded-xl border border-sage-border bg-white px-3.5 py-2.5 text-base focus:border-forest sm:text-sm"
                 />
               </div>
 
@@ -182,7 +182,7 @@ export function QuickEnquiryModal({
                 <div>
                   <label
                     htmlFor="qem-email"
-                    className="block text-[14px] font-semibold text-[#14231C]"
+                    className="block text-sm font-semibold text-ink"
                   >
                     Email Address *
                   </label>
@@ -194,13 +194,13 @@ export function QuickEnquiryModal({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-base focus:border-[#0B3B2E] sm:text-sm"
+                    className="mt-1 w-full rounded-xl border border-sage-border bg-white px-3.5 py-2.5 text-base focus:border-forest sm:text-sm"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="qem-phone"
-                    className="block text-[14px] font-semibold text-[#14231C]"
+                    className="block text-sm font-semibold text-ink"
                   >
                     Phone / WhatsApp *
                   </label>
@@ -212,7 +212,7 @@ export function QuickEnquiryModal({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+94 77 123 4567"
-                    className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-base focus:border-[#0B3B2E] sm:text-sm"
+                    className="mt-1 w-full rounded-xl border border-sage-border bg-white px-3.5 py-2.5 text-base focus:border-forest sm:text-sm"
                   />
                 </div>
               </div>
@@ -221,7 +221,7 @@ export function QuickEnquiryModal({
                 <div>
                   <label
                     htmlFor="qem-date"
-                    className="block text-[14px] font-semibold text-[#14231C]"
+                    className="block text-sm font-semibold text-ink"
                   >
                     Preferred Travel Date
                   </label>
@@ -230,13 +230,13 @@ export function QuickEnquiryModal({
                     type="date"
                     value={travelDate}
                     onChange={(e) => setTravelDate(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-base focus:border-[#0B3B2E] sm:text-sm"
+                    className="mt-1 w-full rounded-xl border border-sage-border bg-white px-3.5 py-2.5 text-base focus:border-forest sm:text-sm"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="qem-travellers"
-                    className="block text-[14px] font-semibold text-[#14231C]"
+                    className="block text-sm font-semibold text-ink"
                   >
                     Travellers
                   </label>
@@ -247,7 +247,7 @@ export function QuickEnquiryModal({
                     max={100}
                     value={travellers}
                     onChange={(e) => setTravellers(e.target.value)}
-                    className="tabular-nums mt-1 w-full rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-base focus:border-[#0B3B2E] sm:text-sm"
+                    className="tabular-nums mt-1 w-full rounded-xl border border-sage-border bg-white px-3.5 py-2.5 text-base focus:border-forest sm:text-sm"
                   />
                 </div>
               </div>
@@ -255,7 +255,7 @@ export function QuickEnquiryModal({
               <div>
                 <label
                   htmlFor="qem-notes"
-                  className="block text-[14px] font-semibold text-[#14231C]"
+                  className="block text-sm font-semibold text-ink"
                 >
                   Special Requests / Preferences
                 </label>
@@ -265,7 +265,7 @@ export function QuickEnquiryModal({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Room preferences, departure city, driver option, or dietary needs..."
-                  className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-base focus:border-[#0B3B2E] sm:text-sm"
+                  className="mt-1 w-full rounded-xl border border-sage-border bg-white px-3.5 py-2.5 text-base focus:border-forest sm:text-sm"
                 />
               </div>
 
@@ -283,7 +283,7 @@ export function QuickEnquiryModal({
                 disabled={mutation.isPending}
                 className="btn-main w-full disabled:opacity-60"
               >
-                <Send className="h-4 w-4 text-[#E3B85C]" aria-hidden="true" />
+                <Send className="h-4 w-4 text-sun-gold" aria-hidden="true" />
                 {mutation.isPending ? "Submitting enquiry..." : "Submit enquiry"}
               </button>
             </form>

@@ -23,7 +23,7 @@ export function FeaturedDestinationsGrid({
         : SEED_FEATURED_DESTINATIONS;
 
   return (
-    <section className="overflow-visible bg-[#F7F5E9] py-20 lg:py-24">
+    <section className="overflow-visible bg-cream py-20 lg:py-24">
       <div className="section-container">
         <SectionHeading
           title={

@@ -238,7 +238,7 @@ export function AppLoader({ children }: { children: React.ReactNode }) {
           aria-label="Loading elsewhere Travels & Tours"
           aria-busy={!isExiting}
           data-exiting={isExiting ? "true" : "false"}
-          className="site-loader-overlay fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0B3B2E] px-6"
+          className="site-loader-overlay fixed inset-0 z-100 flex flex-col items-center justify-center bg-forest px-6"
         >
           <div className="site-loader-mark flex flex-col items-center">
             <picture>
@@ -258,7 +258,7 @@ export function AppLoader({ children }: { children: React.ReactNode }) {
                 fetchPriority="high"
                 onLoad={handleLoaderReady}
                 onError={handleLoaderReady}
-                className="h-auto w-[156px] select-none object-contain sm:w-[196px]"
+                className="h-auto w-39 select-none object-contain sm:w-49"
               />
             </picture>
           </div>

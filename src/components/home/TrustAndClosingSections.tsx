@@ -51,7 +51,7 @@ export function TrustAndClosingSections({
   return (
     <>
       {/* Your trip in 4 easy steps — Sage #DCE6DF */}
-      <section className="border-y border-[#C9D6CE] bg-[#DCE6DF] py-20 lg:py-24">
+      <section className="border-y border-sage-border bg-sage py-20 lg:py-24">
         <div className="section-container">
           <SectionHeading
             title={
@@ -66,15 +66,15 @@ export function TrustAndClosingSections({
             {FOUR_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="rounded-2xl border border-[#C9D6CE] bg-white p-6"
+                className="rounded-2xl border border-sage-border bg-white p-6"
               >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#0B3B2E] font-sans text-[16px] font-bold text-[#F7F5E9]">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-forest font-sans text-base font-bold text-cream">
                   {item.step}
                 </span>
-                <h3 className="mt-4 font-sans text-[22px] font-bold leading-snug text-[#0B3B2E]">
+                <h3 className="mt-4 font-sans text-card font-bold leading-snug text-forest">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#14231C]/80">
+                <p className="mt-2 text-body-sm leading-relaxed text-ink/80">
                   {item.description}
                 </p>
               </div>
@@ -85,7 +85,7 @@ export function TrustAndClosingSections({
 
       {/* Traveller Stories — Shown only once real approved client reviews exist */}
       {realTestimonials.length > 0 && (
-        <section className="bg-[#F7F5E9] py-20 lg:py-24">
+        <section className="bg-cream py-20 lg:py-24">
           <div className="section-container">
             <SectionHeading
               title={
@@ -101,11 +101,11 @@ export function TrustAndClosingSections({
               {realTestimonials.map((t) => (
                 <blockquote
                   key={t.id}
-                  className="flex flex-col justify-between rounded-2xl border border-[#C9D6CE] bg-white p-6"
+                  className="flex flex-col justify-between rounded-2xl border border-sage-border bg-white p-6"
                 >
                   <div>
                     <div
-                      className="flex gap-1 text-[#0B3B2E]"
+                      className="flex gap-1 text-forest"
                       aria-label={`${t.rating} out of 5 stars`}
                     >
                       {Array.from({ length: t.rating }).map((_, idx) => (
@@ -116,15 +116,15 @@ export function TrustAndClosingSections({
                         />
                       ))}
                     </div>
-                    <p className="mt-4 text-[15px] leading-relaxed text-[#14231C]">
+                    <p className="mt-4 text-body-sm leading-relaxed text-ink">
                       &ldquo;{t.quote}&rdquo;
                     </p>
                   </div>
-                  <footer className="mt-6 border-t border-[#DCE6DF] pt-4">
-                    <p className="text-[15px] font-bold text-[#0B3B2E]">
+                  <footer className="mt-6 border-t border-sage pt-4">
+                    <p className="text-body-sm font-bold text-forest">
                       {t.customer_name}
                     </p>
-                    <p className="text-[14px] text-[#14231C]/70">
+                    <p className="text-sm text-ink/70">
                       {t.origin_country} · {t.trip_type}
                     </p>
                   </footer>
@@ -137,8 +137,8 @@ export function TrustAndClosingSections({
 
       {/* Good questions (FAQ) — Cream when stories hidden to keep crisp band rhythm */}
       <section
-        className={`border-t border-[#C9D6CE] py-20 lg:py-24 ${
-          realTestimonials.length > 0 ? "bg-[#DCE6DF]" : "bg-[#F7F5E9]"
+        className={`border-t border-sage-border py-20 lg:py-24 ${
+          realTestimonials.length > 0 ? "bg-sage" : "bg-cream"
         }`}
       >
         <div className="section-container max-w-4xl">
@@ -152,7 +152,7 @@ export function TrustAndClosingSections({
             align="center"
           />
           {faqs.length === 0 ? (
-            <p className="mt-10 text-center text-[15px] text-[#14231C]/75">
+            <p className="mt-10 text-center text-body-sm text-ink/75">
               Frequently asked questions are being updated. Contact our travel
               desk directly with any question.
             </p>
@@ -173,20 +173,20 @@ export function ClosingCtaBand() {
   return (
     <section
       aria-label="Start planning your trip"
-      className="py-14 text-[#F7F5E9] sm:py-16 lg:py-20"
+      className="py-14 text-cream sm:py-16 lg:py-20"
     >
       <div className="section-container">
         <ScrollReveal className="flex flex-col items-center text-center">
-          <h2 className="font-display text-[40px] font-normal leading-[1.04] tracking-[-0.015em] text-[#F7F5E9] drop-shadow-[0_6px_22px_rgba(11,59,46,0.65)] sm:text-[56px] lg:text-[68px]">
-            So, <em className="italic text-[#E3B85C]">where else?</em>
+          <h2 className="font-display text-heading-lg font-normal leading-display tracking-display text-cream drop-shadow-cta-title sm:text-display-lg lg:text-display-2xl">
+            So, <em className="italic text-sun-gold">where else?</em>
           </h2>
-          <p className="mt-3 max-w-xl text-[17px] leading-relaxed text-[#F7F5E9]/92 drop-shadow-[0_2px_10px_rgba(11,59,46,0.75)] sm:text-[18px]">
+          <p className="mt-3 max-w-xl text-body leading-relaxed text-cream/92 drop-shadow-card-title sm:text-lg">
             Tell us your idea and we will plan the rest.
           </p>
           <div className="mt-7">
             <Link
               href="/customise-trip"
-              className="btn-special shadow-xl shadow-[#0B3B2E]/45"
+              className="btn-special shadow-xl shadow-forest/45"
             >
               Plan my trip
             </Link>

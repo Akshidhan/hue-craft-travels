@@ -21,7 +21,7 @@ export default function FlightsPage() {
   return (
     <SiteShell>
       <HeroChoreography>
-        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#F7F5E9]">
+        <section className="relative overflow-hidden bg-forest py-20 text-cream">
           <div data-hero-bg className="absolute inset-0">
             <Image
               src="/images/intl-asia.jpg"
@@ -41,19 +41,19 @@ export default function FlightsPage() {
             />
             <p
               data-hero-support
-              className="text-[15px] font-medium text-[#E3B85C]"
+              className="text-body-sm font-medium text-sun-gold"
             >
               Dedicated Colombo ticketing desk
             </p>
             <h1
               data-hero-lead
-              className="mt-2 font-display text-[44px] font-normal leading-[1.04] sm:text-[64px] lg:text-[76px]"
+              className="mt-2 font-display text-display-sm font-normal leading-display sm:text-display-xl lg:text-display-hero"
             >
-              Flights with <em className="italic text-[#E3B85C]">human</em> care
+              Flights with <em className="italic text-sun-gold">human</em> care
             </h1>
             <p
               data-hero-support
-              className="mt-4 text-[17px] leading-relaxed text-[#F7F5E9]/88"
+              className="mt-4 text-body leading-relaxed text-cream/88"
             >
               Reliable airline ticketing for Sri Lankan outbound travellers and
               international visitors — with clear routing advice, baggage rules,
@@ -65,7 +65,7 @@ export default function FlightsPage() {
 
       <Suspense
         fallback={
-          <div className="section-container py-16 text-[15px] text-[#14231C]/75">
+          <div className="section-container py-16 text-body-sm text-ink/75">
             Loading flight enquiry form...
           </div>
         }

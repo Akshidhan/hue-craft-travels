@@ -33,7 +33,7 @@ export default async function VehiclesPage() {
   return (
     <SiteShell>
       <HeroChoreography>
-        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#F7F5E9]">
+        <section className="relative overflow-hidden bg-forest py-20 text-cream">
           <div data-hero-bg className="absolute inset-0">
             <Image
               src="/images/vehicle-fleet.jpg"
@@ -53,20 +53,20 @@ export default async function VehiclesPage() {
             />
             <p
               data-hero-support
-              className="text-[15px] font-medium text-[#E3B85C]"
+              className="text-body-sm font-medium text-sun-gold"
             >
               Island-wide transport &amp; airport transfers
             </p>
             <h1
               data-hero-lead
-              className="mt-2 font-display text-[44px] font-normal leading-[1.04] sm:text-[64px] lg:text-[76px]"
+              className="mt-2 font-display text-display-sm font-normal leading-display sm:text-display-xl lg:text-display-hero"
             >
-              A comfortable <em className="italic text-[#E3B85C]">ride</em>,
+              A comfortable <em className="italic text-sun-gold">ride</em>,
               always
             </h1>
             <p
               data-hero-support
-              className="mt-4 text-[17px] leading-relaxed text-[#F7F5E9]/88"
+              className="mt-4 text-body leading-relaxed text-cream/88"
             >
               Every car comes with a driver who knows the roads — hybrid sedans,
               4WD SUVs, touring vans, KDH high-roof vans, minibuses, luxury

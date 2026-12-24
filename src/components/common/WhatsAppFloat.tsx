@@ -31,13 +31,13 @@ export function WhatsAppFloat() {
       rel="noopener noreferrer"
       aria-label="Chat with elsewhere Travels & Tours on WhatsApp"
       className={cn(
-        "fixed bottom-20 right-5 z-40 inline-flex min-h-11 items-center gap-2.5 rounded-full bg-[#0B3B2E] px-5 py-3 text-[15px] font-semibold text-[#F7F5E9] shadow-lg shadow-[#0B3B2E]/25 ring-1 ring-[#E3B85C]/40 transition-[transform,background-color] duration-[240ms] ease-[var(--ease-out)] hover:bg-[#0e4a3a] active:scale-[0.97] motion-reduce:transition-none sm:bottom-24 sm:right-6",
+        "fixed bottom-20 right-5 z-40 inline-flex min-h-11 items-center gap-2.5 rounded-full bg-forest px-5 py-3 text-body-sm font-semibold text-cream shadow-lg shadow-forest/25 ring-1 ring-sun-gold/40 transition-motion-bg duration-240 ease-out hover:bg-forest-hover active:scale-97 motion-reduce:transition-none sm:bottom-24 sm:right-6",
         bannerOpen
           ? "-translate-y-44 sm:-translate-y-24 lg:translate-y-0"
           : "translate-y-0"
       )}
     >
-      <MessageCircle className="h-5 w-5 text-[#E3B85C]" aria-hidden="true" />
+      <MessageCircle className="h-5 w-5 text-sun-gold" aria-hidden="true" />
       <span className="hidden sm:inline">WhatsApp</span>
     </a>
   );

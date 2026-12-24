@@ -80,17 +80,17 @@ export function FlightBookingClient() {
     <div className="section-container py-14">
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <div className="rounded-3xl border border-[#C9D6CE] bg-white p-6 shadow-md sm:p-10">
+          <div className="rounded-3xl border border-sage-border bg-white p-6 shadow-md sm:p-10">
             {mutation.isSuccess ? (
               <SettleIn scale={0.97} className="py-10 text-center">
-                <CheckCircle2 className="mx-auto h-14 w-14 text-[#0B3B2E]" />
-                <p className="mt-4 text-[14px] font-medium text-[#0B3B2E]">
+                <CheckCircle2 className="mx-auto h-14 w-14 text-forest" />
+                <p className="mt-4 text-sm font-medium text-forest">
                   Sent to ticketing team
                 </p>
-                <h2 className="mt-1 font-display text-[36px] font-normal text-[#0B3B2E]">
+                <h2 className="mt-1 font-display text-4xl font-normal text-forest">
                   Ref: {mutation.data.bookingRef}
                 </h2>
-                <p className="mx-auto mt-3 max-w-md text-[15px] text-[#14231C]/80">
+                <p className="mx-auto mt-3 max-w-md text-body-sm text-ink/80">
                   {mutation.data.message}
                 </p>
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -102,7 +102,7 @@ export function FlightBookingClient() {
                     rel="noopener noreferrer"
                     className="btn-main"
                   >
-                    <MessageCircle className="h-4 w-4 text-[#E3B85C]" />
+                    <MessageCircle className="h-4 w-4 text-sun-gold" />
                     Fast-track on WhatsApp
                   </a>
                   <button
@@ -126,24 +126,24 @@ export function FlightBookingClient() {
                   aria-hidden="true"
                 />
 
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DCE6DF] pb-5">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-sage pb-5">
                   <div>
-                    <h2 className="font-display text-[34px] font-normal leading-tight text-[#0B3B2E]">
+                    <h2 className="font-display text-heading font-normal leading-tight text-forest">
                       Flight enquiry form
                     </h2>
-                    <p className="mt-1 text-[14px] text-[#14231C]/75">
+                    <p className="mt-1 text-sm text-ink/75">
                       Submit your route for best-available fares, multi-city
                       routing, and baggage-verified options.
                     </p>
                   </div>
-                  <div className="inline-flex rounded-full border border-[#C9D6CE] bg-[#DCE6DF] p-1 text-sm">
+                  <div className="inline-flex rounded-full border border-sage-border bg-sage p-1 text-sm">
                     <button
                       type="button"
                       onClick={() => setJourneyType("return")}
                       className={`press-feedback min-h-10 rounded-full px-4 py-2 font-semibold ${
                         journeyType === "return"
-                          ? "bg-[#0B3B2E] text-[#F7F5E9]"
-                          : "text-[#14231C]/80"
+                          ? "bg-forest text-cream"
+                          : "text-ink/80"
                       }`}
                     >
                       Return
@@ -153,8 +153,8 @@ export function FlightBookingClient() {
                       onClick={() => setJourneyType("one-way")}
                       className={`press-feedback min-h-10 rounded-full px-4 py-2 font-semibold ${
                         journeyType === "one-way"
-                          ? "bg-[#0B3B2E] text-[#F7F5E9]"
-                          : "text-[#14231C]/80"
+                          ? "bg-forest text-cream"
+                          : "text-ink/80"
                       }`}
                     >
                       One-way
@@ -165,7 +165,7 @@ export function FlightBookingClient() {
                 {/* Cities & Dates */}
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-[14px] font-semibold text-[#14231C]">
+                    <label className="block text-sm font-semibold text-ink">
                       Departure City / Airport *
                     </label>
                     <input
@@ -173,11 +173,11 @@ export function FlightBookingClient() {
                       value={departureCity}
                       onChange={(e) => setDepartureCity(e.target.value)}
                       placeholder="e.g., Colombo (CMB)"
-                      className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                      className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-[14px] font-semibold text-[#14231C]">
+                    <label className="block text-sm font-semibold text-ink">
                       Destination City / Airport *
                     </label>
                     <input
@@ -185,11 +185,11 @@ export function FlightBookingClient() {
                       value={destinationCity}
                       onChange={(e) => setDestinationCity(e.target.value)}
                       placeholder="e.g., Tokyo (NRT), London (LHR), Dubai (DXB)"
-                      className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                      className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-[14px] font-semibold text-[#14231C]">
+                    <label className="block text-sm font-semibold text-ink">
                       Departure Date *
                     </label>
                     <input
@@ -197,12 +197,12 @@ export function FlightBookingClient() {
                       type="date"
                       value={departureDate}
                       onChange={(e) => setDepartureDate(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                      className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                     />
                   </div>
                   {journeyType === "return" && (
                     <div>
-                      <label className="block text-[14px] font-semibold text-[#14231C]">
+                      <label className="block text-sm font-semibold text-ink">
                         Return Date *
                       </label>
                       <input
@@ -210,7 +210,7 @@ export function FlightBookingClient() {
                         type="date"
                         value={returnDate}
                         onChange={(e) => setReturnDate(e.target.value)}
-                        className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                        className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                       />
                     </div>
                   )}
@@ -219,7 +219,7 @@ export function FlightBookingClient() {
                 {/* Passengers, Class & Preferred Airline */}
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div>
-                    <label className="block text-[14px] font-semibold text-[#14231C]">
+                    <label className="block text-sm font-semibold text-ink">
                       Adults (12+)
                     </label>
                     <input
@@ -228,11 +228,11 @@ export function FlightBookingClient() {
                       max={30}
                       value={adults}
                       onChange={(e) => setAdults(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                      className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-[14px] font-semibold text-[#14231C]">
+                    <label className="block text-sm font-semibold text-ink">
                       Children (2–11)
                     </label>
                     <input
@@ -241,11 +241,11 @@ export function FlightBookingClient() {
                       max={20}
                       value={children}
                       onChange={(e) => setChildren(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                      className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-[14px] font-semibold text-[#14231C]">
+                    <label className="block text-sm font-semibold text-ink">
                       Infants (&lt;2)
                     </label>
                     <input
@@ -254,20 +254,20 @@ export function FlightBookingClient() {
                       max={10}
                       value={infants}
                       onChange={(e) => setInfants(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                      className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                     />
                   </div>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-[14px] font-semibold text-[#14231C]">
+                    <label className="block text-sm font-semibold text-ink">
                       Travel Class
                     </label>
                     <select
                       value={travelClass}
                       onChange={(e) => setTravelClass(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                      className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                     >
                       <option value="Economy">Economy</option>
                       <option value="Premium Economy">Premium Economy</option>
@@ -276,26 +276,26 @@ export function FlightBookingClient() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[14px] font-semibold text-[#14231C]">
+                    <label className="block text-sm font-semibold text-ink">
                       Preferred Airline (Optional)
                     </label>
                     <input
                       value={preferredAirline}
                       onChange={(e) => setPreferredAirline(e.target.value)}
                       placeholder="e.g., SriLankan, Emirates, Qatar, Singapore Airlines"
-                      className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                      className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                     />
                   </div>
                 </div>
 
                 {/* Contact Details */}
-                <div className="border-t border-[#DCE6DF] pt-5">
-                  <h3 className="font-sans text-[18px] font-bold text-[#0B3B2E]">
+                <div className="border-t border-sage pt-5">
+                  <h3 className="font-sans text-lg font-bold text-forest">
                     Passenger contact details
                   </h3>
                   <div className="mt-4 grid gap-4 sm:grid-cols-3">
                     <div>
-                      <label className="block text-[14px] font-semibold text-[#14231C]">
+                      <label className="block text-sm font-semibold text-ink">
                         Full Name *
                       </label>
                       <input
@@ -303,11 +303,11 @@ export function FlightBookingClient() {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Your full name"
-                        className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                        className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-[14px] font-semibold text-[#14231C]">
+                      <label className="block text-sm font-semibold text-ink">
                         Email *
                       </label>
                       <input
@@ -316,11 +316,11 @@ export function FlightBookingClient() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                        className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-[14px] font-semibold text-[#14231C]">
+                      <label className="block text-sm font-semibold text-ink">
                         Phone / WhatsApp *
                       </label>
                       <input
@@ -328,19 +328,19 @@ export function FlightBookingClient() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+94 77 123 4567"
-                        className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                        className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                       />
                     </div>
                   </div>
                   <div className="mt-4">
-                    <label className="block text-[14px] font-semibold text-[#14231C]">
+                    <label className="block text-sm font-semibold text-ink">
                       Routing, Baggage or Visa Notes
                     </label>
                     <input
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Flexible dates +/- 3 days, extra baggage, student fare, or stopover request..."
-                      className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                      className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                     />
                   </div>
                 </div>
@@ -356,7 +356,7 @@ export function FlightBookingClient() {
                   disabled={mutation.isPending}
                   className="btn-main disabled:opacity-60"
                 >
-                  <Send className="h-4 w-4 text-[#E3B85C]" />
+                  <Send className="h-4 w-4 text-sun-gold" />
                   {mutation.isPending
                     ? "Sending to ticketing desk..."
                     : "Send flight enquiry"}
@@ -368,21 +368,21 @@ export function FlightBookingClient() {
 
         {/* Right info panel */}
         <aside className="space-y-5 lg:col-span-4">
-          <div className="rounded-3xl bg-[#0B3B2E] p-7 text-[#F7F5E9]">
-            <Plane className="h-7 w-7 text-[#E3B85C]" />
-            <h2 className="mt-4 font-display text-[32px] font-normal leading-tight">
-              Why book with our <em className="italic text-[#E3B85C]">desk?</em>
+          <div className="rounded-3xl bg-forest p-7 text-cream">
+            <Plane className="h-7 w-7 text-sun-gold" />
+            <h2 className="mt-4 font-display text-heading-sm font-normal leading-tight">
+              Why book with our <em className="italic text-sun-gold">desk?</em>
             </h2>
-            <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-[#F7F5E9]/85">
+            <ul className="mt-4 space-y-3 text-body-sm leading-relaxed text-cream/85">
               <li>✓ Access to student, family, corporate &amp; multi-city fares</li>
               <li>✓ Clear baggage allowance &amp; transit-visa checks before ticketing</li>
               <li>✓ Verifiable flight reservations for embassy visa files</li>
               <li>✓ Real human support for date changes &amp; disruptions</li>
             </ul>
           </div>
-          <div className="rounded-2xl border border-[#C9D6CE] bg-white p-6 text-[14px] leading-relaxed text-[#14231C]/80">
-            <div className="flex items-center gap-2 font-bold text-[#0B3B2E]">
-              <ShieldCheck className="h-4 w-4 text-[#0B3B2E]" />
+          <div className="rounded-2xl border border-sage-border bg-white p-6 text-sm leading-relaxed text-ink/80">
+            <div className="flex items-center gap-2 font-bold text-forest">
+              <ShieldCheck className="h-4 w-4 text-forest" />
               One team, one reference
             </div>
             <p className="mt-2">

@@ -17,7 +17,7 @@ export function ToursShowcaseSections({
   return (
     <>
       {/* Sri Lanka Inbound Tours */}
-      <section className="bg-[#F7F5E9] py-20 lg:py-24">
+      <section className="bg-cream py-20 lg:py-24">
         <div className="section-container">
           <SectionHeading
             title={
@@ -36,7 +36,7 @@ export function ToursShowcaseSections({
               ))}
             </StaggerGrid>
           ) : (
-            <p className="mt-10 text-[15px] text-[#14231C]/75">
+            <p className="mt-10 text-body-sm text-ink/75">
               Sri Lanka itineraries are currently being updated. Plan your trip
               with our Colombo desk for a custom route.
             </p>
@@ -45,7 +45,7 @@ export function ToursShowcaseSections({
       </section>
 
       {/* International Trips Abroad */}
-      <section className="border-y border-[#C9D6CE] bg-[#DCE6DF] py-20 lg:py-24">
+      <section className="border-y border-sage-border bg-sage py-20 lg:py-24">
         <div className="section-container">
           <SectionHeading
             title={
@@ -64,7 +64,7 @@ export function ToursShowcaseSections({
               ))}
             </StaggerGrid>
           ) : (
-            <p className="mt-10 text-[15px] text-[#14231C]/75">
+            <p className="mt-10 text-body-sm text-ink/75">
               International holidays are currently being updated. Contact our
               desk for custom departures.
             </p>
@@ -73,7 +73,7 @@ export function ToursShowcaseSections({
       </section>
 
       {/* Local / Domestic Island Breaks */}
-      <section className="bg-[#F7F5E9] py-20 lg:py-24">
+      <section className="bg-cream py-20 lg:py-24">
         <div className="section-container">
           <SectionHeading
             title={
@@ -92,7 +92,7 @@ export function ToursShowcaseSections({
               ))}
             </StaggerGrid>
           ) : (
-            <p className="mt-10 text-[15px] text-[#14231C]/75">
+            <p className="mt-10 text-body-sm text-ink/75">
               Local tour packages are currently being updated. Message us on
               WhatsApp for weekend rates.
             </p>

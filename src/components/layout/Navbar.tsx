@@ -194,7 +194,7 @@ export function Navbar() {
   return (
     <>
       {pathname !== "/" && (
-        <div aria-hidden="true" className="h-[81px] shrink-0" />
+        <div aria-hidden="true" className="h-navbar shrink-0" />
       )}
 
       <header
@@ -206,17 +206,17 @@ export function Navbar() {
           }
         }}
         className={cn(
-          "navbar-slide fixed inset-x-0 top-0 z-50 border-b border-[#C9D6CE] bg-[#F7F5E9]/98 backdrop-blur-sm",
+          "navbar-slide fixed inset-x-0 top-0 z-50 border-b border-sage-border bg-cream/98 backdrop-blur-sm",
           navHidden
             ? "pointer-events-none shadow-none"
             : scrolled
-              ? "pointer-events-auto shadow-md shadow-[#0B3B2E]/10"
+              ? "pointer-events-auto shadow-md shadow-forest/10"
               : "pointer-events-auto shadow-none"
         )}
       >
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#0B3B2E] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#F7F5E9]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-60 focus:rounded-full focus:bg-forest focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-cream"
         >
           Skip to main content
         </a>
@@ -242,10 +242,10 @@ export function Navbar() {
               href="/"
               aria-current={isActive("/") ? "page" : undefined}
               className={cn(
-                "rounded-full px-3.5 py-2 text-[16px] font-medium transition-colors",
+                "rounded-full px-3.5 py-2 text-base font-medium transition-colors",
                 isActive("/")
-                  ? "bg-[#DCE6DF] text-[#0B3B2E]"
-                  : "text-[#14231C] hover:bg-[#DCE6DF]/60 hover:text-[#0B3B2E]"
+                  ? "bg-sage text-forest"
+                  : "text-ink hover:bg-sage/60 hover:text-forest"
               )}
             >
               Home
@@ -272,10 +272,10 @@ export function Navbar() {
                   setOpenMenu(openMenu === "tours" ? null : "tours")
                 }
                 className={cn(
-                  "press-feedback inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[16px] font-medium",
+                  "press-feedback inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-base font-medium",
                   pathname.includes("-tours") || pathname.startsWith("/tours")
-                    ? "bg-[#DCE6DF] text-[#0B3B2E]"
-                    : "text-[#14231C] hover:bg-[#DCE6DF]/60 hover:text-[#0B3B2E]"
+                    ? "bg-sage text-forest"
+                    : "text-ink hover:bg-sage/60 hover:text-forest"
                 )}
                 aria-expanded={openMenu === "tours"}
                 aria-controls="nav-tours-menu"
@@ -284,7 +284,7 @@ export function Navbar() {
                 <ChevronDown
                   aria-hidden="true"
                   className={cn(
-                    "h-4 w-4 transition-transform duration-200 ease-[var(--ease-out)]",
+                    "h-4 w-4 transition-transform duration-200 ease-out",
                     openMenu === "tours" && "rotate-180"
                   )}
                 />
@@ -295,7 +295,7 @@ export function Navbar() {
                   id="nav-tours-menu"
                   className="popover-enter absolute left-0 top-full pt-2"
                 >
-                  <div className="w-80 rounded-2xl border border-[#C9D6CE] bg-white p-2 shadow-lg">
+                  <div className="w-80 rounded-2xl border border-sage-border bg-white p-2 shadow-lg">
                     {TOUR_LINKS.map((item) => {
                       const Icon = item.icon;
                       return (
@@ -303,17 +303,17 @@ export function Navbar() {
                           key={item.href}
                           href={item.href}
                           onClick={() => setOpenMenu(null)}
-                          className="flex items-start gap-3 rounded-xl px-3.5 py-3 transition-colors hover:bg-[#F7F5E9]"
+                          className="flex items-start gap-3 rounded-xl px-3.5 py-3 transition-colors hover:bg-cream"
                         >
                           <Icon
                             aria-hidden="true"
-                            className="mt-0.5 h-4 w-4 shrink-0 text-[#0B3B2E]"
+                            className="mt-0.5 h-4 w-4 shrink-0 text-forest"
                           />
                           <div>
-                            <div className="text-[15px] font-semibold text-[#0B3B2E]">
+                            <div className="text-body-sm font-semibold text-forest">
                               {item.label}
                             </div>
-                            <p className="mt-0.5 text-[13px] text-[#14231C]/75">
+                            <p className="mt-0.5 text-caption text-ink/75">
                               {item.desc}
                             </p>
                           </div>
@@ -346,12 +346,12 @@ export function Navbar() {
                   setOpenMenu(openMenu === "services" ? null : "services")
                 }
                 className={cn(
-                  "press-feedback inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[16px] font-medium",
+                  "press-feedback inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-base font-medium",
                   ["/visa-services", "/flights", "/vehicles", "/hotels"].some(
                     (p) => pathname.startsWith(p)
                   )
-                    ? "bg-[#DCE6DF] text-[#0B3B2E]"
-                    : "text-[#14231C] hover:bg-[#DCE6DF]/60 hover:text-[#0B3B2E]"
+                    ? "bg-sage text-forest"
+                    : "text-ink hover:bg-sage/60 hover:text-forest"
                 )}
                 aria-expanded={openMenu === "services"}
                 aria-controls="nav-services-menu"
@@ -360,7 +360,7 @@ export function Navbar() {
                 <ChevronDown
                   aria-hidden="true"
                   className={cn(
-                    "h-4 w-4 transition-transform duration-200 ease-[var(--ease-out)]",
+                    "h-4 w-4 transition-transform duration-200 ease-out",
                     openMenu === "services" && "rotate-180"
                   )}
                 />
@@ -371,7 +371,7 @@ export function Navbar() {
                   id="nav-services-menu"
                   className="popover-enter absolute left-0 top-full pt-2"
                 >
-                  <div className="w-80 rounded-2xl border border-[#C9D6CE] bg-white p-2 shadow-lg">
+                  <div className="w-80 rounded-2xl border border-sage-border bg-white p-2 shadow-lg">
                     {SERVICE_LINKS.map((item) => {
                       const Icon = item.icon;
                       return (
@@ -379,17 +379,17 @@ export function Navbar() {
                           key={item.href}
                           href={item.href}
                           onClick={() => setOpenMenu(null)}
-                          className="flex items-start gap-3 rounded-xl px-3.5 py-3 transition-colors hover:bg-[#F7F5E9]"
+                          className="flex items-start gap-3 rounded-xl px-3.5 py-3 transition-colors hover:bg-cream"
                         >
                           <Icon
                             aria-hidden="true"
-                            className="mt-0.5 h-4 w-4 shrink-0 text-[#0B3B2E]"
+                            className="mt-0.5 h-4 w-4 shrink-0 text-forest"
                           />
                           <div>
-                            <div className="text-[15px] font-semibold text-[#0B3B2E]">
+                            <div className="text-body-sm font-semibold text-forest">
                               {item.label}
                             </div>
-                            <p className="mt-0.5 text-[13px] text-[#14231C]/75">
+                            <p className="mt-0.5 text-caption text-ink/75">
                               {item.desc}
                             </p>
                           </div>
@@ -405,10 +405,10 @@ export function Navbar() {
               href="/experiences"
               aria-current={isActive("/experiences") ? "page" : undefined}
               className={cn(
-                "rounded-full px-3.5 py-2 text-[16px] font-medium transition-colors",
+                "rounded-full px-3.5 py-2 text-base font-medium transition-colors",
                 isActive("/experiences")
-                  ? "bg-[#DCE6DF] text-[#0B3B2E]"
-                  : "text-[#14231C] hover:bg-[#DCE6DF]/60 hover:text-[#0B3B2E]"
+                  ? "bg-sage text-forest"
+                  : "text-ink hover:bg-sage/60 hover:text-forest"
               )}
             >
               Experiences
@@ -418,10 +418,10 @@ export function Navbar() {
               href="/about"
               aria-current={isActive("/about") ? "page" : undefined}
               className={cn(
-                "rounded-full px-3.5 py-2 text-[16px] font-medium transition-colors",
+                "rounded-full px-3.5 py-2 text-base font-medium transition-colors",
                 isActive("/about")
-                  ? "bg-[#DCE6DF] text-[#0B3B2E]"
-                  : "text-[#14231C] hover:bg-[#DCE6DF]/60 hover:text-[#0B3B2E]"
+                  ? "bg-sage text-forest"
+                  : "text-ink hover:bg-sage/60 hover:text-forest"
               )}
             >
               About us
@@ -431,10 +431,10 @@ export function Navbar() {
               href="/contact"
               aria-current={isActive("/contact") ? "page" : undefined}
               className={cn(
-                "rounded-full px-3.5 py-2 text-[16px] font-medium transition-colors",
+                "rounded-full px-3.5 py-2 text-base font-medium transition-colors",
                 isActive("/contact")
-                  ? "bg-[#DCE6DF] text-[#0B3B2E]"
-                  : "text-[#14231C] hover:bg-[#DCE6DF]/60 hover:text-[#0B3B2E]"
+                  ? "bg-sage text-forest"
+                  : "text-ink hover:bg-sage/60 hover:text-forest"
               )}
             >
               Contact
@@ -446,7 +446,7 @@ export function Navbar() {
             <CurrencySwitcher />
             <Link
               href="/customise-trip"
-              className="btn-main !px-6 !py-3 text-[15px]"
+              className="btn-main !px-6 !py-3 text-body-sm"
             >
               Plan my trip
             </Link>
@@ -462,7 +462,7 @@ export function Navbar() {
               aria-label="Toggle navigation menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
-              className="press-feedback inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[#0B3B2E]/25 bg-white text-[#0B3B2E]"
+              className="press-feedback inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-forest/25 bg-white text-forest"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -477,9 +477,9 @@ export function Navbar() {
         {mobileOpen && (
           <div
             id="mobile-nav-drawer"
-            className="drawer-enter border-t border-[#C9D6CE] bg-[#F7F5E9] lg:hidden"
+            className="drawer-enter border-t border-sage-border bg-cream lg:hidden"
           >
-            <div className="section-container max-h-[80vh] space-y-5 overflow-y-auto py-6">
+            <div className="section-container max-h-drawer space-y-5 overflow-y-auto py-6">
               {/* Primary CTAs right at the top on mobile */}
               <div className="flex flex-col gap-2.5 sm:flex-row">
                 <Link
@@ -495,13 +495,13 @@ export function Navbar() {
                   rel="noopener noreferrer"
                   className="btn-quiet w-full bg-white sm:flex-1"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#0B3B2E]" aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4 text-forest" aria-hidden="true" />
                   Chat on WhatsApp
                 </a>
               </div>
 
               <div>
-                <p className="mb-2 text-sm font-bold text-[#0B3B2E]">
+                <p className="mb-2 text-sm font-bold text-forest">
                   Tours &amp; Experiences
                 </p>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -510,10 +510,10 @@ export function Navbar() {
                     aria-current={isActive("/sri-lanka-tours") ? "page" : undefined}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "rounded-xl border px-3.5 py-3 text-[15px] font-medium",
+                      "rounded-xl border px-3.5 py-3 text-body-sm font-medium",
                       isActive("/sri-lanka-tours")
-                        ? "border-[#0B3B2E] bg-[#DCE6DF] text-[#0B3B2E]"
-                        : "border-[#C9D6CE] bg-white text-[#14231C]"
+                        ? "border-forest bg-sage text-forest"
+                        : "border-sage-border bg-white text-ink"
                     )}
                   >
                     Sri Lanka tours
@@ -523,10 +523,10 @@ export function Navbar() {
                     aria-current={isActive("/international-tours") ? "page" : undefined}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "rounded-xl border px-3.5 py-3 text-[15px] font-medium",
+                      "rounded-xl border px-3.5 py-3 text-body-sm font-medium",
                       isActive("/international-tours")
-                        ? "border-[#0B3B2E] bg-[#DCE6DF] text-[#0B3B2E]"
-                        : "border-[#C9D6CE] bg-white text-[#14231C]"
+                        ? "border-forest bg-sage text-forest"
+                        : "border-sage-border bg-white text-ink"
                     )}
                   >
                     Trips abroad
@@ -536,10 +536,10 @@ export function Navbar() {
                     aria-current={isActive("/domestic-tours") ? "page" : undefined}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "rounded-xl border px-3.5 py-3 text-[15px] font-medium",
+                      "rounded-xl border px-3.5 py-3 text-body-sm font-medium",
                       isActive("/domestic-tours")
-                        ? "border-[#0B3B2E] bg-[#DCE6DF] text-[#0B3B2E]"
-                        : "border-[#C9D6CE] bg-white text-[#14231C]"
+                        ? "border-forest bg-sage text-forest"
+                        : "border-sage-border bg-white text-ink"
                     )}
                   >
                     Local tours
@@ -549,10 +549,10 @@ export function Navbar() {
                     aria-current={isActive("/experiences") ? "page" : undefined}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "rounded-xl border px-3.5 py-3 text-[15px] font-medium",
+                      "rounded-xl border px-3.5 py-3 text-body-sm font-medium",
                       isActive("/experiences")
-                        ? "border-[#0B3B2E] bg-[#DCE6DF] text-[#0B3B2E]"
-                        : "border-[#C9D6CE] bg-white text-[#14231C]"
+                        ? "border-forest bg-sage text-forest"
+                        : "border-sage-border bg-white text-ink"
                     )}
                   >
                     Experiences
@@ -561,7 +561,7 @@ export function Navbar() {
               </div>
 
               <div>
-                <p className="mb-2 text-sm font-bold text-[#0B3B2E]">
+                <p className="mb-2 text-sm font-bold text-forest">
                   Travel Services
                 </p>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -570,10 +570,10 @@ export function Navbar() {
                     aria-current={isActive("/visa-services") ? "page" : undefined}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "rounded-xl border px-3.5 py-3 text-[15px] font-medium",
+                      "rounded-xl border px-3.5 py-3 text-body-sm font-medium",
                       isActive("/visa-services")
-                        ? "border-[#0B3B2E] bg-[#DCE6DF] text-[#0B3B2E]"
-                        : "border-[#C9D6CE] bg-white text-[#14231C]"
+                        ? "border-forest bg-sage text-forest"
+                        : "border-sage-border bg-white text-ink"
                     )}
                   >
                     Visa help
@@ -583,10 +583,10 @@ export function Navbar() {
                     aria-current={isActive("/flights") ? "page" : undefined}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "rounded-xl border px-3.5 py-3 text-[15px] font-medium",
+                      "rounded-xl border px-3.5 py-3 text-body-sm font-medium",
                       isActive("/flights")
-                        ? "border-[#0B3B2E] bg-[#DCE6DF] text-[#0B3B2E]"
-                        : "border-[#C9D6CE] bg-white text-[#14231C]"
+                        ? "border-forest bg-sage text-forest"
+                        : "border-sage-border bg-white text-ink"
                     )}
                   >
                     Flights
@@ -596,10 +596,10 @@ export function Navbar() {
                     aria-current={isActive("/vehicles") ? "page" : undefined}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "rounded-xl border px-3.5 py-3 text-[15px] font-medium",
+                      "rounded-xl border px-3.5 py-3 text-body-sm font-medium",
                       isActive("/vehicles")
-                        ? "border-[#0B3B2E] bg-[#DCE6DF] text-[#0B3B2E]"
-                        : "border-[#C9D6CE] bg-white text-[#14231C]"
+                        ? "border-forest bg-sage text-forest"
+                        : "border-sage-border bg-white text-ink"
                     )}
                   >
                     Cars and vans
@@ -609,10 +609,10 @@ export function Navbar() {
                     aria-current={isActive("/hotels") ? "page" : undefined}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "rounded-xl border px-3.5 py-3 text-[15px] font-medium",
+                      "rounded-xl border px-3.5 py-3 text-body-sm font-medium",
                       isActive("/hotels")
-                        ? "border-[#0B3B2E] bg-[#DCE6DF] text-[#0B3B2E]"
-                        : "border-[#C9D6CE] bg-white text-[#14231C]"
+                        ? "border-forest bg-sage text-forest"
+                        : "border-sage-border bg-white text-ink"
                     )}
                   >
                     Hotels &amp; stays
@@ -621,7 +621,7 @@ export function Navbar() {
               </div>
 
               <div>
-                <p className="mb-2 text-sm font-bold text-[#0B3B2E]">
+                <p className="mb-2 text-sm font-bold text-forest">
                   elsewhere
                 </p>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -630,10 +630,10 @@ export function Navbar() {
                     aria-current={isActive("/") ? "page" : undefined}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "rounded-xl border px-3.5 py-3 text-[15px] font-medium",
+                      "rounded-xl border px-3.5 py-3 text-body-sm font-medium",
                       isActive("/")
-                        ? "border-[#0B3B2E] bg-[#DCE6DF] text-[#0B3B2E]"
-                        : "border-[#C9D6CE] bg-white text-[#14231C]"
+                        ? "border-forest bg-sage text-forest"
+                        : "border-sage-border bg-white text-ink"
                     )}
                   >
                     Home
@@ -643,10 +643,10 @@ export function Navbar() {
                     aria-current={isActive("/about") ? "page" : undefined}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "rounded-xl border px-3.5 py-3 text-[15px] font-medium",
+                      "rounded-xl border px-3.5 py-3 text-body-sm font-medium",
                       isActive("/about")
-                        ? "border-[#0B3B2E] bg-[#DCE6DF] text-[#0B3B2E]"
-                        : "border-[#C9D6CE] bg-white text-[#14231C]"
+                        ? "border-forest bg-sage text-forest"
+                        : "border-sage-border bg-white text-ink"
                     )}
                   >
                     About us
@@ -656,10 +656,10 @@ export function Navbar() {
                     aria-current={isActive("/contact") ? "page" : undefined}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "rounded-xl border px-3.5 py-3 text-[15px] font-medium",
+                      "rounded-xl border px-3.5 py-3 text-body-sm font-medium",
                       isActive("/contact")
-                        ? "border-[#0B3B2E] bg-[#DCE6DF] text-[#0B3B2E]"
-                        : "border-[#C9D6CE] bg-white text-[#14231C]"
+                        ? "border-forest bg-sage text-forest"
+                        : "border-sage-border bg-white text-ink"
                     )}
                   >
                     Contact

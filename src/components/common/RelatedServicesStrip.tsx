@@ -71,13 +71,13 @@ export function RelatedServicesStrip({
   return (
     <aside
       aria-label="Related elsewhere travel services"
-      className="border-t border-[#C9D6CE] bg-[#F7F5E9] py-16"
+      className="border-t border-sage-border bg-cream py-16"
     >
       <div className="section-container">
-        <p className="text-[14px] font-medium text-[#0B3B2E]">
+        <p className="text-sm font-medium text-forest">
           Continue exploring
         </p>
-        <h2 className="mt-1.5 font-display text-[34px] font-normal leading-[1.1] text-[#0B3B2E] sm:text-[42px]">
+        <h2 className="mt-1.5 font-display text-heading font-normal leading-sub text-forest sm:text-display-xs">
           {heading}
         </h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -85,20 +85,20 @@ export function RelatedServicesStrip({
             <Link
               key={item.href}
               href={item.href}
-              className="hover-card-subtle group flex min-h-11 flex-col justify-between rounded-2xl border border-[#C9D6CE] bg-white p-6 transition-colors hover:border-[#0B3B2E]"
+              className="hover-card-subtle group flex min-h-11 flex-col justify-between rounded-2xl border border-sage-border bg-white p-6 transition-colors hover:border-forest"
             >
               <div>
-                <h3 className="font-sans text-[22px] font-bold leading-snug text-[#0B3B2E]">
+                <h3 className="font-sans text-card font-bold leading-snug text-forest">
                   {item.label}
                 </h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-[#14231C]/75">
+                <p className="mt-2 text-sm leading-relaxed text-ink/75">
                   {item.description}
                 </p>
               </div>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0B3B2E]">
+              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-forest">
                 Explore{" "}
                 <ArrowRight
-                  className="h-4 w-4 text-[#0B3B2E] transition-transform group-hover:translate-x-0.5"
+                  className="h-4 w-4 text-forest transition-transform group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </span>

@@ -30,13 +30,13 @@ export function VisaHubClient() {
   return (
     <div className="section-container space-y-14 py-14">
       {/* Legal Compliance Notice */}
-      <div className="flex items-start gap-3.5 rounded-2xl border border-[#C9D6CE] bg-[#DCE6DF]/70 p-5">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#0B3B2E]" />
+      <div className="flex items-start gap-3.5 rounded-2xl border border-sage-border bg-sage/70 p-5">
+        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-forest" />
         <div>
-          <h2 className="font-sans text-[16px] font-bold text-[#0B3B2E]">
+          <h2 className="font-sans text-base font-bold text-forest">
             Please note
           </h2>
-          <p className="mt-1 text-[14px] leading-relaxed text-[#14231C]/85">
+          <p className="mt-1 text-sm leading-relaxed text-ink/85">
             {siteConfig.legal.visaDisclaimer}
           </p>
         </div>
@@ -44,23 +44,23 @@ export function VisaHubClient() {
 
       {/* 7 Visa Service Categories */}
       <div>
-        <p className="text-[14px] font-medium text-[#0B3B2E]">
+        <p className="text-sm font-medium text-forest">
           What our visa desk covers
         </p>
-        <h2 className="mt-1.5 font-display text-[34px] font-normal leading-[1.08] text-[#0B3B2E] sm:text-[44px] lg:text-[52px]">
+        <h2 className="mt-1.5 font-display text-heading font-normal leading-heading text-forest sm:text-display-sm lg:text-display-md">
           Visa support <em className="italic">categories</em>
         </h2>
         <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {VISA_SERVICE_CATEGORIES.map((cat) => (
             <div
               key={cat.id}
-              className="rounded-2xl border border-[#C9D6CE] bg-white p-6"
+              className="rounded-2xl border border-sage-border bg-white p-6"
             >
-              <FileCheck2 className="h-5 w-5 text-[#0B3B2E]" />
-              <h3 className="mt-3 font-sans text-[18px] font-bold text-[#0B3B2E]">
+              <FileCheck2 className="h-5 w-5 text-forest" />
+              <h3 className="mt-3 font-sans text-lg font-bold text-forest">
                 {cat.title}
               </h3>
-              <p className="mt-1.5 text-[14px] leading-relaxed text-[#14231C]/75">
+              <p className="mt-1.5 text-sm leading-relaxed text-ink/75">
                 {cat.description}
               </p>
             </div>
@@ -72,21 +72,21 @@ export function VisaHubClient() {
       <div>
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="text-[14px] font-medium text-[#0B3B2E]">
+            <p className="text-sm font-medium text-forest">
               Country guides
             </p>
-            <h2 className="mt-1.5 font-display text-[34px] font-normal leading-[1.08] text-[#0B3B2E] sm:text-[44px] lg:text-[52px]">
+            <h2 className="mt-1.5 font-display text-heading font-normal leading-heading text-forest sm:text-display-sm lg:text-display-md">
               Explore all 22 <em className="italic">countries</em>
             </h2>
           </div>
 
           <div className="relative w-full md:w-72">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#14231C]/60" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/60" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search country (e.g., Japan, UK)..."
-              className="w-full rounded-full border border-[#C9D6CE] bg-white py-2.5 pl-10 pr-4 text-base outline-none focus:border-[#0B3B2E] sm:text-sm"
+              className="w-full rounded-full border border-sage-border bg-white py-2.5 pl-10 pr-4 text-base outline-none focus:border-forest sm:text-sm"
             />
           </div>
         </div>
@@ -98,10 +98,10 @@ export function VisaHubClient() {
               type="button"
               onClick={() => setRegion(tab)}
               className={cn(
-                "press-feedback min-h-11 rounded-full px-5 py-2.5 text-[14px] font-medium",
+                "press-feedback min-h-11 rounded-full px-5 py-2.5 text-sm font-medium",
                 region === tab
-                  ? "bg-[#0B3B2E] text-[#F7F5E9]"
-                  : "border border-[#C9D6CE] bg-[#DCE6DF] text-[#14231C] hover:border-[#0B3B2E]"
+                  ? "bg-forest text-cream"
+                  : "border border-sage-border bg-sage text-ink hover:border-forest"
               )}
             >
               {tab}
@@ -114,7 +114,7 @@ export function VisaHubClient() {
             {[1, 2, 3, 4].map((n) => (
               <div
                 key={n}
-                className="h-44 animate-pulse rounded-2xl bg-[#DCE6DF]"
+                className="h-44 animate-pulse rounded-2xl bg-sage"
               />
             ))}
           </div>

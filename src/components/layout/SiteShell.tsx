@@ -19,7 +19,7 @@ export function SiteShell({ children, closingBanner }: SiteShellProps) {
       </main>
 
       {/* Unified Twilight Backdrop — Misty Ceylon tea hills spanning seamlessly across the closing CTA (on Home) and Footer */}
-      <div className="relative overflow-hidden bg-[#0B3B2E] text-[#F7F5E9]">
+      <div className="relative overflow-hidden bg-forest text-cream">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0"
@@ -31,17 +31,16 @@ export function SiteShell({ children, closingBanner }: SiteShellProps) {
             sizes="100vw"
             className={
               closingBanner
-                ? "object-cover object-[center_28%] opacity-70"
-                : "object-cover object-[center_62%] opacity-40"
+                ? "object-cover object-tea-closing opacity-70"
+                : "object-cover object-tea-footer opacity-40"
             }
           />
           <div
-            className="absolute inset-0"
-            style={{
-              background: closingBanner
-                ? "linear-gradient(to bottom, rgba(11,59,46,0.56) 0%, rgba(11,59,46,0.44) 28%, rgba(11,59,46,0.78) 54%, rgba(11,59,46,0.92) 100%)"
-                : "linear-gradient(to bottom, rgba(11,59,46,0.76) 0%, rgba(11,59,46,0.85) 55%, rgba(11,59,46,0.94) 100%)",
-            }}
+            className={
+              closingBanner
+                ? "bg-twilight-closing absolute inset-0"
+                : "bg-twilight-footer absolute inset-0"
+            }
           />
         </div>
 

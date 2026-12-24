@@ -64,7 +64,7 @@ export default function AdminDashboardPage() {
       {isLoading ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[1, 2, 3, 4].map((n) => (
-            <div key={n} className="h-28 animate-pulse rounded-2xl bg-[#DCE6DF]" />
+            <div key={n} className="h-28 animate-pulse rounded-2xl bg-sage" />
           ))}
         </div>
       ) : error ? (
@@ -81,15 +81,15 @@ export default function AdminDashboardPage() {
               return (
                 <div
                   key={kpi.label}
-                  className="rounded-2xl border border-[#C9D6CE] bg-white p-5"
+                  className="rounded-2xl border border-sage-border bg-white p-5"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[13px] font-medium text-[#14231C]/75">
+                    <span className="text-caption font-medium text-ink/75">
                       {kpi.label}
                     </span>
-                    <Icon className="h-5 w-5 text-[#0B3B2E]" />
+                    <Icon className="h-5 w-5 text-forest" />
                   </div>
-                  <p className="tabular-nums mt-3 font-sans text-[36px] font-bold leading-none text-[#0B3B2E]">
+                  <p className="tabular-nums mt-3 font-sans text-4xl font-bold leading-none text-forest">
                     {kpi.value}
                   </p>
                 </div>
@@ -101,80 +101,80 @@ export default function AdminDashboardPage() {
             <div className="grid gap-4 sm:grid-cols-3">
               <Link
                 href="/admin/suppliers"
-                className="flex items-center justify-between rounded-2xl border border-[#C9D6CE] bg-white p-5 transition-colors hover:border-[#0B3B2E]"
+                className="flex items-center justify-between rounded-2xl border border-sage-border bg-white p-5 transition-colors hover:border-forest"
               >
                 <div className="flex items-center gap-3">
-                  <Building2 className="h-5 w-5 text-[#0B3B2E]" />
+                  <Building2 className="h-5 w-5 text-forest" />
                   <div>
-                    <p className="text-[13px] text-[#14231C]/75">Active suppliers</p>
-                    <p className="tabular-nums text-[20px] font-bold text-[#0B3B2E]">
+                    <p className="text-caption text-ink/75">Active suppliers</p>
+                    <p className="tabular-nums text-xl font-bold text-forest">
                       {data.suppliersCount ?? 0}
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="h-4 w-4 text-[#0B3B2E]" />
+                <ArrowRight className="h-4 w-4 text-forest" />
               </Link>
               <Link
                 href="/admin/content"
-                className="flex items-center justify-between rounded-2xl border border-[#C9D6CE] bg-white p-5 transition-colors hover:border-[#0B3B2E]"
+                className="flex items-center justify-between rounded-2xl border border-sage-border bg-white p-5 transition-colors hover:border-forest"
               >
                 <div className="flex items-center gap-3">
-                  <MessageSquareHeart className="h-5 w-5 text-[#0B3B2E]" />
+                  <MessageSquareHeart className="h-5 w-5 text-forest" />
                   <div>
-                    <p className="text-[13px] text-[#14231C]/75">Pending feedback</p>
-                    <p className="tabular-nums text-[20px] font-bold text-[#0B3B2E]">
+                    <p className="text-caption text-ink/75">Pending feedback</p>
+                    <p className="tabular-nums text-xl font-bold text-forest">
                       {data.pendingTestimonials ?? 0}
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="h-4 w-4 text-[#0B3B2E]" />
+                <ArrowRight className="h-4 w-4 text-forest" />
               </Link>
               <Link
                 href="/admin/enquiries"
-                className="flex items-center justify-between rounded-2xl bg-[#0B3B2E] p-5 text-[#F7F5E9] transition-colors hover:bg-[#0e4a3a]"
+                className="flex items-center justify-between rounded-2xl bg-forest p-5 text-cream transition-colors hover:bg-forest-hover"
               >
                 <div>
-                  <p className="text-[13px] text-[#E3B85C]">Total enquiries logged</p>
-                  <p className="tabular-nums text-[20px] font-bold">{data.totalEnquiries}</p>
+                  <p className="text-caption text-sun-gold">Total enquiries logged</p>
+                  <p className="tabular-nums text-xl font-bold">{data.totalEnquiries}</p>
                 </div>
-                <ArrowRight className="h-4 w-4 text-[#E3B85C]" />
+                <ArrowRight className="h-4 w-4 text-sun-gold" />
               </Link>
             </div>
           ) : (
             <Link
               href="/admin/enquiries"
-              className="flex items-center justify-between rounded-2xl bg-[#0B3B2E] p-5 text-[#F7F5E9] transition-colors hover:bg-[#0e4a3a]"
+              className="flex items-center justify-between rounded-2xl bg-forest p-5 text-cream transition-colors hover:bg-forest-hover"
             >
               <div>
-                <p className="text-[13px] text-[#E3B85C]">
+                <p className="text-caption text-sun-gold">
                   {data.scopedEnquiryType === "visa"
                     ? "Open visa enquiries inbox"
                     : "Open flight enquiries inbox"}
                 </p>
-                <p className="tabular-nums text-[20px] font-bold">
+                <p className="tabular-nums text-xl font-bold">
                   {data.totalEnquiries} enquiries logged
                 </p>
               </div>
-              <ArrowRight className="h-5 w-5 text-[#E3B85C]" />
+              <ArrowRight className="h-5 w-5 text-sun-gold" />
             </Link>
           )}
 
           {/* Recent Enquiries Table */}
-          <div className="overflow-hidden rounded-2xl border border-[#C9D6CE] bg-white">
-            <div className="flex items-center justify-between border-b border-[#DCE6DF] px-6 py-4">
-              <h2 className="font-sans text-[20px] font-bold text-[#0B3B2E]">
+          <div className="overflow-hidden rounded-2xl border border-sage-border bg-white">
+            <div className="flex items-center justify-between border-b border-sage px-6 py-4">
+              <h2 className="font-sans text-xl font-bold text-forest">
                 Recent enquiries &amp; bookings
               </h2>
               <Link
                 href="/admin/enquiries"
-                className="text-[14px] font-semibold text-[#0B3B2E] hover:underline"
+                className="text-sm font-semibold text-forest hover:underline"
               >
                 Open full inbox →
               </Link>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-[13px]">
-                <thead className="bg-[#F7F5E9] text-[#14231C]/75">
+              <table className="w-full text-left text-caption">
+                <thead className="bg-cream text-ink/75">
                   <tr>
                     <th className="px-5 py-3 font-semibold">Booking Ref</th>
                     <th className="px-5 py-3 font-semibold">Customer</th>
@@ -184,40 +184,40 @@ export default function AdminDashboardPage() {
                     <th className="px-5 py-3 font-semibold">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DCE6DF]">
+                <tbody className="divide-y divide-sage">
                   {data.recentEnquiries.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="px-5 py-8 text-center text-[#14231C]/70">
+                      <td colSpan={6} className="px-5 py-8 text-center text-ink/70">
                         No enquiries yet. Submit any public enquiry form to see live bookings here.
                       </td>
                     </tr>
                   ) : (
                     data.recentEnquiries.map((e) => (
-                      <tr key={e.id} className="hover:bg-[#F7F5E9]/70">
-                        <td className="px-5 py-3.5 font-mono font-bold text-[#0B3B2E]">
+                      <tr key={e.id} className="hover:bg-cream/70">
+                        <td className="px-5 py-3.5 font-mono font-bold text-forest">
                           {e.booking_ref}
                         </td>
                         <td className="px-5 py-3.5">
-                          <div className="font-semibold text-[#14231C]">
+                          <div className="font-semibold text-ink">
                             {e.customers?.full_name || "—"}
                           </div>
-                          <div className="text-[#14231C]/70">{e.customers?.email}</div>
+                          <div className="text-ink/70">{e.customers?.email}</div>
                         </td>
                         <td className="px-5 py-3.5 capitalize">
                           {e.enquiry_type.replace("_", " ")}
                         </td>
                         <td className="px-5 py-3.5">
-                          <span className="rounded-full bg-[#DCE6DF] px-2.5 py-0.5 font-semibold capitalize text-[#0B3B2E]">
+                          <span className="rounded-full bg-sage px-2.5 py-0.5 font-semibold capitalize text-forest">
                             {e.status}
                           </span>
                         </td>
-                        <td className="px-5 py-3.5 capitalize text-[#14231C]/75">
+                        <td className="px-5 py-3.5 capitalize text-ink/75">
                           {e.payment_status.replace("_", " ")}
                         </td>
                         <td className="px-5 py-3.5">
                           <Link
                             href={`/admin/enquiries/${e.id}`}
-                            className="font-semibold text-[#0B3B2E] hover:underline"
+                            className="font-semibold text-forest hover:underline"
                           >
                             Manage →
                           </Link>

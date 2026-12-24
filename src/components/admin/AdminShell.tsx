@@ -106,14 +106,14 @@ export function AdminShell({
   }
 
   return (
-    <div className="flex min-h-screen bg-[#F7F5E9]">
+    <div className="flex min-h-screen bg-cream">
       {/* Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col justify-between bg-[#0B3B2E] p-5 text-[#F7F5E9] lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col justify-between bg-forest p-5 text-cream lg:flex">
         <div>
           <Link href="/admin" className="block">
             <Logo variant="light" className="h-12" />
           </Link>
-          <p className="mt-3 text-[13px] font-medium text-[#E3B85C]">
+          <p className="mt-3 text-caption font-medium text-sun-gold">
             {me ? ROLE_LABELS[me.role] : "Central Admin CRM"}
           </p>
 
@@ -128,10 +128,10 @@ export function AdminShell({
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[15px] font-medium transition-colors",
+                    "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-body-sm font-medium transition-colors",
                     active
-                      ? "bg-[#C6923C] font-semibold text-[#14231C]"
-                      : "text-[#F7F5E9]/85 hover:bg-[#072B21] hover:text-white"
+                      ? "bg-gold font-semibold text-ink"
+                      : "text-cream/85 hover:bg-forest-deep hover:text-white"
                   )}
                 >
                   <Icon className="h-4 w-4" />
@@ -142,13 +142,13 @@ export function AdminShell({
           </nav>
         </div>
 
-        <div className="space-y-2 border-t border-[#F7F5E9]/15 pt-4">
+        <div className="space-y-2 border-t border-cream/15 pt-4">
           {me && (
-            <div className="mb-2 rounded-xl bg-[#072B21] px-3.5 py-2.5">
-              <p className="truncate text-xs font-semibold text-[#F7F5E9]">
+            <div className="mb-2 rounded-xl bg-forest-deep px-3.5 py-2.5">
+              <p className="truncate text-xs font-semibold text-cream">
                 {me.full_name || me.email.split("@")[0]}
               </p>
-              <p className="truncate text-[11px] text-[#F7F5E9]/70">
+              <p className="truncate text-2xs text-cream/70">
                 {me.email}
               </p>
             </div>
@@ -157,15 +157,15 @@ export function AdminShell({
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium text-[#F7F5E9]/85 transition-colors hover:bg-[#072B21]"
+            className="flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium text-cream/85 transition-colors hover:bg-forest-deep"
           >
-            <ExternalLink className="h-3.5 w-3.5 text-[#E3B85C]" />
+            <ExternalLink className="h-3.5 w-3.5 text-sun-gold" />
             View Public Site
           </Link>
           <button
             type="button"
             onClick={handleSignOut}
-            className="flex w-full items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium text-[#F7F5E9]/85 transition-colors hover:bg-red-900/40"
+            className="flex w-full items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium text-cream/85 transition-colors hover:bg-red-900/40"
           >
             <LogOut className="h-3.5 w-3.5" />
             Sign Out
@@ -175,13 +175,13 @@ export function AdminShell({
 
       {/* Main Content */}
       <div className="flex flex-1 flex-col">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#C9D6CE] bg-white px-6 py-4">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-sage-border bg-white px-6 py-4">
           <div>
-            <h1 className="font-display text-[32px] font-normal leading-tight text-[#0B3B2E] sm:text-[38px]">
+            <h1 className="font-display text-heading-sm font-normal leading-tight text-forest sm:text-heading-md">
               {title}
             </h1>
             {subtitle && (
-              <p className="text-[14px] text-[#14231C]/75">{subtitle}</p>
+              <p className="text-sm text-ink/75">{subtitle}</p>
             )}
           </div>
           <div className="flex flex-wrap items-center gap-2 lg:hidden">
@@ -189,7 +189,7 @@ export function AdminShell({
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-full border border-[#C9D6CE] px-3 py-1 text-xs font-semibold text-[#0B3B2E]"
+                className="rounded-full border border-sage-border px-3 py-1 text-xs font-semibold text-forest"
               >
                 {item.label}
               </Link>
@@ -197,7 +197,7 @@ export function AdminShell({
             <button
               type="button"
               onClick={handleSignOut}
-              className="rounded-full bg-[#0B3B2E] px-3 py-1 text-xs font-semibold text-[#F7F5E9]"
+              className="rounded-full bg-forest px-3 py-1 text-xs font-semibold text-cream"
             >
               Sign Out
             </button>

@@ -32,7 +32,7 @@ export default async function VisaServicesPage() {
   return (
     <SiteShell>
       <HeroChoreography>
-        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#F7F5E9]">
+        <section className="relative overflow-hidden bg-forest py-20 text-cream">
           <div data-hero-bg className="absolute inset-0">
             <Image
               src="/images/intl-europe.jpg"
@@ -52,20 +52,20 @@ export default async function VisaServicesPage() {
             />
             <p
               data-hero-support
-              className="text-[15px] font-medium text-[#E3B85C]"
+              className="text-body-sm font-medium text-sun-gold"
             >
               Asia · Middle East · Europe · Global
             </p>
             <h1
               data-hero-lead
-              className="mt-2 font-display text-[44px] font-normal leading-[1.04] sm:text-[64px] lg:text-[76px]"
+              className="mt-2 font-display text-display-sm font-normal leading-display sm:text-display-xl lg:text-display-hero"
             >
               Visa help for 22{" "}
-              <em className="italic text-[#E3B85C]">countries</em>
+              <em className="italic text-sun-gold">countries</em>
             </h1>
             <p
               data-hero-support
-              className="mt-4 text-[17px] leading-relaxed text-[#F7F5E9]/88"
+              className="mt-4 text-body leading-relaxed text-cream/88"
             >
               Clear checklists, official embassy links, appointment guidance,
               and careful form checks. The embassy always makes the final

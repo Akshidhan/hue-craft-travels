@@ -41,7 +41,7 @@ export function VisaSpotlightSection({
   });
 
   return (
-    <section className="overflow-visible bg-[#F7F5E9] py-20 lg:py-24">
+    <section className="overflow-visible bg-cream py-20 lg:py-24">
       <div className="section-container">
         <SectionHeading
           title={
@@ -67,10 +67,10 @@ export function VisaSpotlightSection({
               aria-pressed={region === r}
               onClick={() => setRegion(r)}
               className={cn(
-                "press-feedback min-h-11 rounded-full px-5 py-2 text-[15px] font-medium",
+                "press-feedback min-h-11 rounded-full px-5 py-2 text-body-sm font-medium",
                 region === r
-                  ? "bg-[#0B3B2E] text-[#F7F5E9]"
-                  : "border border-[#0B3B2E]/20 bg-[#DCE6DF] text-[#14231C] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
+                  ? "bg-forest text-cream"
+                  : "border border-forest/20 bg-sage text-ink hover:border-forest hover:text-forest"
               )}
             >
               {r}
@@ -104,19 +104,19 @@ export function VisaSpotlightSection({
             {Array.from({ length: 4 }).map((_, idx) => (
               <div
                 key={idx}
-                className="flex h-60 flex-col justify-between rounded-2xl border border-[#C9D6CE] bg-white p-5"
+                className="flex h-60 flex-col justify-between rounded-2xl border border-sage-border bg-white p-5"
               >
                 <div className="space-y-3">
-                  <div className="h-5 w-16 rounded-full bg-[#DCE6DF]" />
-                  <div className="h-6 w-32 rounded bg-[#DCE6DF]" />
-                  <div className="h-3 w-full rounded bg-[#F7F5E9]" />
+                  <div className="h-5 w-16 rounded-full bg-sage" />
+                  <div className="h-6 w-32 rounded bg-sage" />
+                  <div className="h-3 w-full rounded bg-cream" />
                 </div>
-                <div className="h-3 w-28 rounded bg-[#DCE6DF]" />
+                <div className="h-3 w-28 rounded bg-sage" />
               </div>
             ))}
           </div>
         ) : orderedCountries.length === 0 ? (
-          <p className="mt-7 rounded-2xl border border-[#C9D6CE] bg-white p-6 text-[15px] text-[#14231C]/75">
+          <p className="mt-7 rounded-2xl border border-sage-border bg-white p-6 text-body-sm text-ink/75">
             No published visa guides found for {region}.
           </p>
         ) : (
@@ -139,9 +139,9 @@ export function VisaSpotlightSection({
           </div>
         )}
 
-        <div className="mt-10 flex items-start gap-3 rounded-2xl border border-[#C9D6CE] bg-[#DCE6DF]/70 p-4 text-[14px] leading-relaxed text-[#14231C]/85">
+        <div className="mt-10 flex items-start gap-3 rounded-2xl border border-sage-border bg-sage/70 p-4 text-sm leading-relaxed text-ink/85">
           <ShieldCheck
-            className="mt-0.5 h-4 w-4 shrink-0 text-[#0B3B2E]"
+            className="mt-0.5 h-4 w-4 shrink-0 text-forest"
             aria-hidden="true"
           />
           <p>{siteConfig.legal.visaDisclaimer}</p>

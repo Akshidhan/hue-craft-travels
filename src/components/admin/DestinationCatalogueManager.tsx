@@ -182,7 +182,7 @@ export function DestinationCatalogueManager({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#C9D6CE] bg-white p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sage-border bg-white p-4">
         <div className="flex flex-wrap gap-2">
           {(
             [
@@ -210,8 +210,8 @@ export function DestinationCatalogueManager({
               className={cn(
                 "press-feedback rounded-full px-4 py-2 text-xs font-semibold",
                 subTab === id
-                  ? "bg-[#0B3B2E] text-white"
-                  : "border border-[#C9D6CE] bg-[#F7F5E9] text-[#0B3B2E] hover:border-[#0B3B2E]"
+                  ? "bg-forest text-white"
+                  : "border border-sage-border bg-cream text-forest hover:border-forest"
               )}
             >
               {label}
@@ -219,14 +219,14 @@ export function DestinationCatalogueManager({
           ))}
         </div>
 
-        <div className="relative min-w-[220px]">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#14231C]/55" />
+        <div className="relative min-w-55">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink/55" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search catalogue..."
-            className="w-full rounded-full border border-[#C9D6CE] bg-[#F7F5E9] py-2 pl-8 pr-3 text-xs text-[#14231C] outline-none focus:border-[#0B3B2E]"
+            className="w-full rounded-full border border-sage-border bg-cream py-2 pl-8 pr-3 text-xs text-ink outline-none focus:border-forest"
           />
         </div>
       </div>
@@ -235,13 +235,13 @@ export function DestinationCatalogueManager({
       {subTab === "categories" && (
         <div className="space-y-5">
           {/* Category Selector + Public Advisory Editor */}
-          <div className="rounded-2xl border border-[#C9D6CE] bg-white p-5 space-y-4">
+          <div className="rounded-2xl border border-sage-border bg-white p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="font-sans text-lg font-bold text-[#0B3B2E]">
+                <h2 className="font-sans text-lg font-bold text-forest">
                   Sri Lanka Places by Category &amp; Staff Advisories
                 </h2>
-                <p className="text-xs text-[#14231C]/70">
+                <p className="text-xs text-ink/70">
                   Toggle route availability (e.g. Kandy–Ella train once restored)
                   and manage private staff-only tips (never shown to public
                   visitors).
@@ -251,7 +251,7 @@ export function DestinationCatalogueManager({
                 value={activeCategorySlug}
                 onChange={(e) => setSelectedCategorySlug(e.target.value)}
                 aria-label="Select Sri Lanka category"
-                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2 text-xs font-semibold text-[#0B3B2E]"
+                className="rounded-xl border border-sage-border bg-cream px-3.5 py-2 text-xs font-semibold text-forest"
               >
                 {sortedCategories.map((cat) => (
                   <option key={cat.slug} value={cat.slug}>
@@ -262,8 +262,8 @@ export function DestinationCatalogueManager({
             </div>
 
             {activeCategory && (
-              <div className="rounded-xl border border-[#DCE6DF] bg-[#F7F5E9] p-3.5">
-                <label className="block text-[11px] font-semibold text-[#0B3B2E]">
+              <div className="rounded-xl border border-sage bg-cream p-3.5">
+                <label className="block text-2xs font-semibold text-forest">
                   Public Travel Update Banner for &ldquo;{activeCategory.name}
                   &rdquo; (leave blank if none)
                 </label>
@@ -280,7 +280,7 @@ export function DestinationCatalogueManager({
                       }))
                     }
                     placeholder="Optional public traveller advisory (e.g. rail status or monsoon season note)..."
-                    className="flex-1 rounded-xl border border-[#C9D6CE] bg-white px-3 py-2 text-xs text-[#14231C]"
+                    className="flex-1 rounded-xl border border-sage-border bg-white px-3 py-2 text-xs text-ink"
                   />
                   <button
                     type="button"
@@ -303,7 +303,7 @@ export function DestinationCatalogueManager({
                         }
                       );
                     }}
-                    className="rounded-full bg-[#0B3B2E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#125442]"
+                    className="rounded-full bg-forest px-4 py-2 text-xs font-semibold text-white hover:bg-forest-mid"
                   >
                     Save Banner
                   </button>
@@ -342,40 +342,40 @@ export function DestinationCatalogueManager({
                   }
                 );
               }}
-              className="grid gap-2.5 border-t border-[#DCE6DF] pt-4 sm:grid-cols-2 lg:grid-cols-5"
+              className="grid gap-2.5 border-t border-sage pt-4 sm:grid-cols-2 lg:grid-cols-5"
             >
               <input
                 required
                 value={newCatPlaceName}
                 onChange={(e) => setNewCatPlaceName(e.target.value)}
                 placeholder="Place / Route name *"
-                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
+                className="rounded-xl border border-sage-border bg-cream px-3 py-2 text-xs text-ink"
               />
               <input
                 required
                 value={newCatPlaceHighlights}
                 onChange={(e) => setNewCatPlaceHighlights(e.target.value)}
                 placeholder="What for / Highlights *"
-                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
+                className="rounded-xl border border-sage-border bg-cream px-3 py-2 text-xs text-ink"
               />
               <input
                 value={newCatPlaceMonths}
                 onChange={(e) => setNewCatPlaceMonths(e.target.value)}
                 placeholder="Best months (optional)"
-                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
+                className="rounded-xl border border-sage-border bg-cream px-3 py-2 text-xs text-ink"
               />
               <input
                 value={newCatPlaceStaffNote}
                 onChange={(e) => setNewCatPlaceStaffNote(e.target.value)}
                 placeholder="Private staff-only note (optional)"
-                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
+                className="rounded-xl border border-sage-border bg-cream px-3 py-2 text-xs text-ink"
               />
               <button
                 type="submit"
                 disabled={catPlaceMut.create.isPending}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0B3B2E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#125442]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-forest px-4 py-2 text-xs font-semibold text-white hover:bg-forest-mid"
               >
-                <Plus className="h-3.5 w-3.5 text-[#E3B85C]" />
+                <Plus className="h-3.5 w-3.5 text-sun-gold" />
                 Add Place
               </button>
             </form>
@@ -394,27 +394,27 @@ export function DestinationCatalogueManager({
               return (
                 <div
                   key={entry.id}
-                  className="rounded-2xl border border-[#C9D6CE] bg-white p-4 space-y-3"
+                  className="rounded-2xl border border-sage-border bg-white p-4 space-y-3"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-sans text-base font-bold text-[#0B3B2E]">
+                        <h3 className="font-sans text-base font-bold text-forest">
                           {entry.place_name}
                         </h3>
                         {entry.best_months && (
-                          <span className="rounded-full bg-[#DCE6DF] px-2.5 py-0.5 text-[11px] font-semibold text-[#0B3B2E]">
+                          <span className="rounded-full bg-sage px-2.5 py-0.5 text-2xs font-semibold text-forest">
                             {entry.best_months}
                           </span>
                         )}
                         {!entry.is_available && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900 ring-1 ring-amber-300">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-2xs font-semibold text-amber-900 ring-1 ring-amber-300">
                             <AlertTriangle className="h-3 w-3" />
                             Unavailable to sell
                           </span>
                         )}
                       </div>
-                      <p className="mt-0.5 text-xs text-[#14231C]/75">
+                      <p className="mt-0.5 text-xs text-ink/75">
                         {entry.highlights}
                       </p>
                     </div>
@@ -441,9 +441,9 @@ export function DestinationCatalogueManager({
                           )
                         }
                         className={cn(
-                          "inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold",
+                          "inline-flex items-center gap-1 rounded-full px-3 py-1 text-2xs font-semibold",
                           entry.is_available
-                            ? "border border-[#C9D6CE] bg-[#F7F5E9] text-[#0B3B2E]"
+                            ? "border border-sage-border bg-cream text-forest"
                             : "bg-amber-200 text-amber-950"
                         )}
                       >
@@ -465,9 +465,9 @@ export function DestinationCatalogueManager({
                           })
                         }
                         className={cn(
-                          "rounded-full px-3 py-1 text-[11px] font-semibold",
+                          "rounded-full px-3 py-1 text-2xs font-semibold",
                           entry.is_published
-                            ? "bg-[#0B3B2E] text-white"
+                            ? "bg-forest text-white"
                             : "bg-red-100 text-red-700"
                         )}
                       >
@@ -488,8 +488,8 @@ export function DestinationCatalogueManager({
                   </div>
 
                   {/* Private Staff-Only Note Field */}
-                  <div className="flex flex-col gap-2 rounded-xl border border-[#DCE6DF] bg-[#F7F5E9]/80 p-2.5 sm:flex-row sm:items-center">
-                    <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-[#0B3B2E]">
+                  <div className="flex flex-col gap-2 rounded-xl border border-sage bg-cream/80 p-2.5 sm:flex-row sm:items-center">
+                    <span className="inline-flex shrink-0 items-center gap-1 text-2xs font-semibold text-forest">
                       <Lock className="h-3 w-3" />
                       Staff-only note:
                     </span>
@@ -502,7 +502,7 @@ export function DestinationCatalogueManager({
                         }))
                       }
                       placeholder="Internal guidance (hidden from public website)..."
-                      className="flex-1 bg-transparent text-xs text-[#14231C] outline-none"
+                      className="flex-1 bg-transparent text-xs text-ink outline-none"
                     />
                     {noteChanged && (
                       <button
@@ -527,7 +527,7 @@ export function DestinationCatalogueManager({
                             }
                           )
                         }
-                        className="rounded-full bg-[#C6923C] px-3 py-1 text-[11px] font-semibold text-[#14231C]"
+                        className="rounded-full bg-gold px-3 py-1 text-2xs font-semibold text-ink"
                       >
                         Save Note
                       </button>
@@ -567,21 +567,21 @@ export function DestinationCatalogueManager({
                 }
               );
             }}
-            className="grid gap-3 rounded-2xl border border-[#C9D6CE] bg-white p-5 sm:grid-cols-4"
+            className="grid gap-3 rounded-2xl border border-sage-border bg-white p-5 sm:grid-cols-4"
           >
             <input
               required
               value={newPlaceName}
               onChange={(e) => setNewPlaceName(e.target.value)}
               placeholder="New Sri Lanka place *"
-              className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
+              className="rounded-xl border border-sage-border bg-cream px-3 py-2 text-xs text-ink"
             />
             <select
               value={newPlaceProvince}
               onChange={(e) =>
                 setNewPlaceProvince(e.target.value as SriLankaProvince)
               }
-              className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
+              className="rounded-xl border border-sage-border bg-cream px-3 py-2 text-xs text-ink"
             >
               {SRI_LANKA_PROVINCES.map((p) => (
                 <option key={p} value={p}>
@@ -593,14 +593,14 @@ export function DestinationCatalogueManager({
               value={newPlaceHighlight}
               onChange={(e) => setNewPlaceHighlight(e.target.value)}
               placeholder="Short highlight"
-              className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
+              className="rounded-xl border border-sage-border bg-cream px-3 py-2 text-xs text-ink"
             />
             <button
               type="submit"
               disabled={provinceMut.create.isPending}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0B3B2E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#125442]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-forest px-4 py-2 text-xs font-semibold text-white hover:bg-forest-mid"
             >
-              <Plus className="h-3.5 w-3.5 text-[#E3B85C]" />
+              <Plus className="h-3.5 w-3.5 text-sun-gold" />
               Add Place
             </button>
           </form>
@@ -614,8 +614,8 @@ export function DestinationCatalogueManager({
                 className={cn(
                   "rounded-full px-3 py-1.5 text-xs font-semibold",
                   provinceFilter === p
-                    ? "bg-[#0B3B2E] text-white"
-                    : "border border-[#C9D6CE] bg-white text-[#14231C]/75"
+                    ? "bg-forest text-white"
+                    : "border border-sage-border bg-white text-ink/75"
                 )}
               >
                 {p === "All" ? "All Provinces" : p.replace(" Province", "")}
@@ -627,27 +627,27 @@ export function DestinationCatalogueManager({
             {filteredProvinces.map((place) => (
               <div
                 key={place.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#C9D6CE] bg-white p-4"
+                className="flex flex-col justify-between rounded-2xl border border-sage-border bg-white p-4"
               >
                 <div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0B3B2E]/80">
+                  <span className="inline-flex items-center gap-1 text-2xs font-semibold text-forest/80">
                     <MapPin className="h-3 w-3" />
                     {place.province}
                     {place.secondary_province
                       ? ` · ${place.secondary_province.replace(" Province", "")}`
                       : ""}
                   </span>
-                  <h3 className="mt-1 font-sans text-base font-bold text-[#0B3B2E]">
+                  <h3 className="mt-1 font-sans text-base font-bold text-forest">
                     {place.name}
                   </h3>
                   {place.highlight && (
-                    <p className="mt-0.5 text-xs text-[#14231C]/70">
+                    <p className="mt-0.5 text-xs text-ink/70">
                       {place.highlight}
                     </p>
                   )}
                 </div>
 
-                <div className="mt-3 flex items-center justify-between border-t border-[#DCE6DF] pt-2.5">
+                <div className="mt-3 flex items-center justify-between border-t border-sage pt-2.5">
                   <button
                     type="button"
                     onClick={() =>
@@ -657,9 +657,9 @@ export function DestinationCatalogueManager({
                       })
                     }
                     className={cn(
-                      "rounded-full px-3 py-1 text-[11px] font-semibold",
+                      "rounded-full px-3 py-1 text-2xs font-semibold",
                       place.is_published
-                        ? "bg-[#0B3B2E] text-white"
+                        ? "bg-forest text-white"
                         : "bg-red-100 text-red-700"
                     )}
                   >
@@ -708,21 +708,21 @@ export function DestinationCatalogueManager({
                 }
               );
             }}
-            className="grid gap-3 rounded-2xl border border-[#C9D6CE] bg-white p-5 sm:grid-cols-3"
+            className="grid gap-3 rounded-2xl border border-sage-border bg-white p-5 sm:grid-cols-3"
           >
             <input
               required
               value={newCountry}
               onChange={(e) => setNewCountry(e.target.value)}
               placeholder="New international country *"
-              className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
+              className="rounded-xl border border-sage-border bg-cream px-3 py-2 text-xs text-ink"
             />
             <select
               value={newContinent}
               onChange={(e) =>
                 setNewContinent(e.target.value as ContinentName)
               }
-              className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
+              className="rounded-xl border border-sage-border bg-cream px-3 py-2 text-xs text-ink"
             >
               {CONTINENTS.map((c) => (
                 <option key={c} value={c}>
@@ -733,9 +733,9 @@ export function DestinationCatalogueManager({
             <button
               type="submit"
               disabled={intlMut.create.isPending}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0B3B2E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#125442]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-forest px-4 py-2 text-xs font-semibold text-white hover:bg-forest-mid"
             >
-              <Plus className="h-3.5 w-3.5 text-[#E3B85C]" />
+              <Plus className="h-3.5 w-3.5 text-sun-gold" />
               Add Country
             </button>
           </form>
@@ -749,8 +749,8 @@ export function DestinationCatalogueManager({
                 className={cn(
                   "rounded-full px-3 py-1.5 text-xs font-semibold",
                   continentFilter === c
-                    ? "bg-[#0B3B2E] text-white"
-                    : "border border-[#C9D6CE] bg-white text-[#14231C]/75"
+                    ? "bg-forest text-white"
+                    : "border border-sage-border bg-white text-ink/75"
                 )}
               >
                 {c}
@@ -762,14 +762,14 @@ export function DestinationCatalogueManager({
             {filteredIntl.map((dest) => (
               <div
                 key={dest.id}
-                className="flex items-center justify-between gap-2 rounded-2xl border border-[#C9D6CE] bg-white px-4 py-3"
+                className="flex items-center justify-between gap-2 rounded-2xl border border-sage-border bg-white px-4 py-3"
               >
                 <div className="min-w-0">
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#0B3B2E]/75">
+                  <span className="inline-flex items-center gap-1 text-3xs font-semibold text-forest/75">
                     <Globe2 className="h-3 w-3" />
                     {dest.continent}
                   </span>
-                  <p className="truncate font-sans text-sm font-bold text-[#0B3B2E]">
+                  <p className="truncate font-sans text-sm font-bold text-forest">
                     {dest.country_name}
                   </p>
                 </div>
@@ -784,9 +784,9 @@ export function DestinationCatalogueManager({
                       })
                     }
                     className={cn(
-                      "rounded-full px-2.5 py-1 text-[11px] font-semibold",
+                      "rounded-full px-2.5 py-1 text-2xs font-semibold",
                       dest.is_published
-                        ? "bg-[#0B3B2E] text-white"
+                        ? "bg-forest text-white"
                         : "bg-red-100 text-red-700"
                     )}
                   >

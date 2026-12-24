@@ -28,7 +28,7 @@ export function CurrencySwitcher({
       aria-label="Select display currency"
       title={rateLabel}
       className={cn(
-        "inline-flex items-center rounded-full border border-[#0B3B2E]/15 bg-[#DCE6DF] p-1",
+        "inline-flex items-center rounded-full border border-forest/15 bg-sage p-1",
         className
       )}
     >
@@ -46,8 +46,8 @@ export function CurrencySwitcher({
                 ? "min-h-8 px-2.5 text-xs"
                 : "min-h-9 px-3 text-xs sm:text-sm",
               active
-                ? "bg-[#0B3B2E] text-[#F7F5E9]"
-                : "text-[#14231C]/80 hover:text-[#0B3B2E]"
+                ? "bg-forest text-cream"
+                : "text-ink/80 hover:text-forest"
             )}
           >
             {code}

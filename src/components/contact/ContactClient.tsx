@@ -72,20 +72,20 @@ export function ContactClient() {
       <div className="grid gap-10 lg:grid-cols-12">
         {/* Direct Contact Details */}
         <div className="space-y-5 lg:col-span-5">
-          <div className="rounded-3xl bg-[#0B3B2E] p-8 text-[#F7F5E9]">
-            <p className="text-[14px] font-medium text-[#E3B85C]">
+          <div className="rounded-3xl bg-forest p-8 text-cream">
+            <p className="text-sm font-medium text-sun-gold">
               Colombo travel desk
             </p>
-            <h2 className="mt-2 font-display text-[36px] font-normal leading-tight">
-              Reach our team <em className="italic text-[#E3B85C]">directly</em>
+            <h2 className="mt-2 font-display text-4xl font-normal leading-tight">
+              Reach our team <em className="italic text-sun-gold">directly</em>
             </h2>
-            <ul className="mt-6 space-y-4 text-[15px] text-[#F7F5E9]/88">
+            <ul className="mt-6 space-y-4 text-body-sm text-cream/88">
               <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#E3B85C]" />
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-sun-gold" />
                 <span>{siteConfig.contact.address}</span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="h-5 w-5 shrink-0 text-[#E3B85C]" />
+                <Phone className="h-5 w-5 shrink-0 text-sun-gold" />
                 <a
                   href={`tel:${siteConfig.contact.phoneDisplay.replace(/\s+/g, "")}`}
                   className="inline-flex min-h-10 items-center tabular-nums hover:underline"
@@ -94,7 +94,7 @@ export function ContactClient() {
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <Mail className="h-5 w-5 shrink-0 text-[#E3B85C]" />
+                <Mail className="h-5 w-5 shrink-0 text-sun-gold" />
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
                   className="inline-flex min-h-10 items-center hover:underline"
@@ -103,7 +103,7 @@ export function ContactClient() {
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#E3B85C]" />
+                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-sun-gold" />
                 <span>{siteConfig.contact.hours}</span>
               </li>
             </ul>
@@ -123,17 +123,17 @@ export function ContactClient() {
         </div>
 
         {/* Contact Form */}
-        <div className="rounded-3xl border border-[#C9D6CE] bg-white p-6 shadow-md sm:p-10 lg:col-span-7">
+        <div className="rounded-3xl border border-sage-border bg-white p-6 shadow-md sm:p-10 lg:col-span-7">
           {enquiryMutation.isSuccess ? (
             <SettleIn scale={0.97} className="py-10 text-center">
-              <CheckCircle2 className="mx-auto h-12 w-12 text-[#0B3B2E]" aria-hidden="true" />
-              <p className="mt-3 text-[14px] font-medium text-[#0B3B2E]">
+              <CheckCircle2 className="mx-auto h-12 w-12 text-forest" aria-hidden="true" />
+              <p className="mt-3 text-sm font-medium text-forest">
                 Message logged
               </p>
-              <h2 className="mt-1 font-display text-[36px] font-normal text-[#0B3B2E]">
+              <h2 className="mt-1 font-display text-4xl font-normal text-forest">
                 Ref: {enquiryMutation.data.bookingRef}
               </h2>
-              <p className="mx-auto mt-2 max-w-md text-[15px] text-[#14231C]/80">
+              <p className="mx-auto mt-2 max-w-md text-body-sm text-ink/80">
                 {enquiryMutation.data.message}
               </p>
             </SettleIn>
@@ -148,23 +148,23 @@ export function ContactClient() {
                 className="hidden"
                 aria-hidden="true"
               />
-              <h2 className="font-display text-[34px] font-normal leading-tight text-[#0B3B2E]">
+              <h2 className="font-display text-heading font-normal leading-tight text-forest">
                 Send us a <em className="italic">message</em>
               </h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-[14px] font-semibold text-[#14231C]">
+                  <label className="block text-sm font-semibold text-ink">
                     Full Name *
                   </label>
                   <input
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                    className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-[14px] font-semibold text-[#14231C]">
+                  <label className="block text-sm font-semibold text-ink">
                     Email Address *
                   </label>
                   <input
@@ -172,22 +172,22 @@ export function ContactClient() {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                    className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-[14px] font-semibold text-[#14231C]">
+                  <label className="block text-sm font-semibold text-ink">
                     Phone / WhatsApp *
                   </label>
                   <input
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                    className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-[14px] font-semibold text-[#14231C]">
+                  <label className="block text-sm font-semibold text-ink">
                     Subject *
                   </label>
                   <input
@@ -195,12 +195,12 @@ export function ContactClient() {
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder="Tours, Visa, Flights, Corporate Partnership..."
-                    className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                    className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-[14px] font-semibold text-[#14231C]">
+                <label className="block text-sm font-semibold text-ink">
                   Message *
                 </label>
                 <textarea
@@ -208,7 +208,7 @@ export function ContactClient() {
                   rows={4}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] focus:bg-white sm:text-sm"
+                  className="mt-1 w-full rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-base outline-none focus:border-forest focus:bg-white sm:text-sm"
                 />
               </div>
 
@@ -223,7 +223,7 @@ export function ContactClient() {
                 disabled={enquiryMutation.isPending}
                 className="btn-main disabled:opacity-60"
               >
-                <Send className="h-4 w-4 text-[#E3B85C]" />
+                <Send className="h-4 w-4 text-sun-gold" />
                 {enquiryMutation.isPending ? "Sending..." : "Send message"}
               </button>
             </form>
@@ -234,16 +234,16 @@ export function ContactClient() {
       {/* Customer Feedback / Review Section */}
       <section
         id="feedback"
-        className="rounded-3xl border border-[#C9D6CE] bg-[#DCE6DF] p-6 sm:p-10"
+        className="rounded-3xl border border-sage-border bg-sage p-6 sm:p-10"
       >
         <div className="max-w-2xl">
-          <p className="text-[14px] font-medium text-[#0B3B2E]">
+          <p className="text-sm font-medium text-forest">
             Traveller reviews
           </p>
-          <h2 className="mt-1 font-display text-[34px] font-normal leading-tight text-[#0B3B2E] sm:text-[44px]">
+          <h2 className="mt-1 font-display text-heading font-normal leading-tight text-forest sm:text-display-sm">
             Travelled with <em className="italic">elsewhere?</em>
           </h2>
-          <p className="mt-2 text-[15px] text-[#14231C]/80">
+          <p className="mt-2 text-body-sm text-ink/80">
             Verified traveller reviews help future guests plan with confidence.
           </p>
         </div>
@@ -251,7 +251,7 @@ export function ContactClient() {
         {feedbackMutation.isSuccess ? (
           <SettleIn
             scale={0.98}
-            className="mt-6 rounded-2xl bg-white p-6 text-[15px] font-medium text-[#0B3B2E]"
+            className="mt-6 rounded-2xl bg-white p-6 text-body-sm font-medium text-forest"
           >
             ✓ {feedbackMutation.data.message}
           </SettleIn>
@@ -274,24 +274,24 @@ export function ContactClient() {
               value={fbName}
               onChange={(e) => setFbName(e.target.value)}
               placeholder="Your Name *"
-              className="rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] sm:text-sm"
+              className="rounded-xl border border-sage-border bg-white px-3.5 py-2.5 text-base outline-none focus:border-forest sm:text-sm"
             />
             <input
               required
               value={fbCountry}
               onChange={(e) => setFbCountry(e.target.value)}
               placeholder="Country (e.g., Sri Lanka, UK) *"
-              className="rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] sm:text-sm"
+              className="rounded-xl border border-sage-border bg-white px-3.5 py-2.5 text-base outline-none focus:border-forest sm:text-sm"
             />
             <input
               required
               value={fbTrip}
               onChange={(e) => setFbTrip(e.target.value)}
               placeholder="Trip / Service Used *"
-              className="rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] sm:text-sm"
+              className="rounded-xl border border-sage-border bg-white px-3.5 py-2.5 text-base outline-none focus:border-forest sm:text-sm"
             />
             <div className="flex items-center gap-2 sm:col-span-3">
-              <span className="text-[14px] font-semibold text-[#0B3B2E]">
+              <span className="text-sm font-semibold text-forest">
                 Rating:
               </span>
               {[1, 2, 3, 4, 5].map((star) => (
@@ -305,8 +305,8 @@ export function ContactClient() {
                   <Star
                     className={`h-5 w-5 ${
                       star <= fbRating
-                        ? "fill-[#0B3B2E] text-[#0B3B2E]"
-                        : "text-[#14231C]/35"
+                        ? "fill-forest text-forest"
+                        : "text-ink/35"
                     }`}
                   />
                 </button>
@@ -318,7 +318,7 @@ export function ContactClient() {
               value={fbQuote}
               onChange={(e) => setFbQuote(e.target.value)}
               placeholder="Tell us about your journey, guide, visa help, or vehicle service..."
-              className="rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-base outline-none focus:border-[#0B3B2E] sm:col-span-3 sm:text-sm"
+              className="rounded-xl border border-sage-border bg-white px-3.5 py-2.5 text-base outline-none focus:border-forest sm:col-span-3 sm:text-sm"
             />
             {feedbackMutation.isError && (
               <p className="text-sm font-medium text-red-700 sm:col-span-3">

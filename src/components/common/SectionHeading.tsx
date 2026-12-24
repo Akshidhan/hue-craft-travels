@@ -40,7 +40,7 @@ export function SectionHeading({
           <p
             className={cn(
               "text-sm font-medium",
-              isDark ? "text-[#E3B85C]" : "text-[#0B3B2E]"
+              isDark ? "text-sun-gold" : "text-forest"
             )}
           >
             {eyebrow}
@@ -48,8 +48,8 @@ export function SectionHeading({
         )}
         <h2
           className={cn(
-            "mt-1.5 font-display text-[34px] font-normal leading-[1.08] tracking-[-0.015em] sm:text-[44px] lg:text-[52px]",
-            isDark ? "text-[#F7F5E9]" : "text-[#0B3B2E]"
+            "mt-1.5 font-display text-heading font-normal leading-heading tracking-display sm:text-display-sm lg:text-display-md",
+            isDark ? "text-cream" : "text-forest"
           )}
         >
           {title}
@@ -57,8 +57,8 @@ export function SectionHeading({
         {subtitle && (
           <p
             className={cn(
-              "mt-3.5 text-[17px] leading-relaxed",
-              isDark ? "text-[#F7F5E9]/85" : "text-[#14231C]/80"
+              "mt-3.5 text-body leading-relaxed",
+              isDark ? "text-cream/85" : "text-ink/80"
             )}
           >
             {subtitle}

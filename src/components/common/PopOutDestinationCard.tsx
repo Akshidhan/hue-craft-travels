@@ -193,10 +193,10 @@ export function PopOutDestinationCard({
 
   const frameHeight =
     size === "large"
-      ? "min-h-[340px] lg:h-full lg:min-h-[500px]"
+      ? "min-h-85 lg:h-full lg:min-h-125"
       : size === "compact"
-        ? "min-h-[215px]"
-        : "min-h-[240px]";
+        ? "min-h-54"
+        : "min-h-60";
 
   const subjectOverflowOffset =
     size === "large"
@@ -216,7 +216,7 @@ export function PopOutDestinationCard({
     >
       <div
         className={cn(
-          "relative flex flex-1 flex-col justify-between overflow-visible rounded-2xl border border-[#0B3B2E]/20 bg-[#0B3B2E] shadow-lg shadow-[#0B3B2E]/14 transition-colors duration-200 group-hover:border-[#E3B85C]/80",
+          "relative flex flex-1 flex-col justify-between overflow-visible rounded-2xl border border-forest/20 bg-forest shadow-lg shadow-forest/14 transition-colors duration-200 group-hover:border-sun-gold/80",
           frameHeight
         )}
       >
@@ -224,7 +224,7 @@ export function PopOutDestinationCard({
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
           <div
             ref={bgHoverRef}
-            className="relative h-full w-full scale-[1.02]"
+            className="relative h-full w-full scale-102"
           >
             <Image
               src={bgImageUrl || "/images/hero-sigiriya-bg.jpg"}
@@ -238,23 +238,23 @@ export function PopOutDestinationCard({
 
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center_60%,rgba(227,184,92,0.2)_0%,rgba(11,59,46,0.18)_52%,rgba(11,59,46,0.52)_100%)]"
+            className="absolute inset-0 bg-popout-vignette"
           />
 
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#0B3B2E]/60 to-transparent"
+            className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-forest/60 to-transparent"
           />
         </div>
 
         {/* Top Badges inside Card Frame */}
         <div className="relative z-10 flex items-start justify-between gap-2 p-4">
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#F7F5E9]/20 bg-[#0B3B2E]/80 px-3 py-1 text-xs font-medium text-[#E3B85C] backdrop-blur-xs">
+          <span className="inline-flex items-center gap-1 rounded-full border border-cream/20 bg-forest/80 px-3 py-1 text-xs font-medium text-sun-gold backdrop-blur-xs">
             <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
             {badge}
           </span>
           {topRightTag && (
-            <span className="rounded-lg border border-[#F7F5E9]/20 bg-[#0B3B2E]/80 px-2.5 py-1 font-mono text-xs font-bold tracking-wider text-[#F7F5E9] backdrop-blur-xs">
+            <span className="rounded-lg border border-cream/20 bg-forest/80 px-2.5 py-1 font-mono text-xs font-bold tracking-wider text-cream backdrop-blur-xs">
               {topRightTag}
             </span>
           )}
@@ -274,10 +274,10 @@ export function PopOutDestinationCard({
               className={cn(
                 "relative h-full w-full origin-bottom",
                 size === "large"
-                  ? "mx-auto max-w-[94%]"
+                  ? "mx-auto max-w-15/16"
                   : size === "compact"
-                    ? "mx-auto max-w-[88%]"
-                    : "mx-auto max-w-[92%]"
+                    ? "mx-auto max-w-9/10"
+                    : "mx-auto max-w-11/12"
               )}
             >
               <Image
@@ -286,7 +286,7 @@ export function PopOutDestinationCard({
                 fill
                 unoptimized={isUnoptimizedSubject}
                 sizes={sizes}
-                className="object-contain object-bottom drop-shadow-[0_18px_24px_rgba(11,59,46,0.58)]"
+                className="object-contain object-bottom drop-shadow-popout"
               />
             </div>
           </div>
@@ -296,31 +296,31 @@ export function PopOutDestinationCard({
         <div
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute inset-x-0 bottom-0 z-[25] rounded-b-2xl bg-gradient-to-t from-[#0B3B2E]/96 via-[#0B3B2E]/74 to-transparent",
-            size === "large" ? "h-[46%]" : "h-[54%]"
+            "pointer-events-none absolute inset-x-0 bottom-0 z-25 rounded-b-2xl bg-gradient-to-t from-forest/96 via-forest/74 to-transparent",
+            size === "large" ? "h-11/24" : "h-13/24"
           )}
         />
 
         {/* Foreground Typography Layer — Figtree Bold 22px+ on cards (never bold Instrument Serif) */}
-        <div className="relative z-30 mt-auto p-5 text-[#F7F5E9]">
+        <div className="relative z-30 mt-auto p-5 text-cream">
           <h3
             className={cn(
-              "font-sans font-bold leading-snug text-[#F7F5E9] drop-shadow-[0_2px_10px_rgba(11,59,46,0.75)]",
+              "font-sans font-bold leading-snug text-cream drop-shadow-card-title",
               size === "large"
                 ? "text-2xl sm:text-3xl"
-                : "text-[22px]"
+                : "text-card"
             )}
           >
             {title}
           </h3>
-          <p className="mt-1 line-clamp-2 text-[14px] leading-relaxed text-[#F7F5E9]/88">
+          <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-cream/88">
             {subtitle}
           </p>
           {actionLabel && (
-            <span className="mt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-[#E3B85C] underline-offset-4 group-hover:underline">
+            <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-sun-gold underline-offset-4 group-hover:underline">
               {actionLabel}
               <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
             </span>

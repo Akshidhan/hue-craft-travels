@@ -303,8 +303,8 @@ export default function AdminContentPage() {
               className={cn(
                 "press-feedback rounded-full px-4 py-2 text-xs font-semibold",
                 tab === id
-                  ? "bg-[#0B3B2E] text-white"
-                  : "border border-[#C9D6CE] bg-white text-[#14231C]/75 hover:border-[#0B3B2E]"
+                  ? "bg-forest text-white"
+                  : "border border-sage-border bg-white text-ink/75 hover:border-forest"
               )}
             >
               {label}
@@ -312,8 +312,8 @@ export default function AdminContentPage() {
           ))}
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#0B3B2E] bg-white px-4 py-2 text-xs font-semibold text-[#0B3B2E] transition-colors hover:bg-[#DCE6DF]/50">
-          <Upload className="h-3.5 w-3.5 text-[#0B3B2E]" />
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-forest bg-white px-4 py-2 text-xs font-semibold text-forest transition-colors hover:bg-sage/50">
+          <Upload className="h-3.5 w-3.5 text-forest" />
           {uploading ? "Uploading..." : "Raw Upload to Storage"}
           <input
             type="file"
@@ -325,7 +325,7 @@ export default function AdminContentPage() {
       </div>
 
       {uploadedUrl && (
-        <div className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-[#C9D6CE] bg-[#DCE6DF]/65 p-4 text-xs text-[#0B3B2E]">
+        <div className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-sage-border bg-sage/65 p-4 text-xs text-forest">
           <div className="truncate">
             <strong>Uploaded to Supabase Storage (`media`):</strong>{" "}
             <a
@@ -340,7 +340,7 @@ export default function AdminContentPage() {
           <button
             type="button"
             onClick={() => navigator.clipboard?.writeText(uploadedUrl)}
-            className="shrink-0 rounded-full bg-[#0B3B2E] px-3 py-1 font-semibold text-white"
+            className="shrink-0 rounded-full bg-forest px-3 py-1 font-semibold text-white"
           >
             Copy URL
           </button>
@@ -348,7 +348,7 @@ export default function AdminContentPage() {
       )}
 
       {inlineNotice && (
-        <div className="mb-6 rounded-2xl border border-[#C9D6CE] bg-[#DCE6DF]/55 px-4 py-3 text-xs font-medium text-[#0B3B2E]">
+        <div className="mb-6 rounded-2xl border border-sage-border bg-sage/55 px-4 py-3 text-xs font-medium text-forest">
           {inlineNotice}
         </div>
       )}
@@ -387,13 +387,13 @@ export default function AdminContentPage() {
                 }
               );
             }}
-            className="space-y-5 rounded-3xl border border-[#C9D6CE] bg-white p-6"
+            className="space-y-5 rounded-3xl border border-sage-border bg-white p-6"
           >
             <div>
-              <h2 className="font-sans text-xl font-bold text-[#0B3B2E]">
+              <h2 className="font-sans text-xl font-bold text-forest">
                 Add Featured Destination
               </h2>
-              <p className="mt-1 text-xs text-[#14231C]/70">
+              <p className="mt-1 text-xs text-ink/70">
                 Upload a photo below to automatically detect and isolate the
                 main subject so it overflows out of the homepage card.
               </p>
@@ -405,19 +405,19 @@ export default function AdminContentPage() {
                 value={destName}
                 onChange={(e) => setDestName(e.target.value)}
                 placeholder="Destination Name * (e.g., Mirissa)"
-                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C]"
+                className="rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-xs text-ink"
               />
               <input
                 required
                 value={destRegion}
                 onChange={(e) => setDestRegion(e.target.value)}
                 placeholder="Region * (e.g., South Coast)"
-                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C]"
+                className="rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-xs text-ink"
               />
               <select
                 value={destHref}
                 onChange={(e) => setDestHref(e.target.value)}
-                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C]"
+                className="rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-xs text-ink"
               >
                 <option value="/sri-lanka-tours">Link → Sri Lanka Tours</option>
                 <option value="/international-tours">
@@ -427,12 +427,12 @@ export default function AdminContentPage() {
                 <option value="/experiences">Link → Experiences</option>
                 <option value="/customise-trip">Link → Customise Trip</option>
               </select>
-              <label className="flex items-center gap-2 rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#0B3B2E]">
+              <label className="flex items-center gap-2 rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-xs text-forest">
                 <input
                   type="checkbox"
                   checked={destIsLarge}
                   onChange={(e) => setDestIsLarge(e.target.checked)}
-                  className="h-4 w-4 accent-[#0B3B2E]"
+                  className="h-4 w-4 accent-forest"
                 />
                 Large Spotlight Card
               </label>
@@ -441,7 +441,7 @@ export default function AdminContentPage() {
                 value={destHighlight}
                 onChange={(e) => setDestHighlight(e.target.value)}
                 placeholder="Short highlight * (e.g., Blue whale watching & golden palm coves)"
-                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C] sm:col-span-2 lg:col-span-4"
+                className="rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-xs text-ink sm:col-span-2 lg:col-span-4"
               />
             </div>
 
@@ -470,7 +470,7 @@ export default function AdminContentPage() {
               <button
                 type="submit"
                 disabled={featuredMut.create.isPending || !destName.trim()}
-                className="press-feedback ml-auto rounded-full bg-[#0B3B2E] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#125442] disabled:opacity-50"
+                className="press-feedback ml-auto rounded-full bg-forest px-6 py-2.5 text-xs font-semibold text-white hover:bg-forest-mid disabled:opacity-50"
               >
                 {featuredMut.create.isPending
                   ? "Saving..."
@@ -487,7 +487,7 @@ export default function AdminContentPage() {
               return (
                 <div
                   key={item.id}
-                  className="flex flex-col justify-between rounded-3xl border border-[#C9D6CE] bg-white p-5"
+                  className="flex flex-col justify-between rounded-3xl border border-sage-border bg-white p-5"
                 >
                   <PopOutDestinationCard
                     preview
@@ -499,12 +499,12 @@ export default function AdminContentPage() {
                     size="compact"
                   />
 
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#DCE6DF] pt-4">
-                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#0B3B2E] bg-[#F7F5E9] px-3 py-1.5 text-[11px] font-semibold text-[#0B3B2E] hover:bg-[#DCE6DF]">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-sage pt-4">
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-forest bg-cream px-3 py-1.5 text-2xs font-semibold text-forest hover:bg-sage">
                       {busy ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin text-[#0B3B2E]" />
+                        <Loader2 className="h-3.5 w-3.5 animate-spin text-forest" />
                       ) : (
-                        <Sparkles className="h-3.5 w-3.5 text-[#0B3B2E]" />
+                        <Sparkles className="h-3.5 w-3.5 text-forest" />
                       )}
                       {busy ? "Extracting..." : "Process New Photo"}
                       <input
@@ -533,10 +533,10 @@ export default function AdminContentPage() {
                           })
                         }
                         className={cn(
-                          "rounded-full px-2.5 py-1 text-[11px] font-semibold",
+                          "rounded-full px-2.5 py-1 text-2xs font-semibold",
                           item.is_large
-                            ? "bg-[#C6923C] text-[#14231C]"
-                            : "border border-[#C9D6CE] text-[#14231C]/75"
+                            ? "bg-gold text-ink"
+                            : "border border-sage-border text-ink/75"
                         )}
                       >
                         {item.is_large ? "Large" : "Std"}
@@ -551,9 +551,9 @@ export default function AdminContentPage() {
                           })
                         }
                         className={cn(
-                          "rounded-full px-2.5 py-1 text-[11px] font-semibold",
+                          "rounded-full px-2.5 py-1 text-2xs font-semibold",
                           item.is_published
-                            ? "bg-[#0B3B2E] text-white"
+                            ? "bg-forest text-white"
                             : "bg-red-100 text-red-700"
                         )}
                       >
@@ -658,13 +658,13 @@ export default function AdminContentPage() {
                 }
               );
             }}
-            className="space-y-5 rounded-3xl border border-[#C9D6CE] bg-white p-6"
+            className="space-y-5 rounded-3xl border border-sage-border bg-white p-6"
           >
             <div>
-              <h2 className="font-sans text-xl font-bold text-[#0B3B2E]">
+              <h2 className="font-sans text-xl font-bold text-forest">
                 Add Visa Destination (With Pop-Out Landmark)
               </h2>
-              <p className="mt-1 text-xs text-[#14231C]/70">
+              <p className="mt-1 text-xs text-ink/70">
                 Add a new country guide or upload a landmark photo for any
                 existing country below to automatically identify &amp; isolate
                 its popping subject.
@@ -677,12 +677,12 @@ export default function AdminContentPage() {
                 value={visaName}
                 onChange={(e) => setVisaName(e.target.value)}
                 placeholder="Country Name * (e.g., Turkey)"
-                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C]"
+                className="rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-xs text-ink"
               />
               <select
                 value={visaRegion}
                 onChange={(e) => setVisaRegion(e.target.value as VisaRegion)}
-                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C]"
+                className="rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-xs text-ink"
               >
                 <option value="Asia">Asia</option>
                 <option value="Middle East">Middle East</option>
@@ -694,7 +694,7 @@ export default function AdminContentPage() {
                 onChange={(e) => setVisaFlagCode(e.target.value.toUpperCase())}
                 placeholder="ISO Code (e.g., TR)"
                 maxLength={3}
-                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C]"
+                className="rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-xs text-ink"
               />
               <input
                 required
@@ -702,19 +702,19 @@ export default function AdminContentPage() {
                 value={visaOfficialUrl}
                 onChange={(e) => setVisaOfficialUrl(e.target.value)}
                 placeholder="Official Immigration URL *"
-                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C]"
+                className="rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-xs text-ink"
               />
               <input
                 value={visaProcessing}
                 onChange={(e) => setVisaProcessing(e.target.value)}
                 placeholder="Processing Time Summary"
-                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C] sm:col-span-2"
+                className="rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-xs text-ink sm:col-span-2"
               />
               <input
                 value={visaOverview}
                 onChange={(e) => setVisaOverview(e.target.value)}
                 placeholder="Brief Visa Overview"
-                className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3.5 py-2.5 text-xs text-[#14231C] sm:col-span-2"
+                className="rounded-xl border border-sage-border bg-cream px-3.5 py-2.5 text-xs text-ink sm:col-span-2"
               />
             </div>
 
@@ -746,7 +746,7 @@ export default function AdminContentPage() {
               <button
                 type="submit"
                 disabled={visaMut.create.isPending || !visaName.trim()}
-                className="press-feedback ml-auto rounded-full bg-[#0B3B2E] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#125442] disabled:opacity-50"
+                className="press-feedback ml-auto rounded-full bg-forest px-6 py-2.5 text-xs font-semibold text-white hover:bg-forest-mid disabled:opacity-50"
               >
                 {visaMut.create.isPending ? "Saving..." : "Add Visa Country"}
               </button>
@@ -756,7 +756,7 @@ export default function AdminContentPage() {
           {/* Existing Visa Countries with 1-Click Auto-Extract Photo Upload */}
           <div>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <h3 className="font-sans text-lg font-bold text-[#0B3B2E]">
+              <h3 className="font-sans text-lg font-bold text-forest">
                 Existing Visa Destinations ({filteredVisas.length})
               </h3>
               <div className="flex flex-wrap gap-1.5">
@@ -768,8 +768,8 @@ export default function AdminContentPage() {
                     className={cn(
                       "rounded-full px-3.5 py-1.5 text-xs font-semibold",
                       visaRegionFilter === r
-                        ? "bg-[#0B3B2E] text-white"
-                        : "border border-[#C9D6CE] bg-white text-[#14231C]/75"
+                        ? "bg-forest text-white"
+                        : "border border-sage-border bg-white text-ink/75"
                     )}
                   >
                     {r}
@@ -784,7 +784,7 @@ export default function AdminContentPage() {
                 return (
                   <div
                     key={country.id}
-                    className="flex flex-col justify-between rounded-3xl border border-[#C9D6CE] bg-white p-5"
+                    className="flex flex-col justify-between rounded-3xl border border-sage-border bg-white p-5"
                   >
                     <PopOutDestinationCard
                       preview
@@ -800,12 +800,12 @@ export default function AdminContentPage() {
                       size="compact"
                     />
 
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#DCE6DF] pt-4">
-                      <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#0B3B2E] bg-[#F7F5E9] px-3 py-1.5 text-[11px] font-semibold text-[#0B3B2E] hover:bg-[#DCE6DF]">
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-sage pt-4">
+                      <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-forest bg-cream px-3 py-1.5 text-2xs font-semibold text-forest hover:bg-sage">
                         {busy ? (
-                          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#0B3B2E]" />
+                          <Loader2 className="h-3.5 w-3.5 animate-spin text-forest" />
                         ) : (
-                          <Sparkles className="h-3.5 w-3.5 text-[#0B3B2E]" />
+                          <Sparkles className="h-3.5 w-3.5 text-forest" />
                         )}
                         {busy
                           ? "Extracting subject..."
@@ -837,9 +837,9 @@ export default function AdminContentPage() {
                           })
                         }
                         className={cn(
-                          "rounded-full px-3 py-1 text-[11px] font-semibold",
+                          "rounded-full px-3 py-1 text-2xs font-semibold",
                           country.is_published
-                            ? "bg-[#0B3B2E] text-white"
+                            ? "bg-forest text-white"
                             : "bg-red-100 text-red-700"
                         )}
                       >
@@ -858,7 +858,7 @@ export default function AdminContentPage() {
       {tab === "vehicles" && (
         <div className="space-y-4">
           <h2 className="sr-only">Manage Vehicle Fleet Fixed LKR Rates &amp; Availability</h2>
-          <div className="rounded-2xl border border-[#C9D6CE] bg-[#DCE6DF]/55 px-4 py-3 text-xs text-[#0B3B2E]">
+          <div className="rounded-2xl border border-sage-border bg-sage/55 px-4 py-3 text-xs text-forest">
             <strong>Fixed Sri Lankan Rupee (LKR) Fleet Rates:</strong> All vehicles display
             fixed <strong>LKR</strong> prices on the public site so local rates never fluctuate
             with daily exchange rates (airport transfers show <strong>/trip</strong>; all other
@@ -877,16 +877,16 @@ export default function AdminContentPage() {
               return (
                 <div
                   key={v.id}
-                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#C9D6CE] bg-white p-5"
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sage-border bg-white p-5"
                 >
                   <div>
-                    <h3 className="font-sans text-lg font-bold text-[#0B3B2E]">
+                    <h3 className="font-sans text-lg font-bold text-forest">
                       {v.name}
                     </h3>
-                    <p className="text-xs text-[#14231C]/70">
+                    <p className="text-xs text-ink/70">
                       Category: {v.category.replace("_", " ")} ·{" "}
                       {v.seating_capacity} seats · Fixed public price:{" "}
-                      <span className="font-semibold tabular-nums text-[#0B3B2E]">
+                      <span className="font-semibold tabular-nums text-forest">
                         {formatCurrencyAmount(currentLkr, "LKR")}
                         {unit}
                       </span>
@@ -894,8 +894,8 @@ export default function AdminContentPage() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <div className="flex items-center gap-1.5 rounded-full border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-1">
-                      <span className="text-[11px] font-semibold text-[#0B3B2E]">
+                    <div className="flex items-center gap-1.5 rounded-full border border-sage-border bg-cream px-3 py-1">
+                      <span className="text-2xs font-semibold text-forest">
                         LKR
                       </span>
                       <input
@@ -910,9 +910,9 @@ export default function AdminContentPage() {
                             [v.id]: e.target.value,
                           }))
                         }
-                        className="w-24 bg-transparent text-xs font-bold tabular-nums text-[#14231C] outline-none"
+                        className="w-24 bg-transparent text-xs font-bold tabular-nums text-ink outline-none"
                       />
-                      <span className="text-[11px] text-[#14231C]/65">
+                      <span className="text-2xs text-ink/65">
                         {unit}
                       </span>
                     </div>
@@ -924,8 +924,8 @@ export default function AdminContentPage() {
                       className={cn(
                         "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors",
                         hasChanged
-                          ? "bg-[#C6923C] text-[#14231C] hover:bg-[#d19f49]"
-                          : "border border-[#C9D6CE] bg-[#F7F5E9] text-[#14231C]/50"
+                          ? "bg-gold text-ink hover:bg-gold-active"
+                          : "border border-sage-border bg-cream text-ink/50"
                       )}
                     >
                       Save LKR
@@ -945,12 +945,12 @@ export default function AdminContentPage() {
                       className={cn(
                         "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors",
                         v.supplier_confirmed_available
-                          ? "bg-[#0B3B2E] text-white"
-                          : "border border-[#C9D6CE] bg-[#F7F5E9] text-[#14231C]/75"
+                          ? "bg-forest text-white"
+                          : "border border-sage-border bg-cream text-ink/75"
                       )}
                     >
                       {v.supplier_confirmed_available && (
-                        <Check className="h-3.5 w-3.5 text-[#E3B85C]" />
+                        <Check className="h-3.5 w-3.5 text-sun-gold" />
                       )}
                       {v.supplier_confirmed_available
                         ? "Supplier Confirmed"
@@ -968,7 +968,7 @@ export default function AdminContentPage() {
       {tab === "tour_packages" && (
         <div className="space-y-4">
           <h2 className="sr-only">Manage Tour Packages &amp; Pricing</h2>
-          <div className="rounded-2xl border border-[#C9D6CE] bg-[#DCE6DF]/55 px-4 py-3 text-xs text-[#0B3B2E]">
+          <div className="rounded-2xl border border-sage-border bg-sage/55 px-4 py-3 text-xs text-forest">
             <strong>Tour Pricing Policy:</strong> Local Sri Lanka (<strong>domestic</strong>)
             tours are priced in <strong>fixed LKR</strong>. Sri Lanka inbound &amp;
             international tours are priced in <strong>USD</strong> and convert live to{" "}
@@ -1009,28 +1009,28 @@ export default function AdminContentPage() {
               return (
                 <div
                   key={t.id}
-                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#C9D6CE] bg-white p-5"
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sage-border bg-white p-5"
                 >
                   <div>
-                    <span className="inline-block rounded-full bg-[#DCE6DF] px-2.5 py-0.5 text-[11px] font-semibold capitalize text-[#0B3B2E]">
+                    <span className="inline-block rounded-full bg-sage px-2.5 py-0.5 text-2xs font-semibold capitalize text-forest">
                       {t.tour_type} · {t.destination}
                       {isFixedLkr ? " · Fixed LKR" : ""}
                     </span>
-                    <h3 className="mt-1 font-sans text-lg font-bold text-[#0B3B2E]">
+                    <h3 className="mt-1 font-sans text-lg font-bold text-forest">
                       {t.title}
                     </h3>
-                    <p className="text-xs text-[#14231C]/70">
+                    <p className="text-xs text-ink/70">
                       {t.duration_days}D/{t.duration_nights}N ·{" "}
                       {isFixedLkr ? "Fixed public LKR:" : "Live LKR preview:"}{" "}
-                      <span className="font-semibold tabular-nums text-[#0B3B2E]">
+                      <span className="font-semibold tabular-nums text-forest">
                         {formatCurrencyAmount(previewLkr, "LKR")}
                       </span>
                     </p>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    <div className="flex items-center gap-1.5 rounded-full border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-1">
-                      <span className="text-[11px] font-semibold text-[#0B3B2E]">
+                    <div className="flex items-center gap-1.5 rounded-full border border-sage-border bg-cream px-3 py-1">
+                      <span className="text-2xs font-semibold text-forest">
                         {targetCurrency}
                       </span>
                       <input
@@ -1045,7 +1045,7 @@ export default function AdminContentPage() {
                             [t.id]: e.target.value,
                           }))
                         }
-                        className="w-24 bg-transparent text-xs font-bold tabular-nums text-[#14231C] outline-none"
+                        className="w-24 bg-transparent text-xs font-bold tabular-nums text-ink outline-none"
                       />
                     </div>
 
@@ -1056,8 +1056,8 @@ export default function AdminContentPage() {
                       className={cn(
                         "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors",
                         hasChanged
-                          ? "bg-[#C6923C] text-[#14231C] hover:bg-[#d19f49]"
-                          : "border border-[#C9D6CE] bg-[#F7F5E9] text-[#14231C]/50"
+                          ? "bg-gold text-ink hover:bg-gold-active"
+                          : "border border-sage-border bg-cream text-ink/50"
                       )}
                     >
                       Save {targetCurrency}
@@ -1074,8 +1074,8 @@ export default function AdminContentPage() {
                       className={cn(
                         "rounded-full px-3.5 py-1.5 text-xs font-semibold",
                         t.is_featured
-                          ? "bg-[#C6923C] text-[#14231C]"
-                          : "border border-[#C9D6CE] text-[#14231C]/75"
+                          ? "bg-gold text-ink"
+                          : "border border-sage-border text-ink/75"
                       )}
                     >
                       {t.is_featured ? "Featured" : "Set Featured"}
@@ -1091,7 +1091,7 @@ export default function AdminContentPage() {
                       className={cn(
                         "rounded-full px-3.5 py-1.5 text-xs font-semibold",
                         t.is_published
-                          ? "bg-[#0B3B2E] text-white"
+                          ? "bg-forest text-white"
                           : "bg-red-100 text-red-700"
                       )}
                     >
@@ -1111,16 +1111,16 @@ export default function AdminContentPage() {
           {(testimonialsQuery.data ?? []).map((item) => (
             <div
               key={item.id}
-              className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-[#C9D6CE] bg-white p-5"
+              className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-sage-border bg-white p-5"
             >
               <div className="max-w-2xl">
-                <p className="text-sm font-bold text-[#0B3B2E]">
+                <p className="text-sm font-bold text-forest">
                   {item.customer_name} ({item.origin_country}) · {item.rating}/5 ★
                 </p>
-                <p className="text-xs font-medium text-[#14231C]/70">
+                <p className="text-xs font-medium text-ink/70">
                   {item.trip_type}
                 </p>
-                <p className="mt-2 text-xs leading-relaxed text-[#14231C]/80">
+                <p className="mt-2 text-xs leading-relaxed text-ink/80">
                   &ldquo;{item.quote}&rdquo;
                 </p>
               </div>
@@ -1135,8 +1135,8 @@ export default function AdminContentPage() {
                 className={cn(
                   "rounded-full px-4 py-2 text-xs font-semibold",
                   item.is_approved
-                    ? "bg-[#0B3B2E] text-white"
-                    : "bg-[#C6923C] text-[#14231C]"
+                    ? "bg-forest text-white"
+                    : "bg-gold text-ink"
                 )}
               >
                 {item.is_approved ? "Approved & Live" : "Approve to Publish"}
@@ -1169,20 +1169,20 @@ export default function AdminContentPage() {
                 }
               );
             }}
-            className="grid gap-3 rounded-2xl border border-[#C9D6CE] bg-white p-5 sm:grid-cols-3"
+            className="grid gap-3 rounded-2xl border border-sage-border bg-white p-5 sm:grid-cols-3"
           >
             <input
               value={faqCategory}
               onChange={(e) => setFaqCategory(e.target.value)}
               placeholder="Category"
-              className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C]"
+              className="rounded-xl border border-sage-border bg-cream px-3 py-2 text-xs text-ink"
             />
             <input
               required
               value={faqQ}
               onChange={(e) => setFaqQ(e.target.value)}
               placeholder="Question *"
-              className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C] sm:col-span-2"
+              className="rounded-xl border border-sage-border bg-cream px-3 py-2 text-xs text-ink sm:col-span-2"
             />
             <textarea
               required
@@ -1190,11 +1190,11 @@ export default function AdminContentPage() {
               value={faqA}
               onChange={(e) => setFaqA(e.target.value)}
               placeholder="Answer *"
-              className="rounded-xl border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-2 text-xs text-[#14231C] sm:col-span-3"
+              className="rounded-xl border border-sage-border bg-cream px-3 py-2 text-xs text-ink sm:col-span-3"
             />
             <button
               type="submit"
-              className="w-fit rounded-full bg-[#0B3B2E] px-5 py-2 text-xs font-semibold text-white hover:bg-[#125442]"
+              className="w-fit rounded-full bg-forest px-5 py-2 text-xs font-semibold text-white hover:bg-forest-mid"
             >
               Add FAQ
             </button>
@@ -1204,16 +1204,16 @@ export default function AdminContentPage() {
             {(faqsQuery.data ?? []).map((f) => (
               <div
                 key={f.id}
-                className="flex items-start justify-between gap-4 rounded-2xl border border-[#C9D6CE] bg-white p-5"
+                className="flex items-start justify-between gap-4 rounded-2xl border border-sage-border bg-white p-5"
               >
                 <div>
-                  <span className="inline-block rounded-full bg-[#DCE6DF] px-2.5 py-0.5 text-[11px] font-semibold text-[#0B3B2E]">
+                  <span className="inline-block rounded-full bg-sage px-2.5 py-0.5 text-2xs font-semibold text-forest">
                     {f.category}
                   </span>
-                  <h3 className="mt-1.5 text-sm font-bold text-[#0B3B2E]">
+                  <h3 className="mt-1.5 text-sm font-bold text-forest">
                     {f.question}
                   </h3>
-                  <p className="mt-1 text-xs text-[#14231C]/75">{f.answer}</p>
+                  <p className="mt-1 text-xs text-ink/75">{f.answer}</p>
                 </div>
                 {isAdmin && (
                   <button

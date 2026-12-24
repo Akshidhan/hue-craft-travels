@@ -44,7 +44,7 @@ export default function PrivacyPolicyPage() {
       <p>
         You may request access to, correction of, or deletion of your personal
         records at any time by emailing{" "}
-        <a href={`mailto:${siteConfig.contact.email}`} className="font-semibold text-[#0B3B2E] underline">
+        <a href={`mailto:${siteConfig.contact.email}`} className="font-semibold text-forest underline">
           {siteConfig.contact.email}
         </a>
         .

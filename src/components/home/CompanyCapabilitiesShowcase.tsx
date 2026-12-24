@@ -264,15 +264,15 @@ export function CompanyCapabilitiesShowcase({
       <section
         ref={outerRef}
         aria-label="elsewhere core travel services"
-        className="bg-[#0B3B2E] py-16 text-[#F7F5E9] lg:py-20"
+        className="bg-forest py-16 text-cream lg:py-20"
       >
         <div className="section-container grid gap-6 md:grid-cols-3">
           {slides.map((slide) => (
             <div
               key={slide.id}
-              className="flex flex-col overflow-hidden rounded-2xl border border-[#F7F5E9]/15 bg-[#072B21]"
+              className="flex flex-col overflow-hidden rounded-2xl border border-cream/15 bg-forest-deep"
             >
-              <div className="relative aspect-[16/10] w-full">
+              <div className="relative aspect-16/10 w-full">
                 <Image
                   src={slide.image}
                   alt={slide.eyebrow}
@@ -282,18 +282,18 @@ export function CompanyCapabilitiesShowcase({
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <p className="text-xs font-medium text-[#E3B85C]">
+                <p className="text-xs font-medium text-sun-gold">
                   {slide.number} · {slide.eyebrow}
                 </p>
-                <h2 className="mt-2 font-display text-3xl font-normal leading-tight text-[#F7F5E9]">
+                <h2 className="mt-2 font-display text-3xl font-normal leading-tight text-cream">
                   {slide.titleRegular}{" "}
-                  <em className="italic text-[#E3B85C]">{slide.titleItalic}</em>
+                  <em className="italic text-sun-gold">{slide.titleItalic}</em>
                 </h2>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-[#F7F5E9]/85">
+                <p className="mt-2.5 text-body-sm leading-relaxed text-cream/85">
                   {slide.tagline}
                 </p>
                 <div className="mt-auto pt-5">
-                  <Link href={slide.href} className="btn-special !px-5 !py-2.5 text-sm">
+                  <Link href={slide.href} className="btn-special px-5! py-2.5! text-sm">
                     {slide.ctaLabel}
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
@@ -310,9 +310,9 @@ export function CompanyCapabilitiesShowcase({
     <section
       ref={outerRef}
       aria-label="elsewhere travel services showcase"
-      className="relative h-[300vh] w-full bg-[#0B3B2E]"
+      className="relative h-showcase w-full bg-forest"
     >
-      <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#0B3B2E]">
+      <div className="sticky top-0 h-svh w-full overflow-hidden bg-forest">
         {slides.map((slide, idx) => (
           <div
             key={`bg-${slide.id}`}
@@ -329,7 +329,7 @@ export function CompanyCapabilitiesShowcase({
               sizes="100vw"
               className="object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0B3B2E]/82 via-[#0B3B2E]/35 to-[#0B3B2E]/52" />
+            <div className="absolute inset-0 bg-linear-to-t from-forest/82 via-forest/35 to-forest/52" />
           </div>
         ))}
 
@@ -338,7 +338,7 @@ export function CompanyCapabilitiesShowcase({
           ref={veilRef}
           aria-hidden="true"
           style={{ opacity: 0 }}
-          className="pointer-events-none absolute inset-0 z-10 bg-[#F7F5E9]"
+          className="pointer-events-none absolute inset-0 z-10 bg-cream"
         />
 
         <div className="relative z-20 flex h-full w-full items-center justify-center px-6 text-center sm:px-10">
@@ -358,10 +358,10 @@ export function CompanyCapabilitiesShowcase({
                     titleRefs.current[idx] = el;
                   }}
                   style={{ opacity: idx === 0 ? 1 : 0 }}
-                  className="pointer-events-none max-w-4xl origin-center select-none font-display text-[clamp(2.35rem,6.2vw,5.25rem)] font-normal leading-[1.02] tracking-[-0.02em] text-[#F7F5E9] drop-shadow-[0_14px_40px_rgba(11,59,46,0.55)] will-change-transform"
+                  className="pointer-events-none max-w-4xl origin-center select-none font-display text-showcase font-normal leading-showcase tracking-hero text-cream drop-shadow-showcase-title will-change-transform"
                 >
                   {slide.titleRegular}{" "}
-                  <em className="italic text-[#E3B85C]">{slide.titleItalic}</em>
+                  <em className="italic text-sun-gold">{slide.titleItalic}</em>
                 </h2>
 
                 <div
@@ -371,16 +371,16 @@ export function CompanyCapabilitiesShowcase({
                   style={{ opacity: idx === 0 ? 1 : 0 }}
                   className="mt-4 flex max-w-xl flex-col items-center sm:mt-5"
                 >
-                  <p className="text-sm font-medium text-[#E3B85C] drop-shadow-[0_2px_10px_rgba(11,59,46,0.85)] sm:text-base">
+                  <p className="text-sm font-medium text-sun-gold drop-shadow-hero-copy sm:text-base">
                     {slide.eyebrow}
                   </p>
-                  <p className="mt-2 max-w-lg text-[16px] leading-relaxed text-[#F7F5E9]/92 drop-shadow-[0_2px_12px_rgba(11,59,46,0.75)] sm:text-[17px]">
+                  <p className="mt-2 max-w-lg text-base leading-relaxed text-cream/92 drop-shadow-card-title sm:text-body">
                     {slide.tagline}
                   </p>
                   <Link
                     href={slide.href}
                     tabIndex={isActive ? 0 : -1}
-                    className="btn-special mt-6 shadow-xl shadow-[#0B3B2E]/45"
+                    className="btn-special mt-6 shadow-xl shadow-forest/45"
                   >
                     {slide.ctaLabel}
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -408,18 +408,18 @@ export function CompanyCapabilitiesShowcase({
               >
                 <span
                   className={cn(
-                    "rounded-full bg-[#0B3B2E]/85 px-2.5 py-0.5 text-xs font-medium text-[#F7F5E9] opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100",
-                    isActive && "text-[#E3B85C]"
+                    "rounded-full bg-forest/85 px-2.5 py-0.5 text-xs font-medium text-cream opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100",
+                    isActive && "text-sun-gold"
                   )}
                 >
                   {slide.eyebrow}
                 </span>
                 <span
                   className={cn(
-                    "block rounded-full transition-[transform,background-color] duration-200",
+                    "block rounded-full transition-motion-bg duration-200",
                     isActive
-                      ? "h-3 w-3 scale-110 bg-[#E3B85C] ring-2 ring-[#F7F5E9]/50"
-                      : "h-2.5 w-2.5 bg-[#F7F5E9]/45 group-hover:bg-[#F7F5E9]"
+                      ? "h-3 w-3 scale-110 bg-sun-gold ring-2 ring-cream/50"
+                      : "h-2.5 w-2.5 bg-cream/45 group-hover:bg-cream"
                   )}
                 />
               </button>

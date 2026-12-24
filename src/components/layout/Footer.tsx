@@ -30,13 +30,13 @@ export function Footer({
     <footer
       className={
         transparent
-          ? "relative z-10 bg-transparent text-[#F7F5E9]"
-          : "border-t border-[#F7F5E9]/15 bg-[#0B3B2E] text-[#F7F5E9]"
+          ? "relative z-10 bg-transparent text-cream"
+          : "border-t border-cream/15 bg-forest text-cream"
       }
     >
       {hasSeamlessTop && (
         <div className="section-container">
-          <div className="border-t border-[#F7F5E9]/20" />
+          <div className="border-t border-cream/20" />
         </div>
       )}
       <div className="section-container py-16">
@@ -44,12 +44,12 @@ export function Footer({
           {/* Brand Column */}
           <div className="lg:col-span-4">
             <Logo variant="light" className="h-14 sm:h-16" />
-            <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-[#F7F5E9]/80">
+            <p className="mt-5 max-w-sm text-body-sm leading-relaxed text-cream/80">
               {siteConfig.description}
             </p>
-            <p className="mt-4 font-display text-2xl font-normal text-[#F7F5E9]">
+            <p className="mt-4 font-display text-2xl font-normal text-cream">
               There&apos;s more{" "}
-              <em className="italic text-[#E3B85C]">out there.</em>
+              <em className="italic text-sun-gold">out there.</em>
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/customise-trip" className="btn-special">
@@ -61,7 +61,7 @@ export function Footer({
                 rel="noopener noreferrer"
                 className="btn-quiet-dark"
               >
-                <MessageCircle className="h-4 w-4 text-[#E3B85C]" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4 text-sun-gold" aria-hidden="true" />
                 WhatsApp
               </a>
             </div>
@@ -69,10 +69,10 @@ export function Footer({
 
           {/* Tours */}
           <div className="lg:col-span-2">
-            <h2 className="font-sans text-[17px] font-bold text-[#E3B85C]">
+            <h2 className="font-sans text-body font-bold text-sun-gold">
               Tours
             </h2>
-            <ul className="mt-4 space-y-1 text-[15px] text-[#F7F5E9]/85">
+            <ul className="mt-4 space-y-1 text-body-sm text-cream/85">
               <li>
                 <Link href="/" className="inline-flex min-h-10 items-center py-1 transition-colors hover:text-white">
                   Home
@@ -123,10 +123,10 @@ export function Footer({
 
           {/* Services */}
           <div className="lg:col-span-3">
-            <h2 className="font-sans text-[17px] font-bold text-[#E3B85C]">
+            <h2 className="font-sans text-body font-bold text-sun-gold">
               Services
             </h2>
-            <ul className="mt-4 space-y-1 text-[15px] text-[#F7F5E9]/85">
+            <ul className="mt-4 space-y-1 text-body-sm text-cream/85">
               <li>
                 <Link
                   href="/visa-services"
@@ -165,16 +165,16 @@ export function Footer({
 
           {/* Contact */}
           <div className="lg:col-span-3">
-            <h2 className="font-sans text-[17px] font-bold text-[#E3B85C]">
+            <h2 className="font-sans text-body font-bold text-sun-gold">
               Contact
             </h2>
-            <ul className="mt-4 space-y-3 text-[15px] text-[#F7F5E9]/85">
+            <ul className="mt-4 space-y-3 text-body-sm text-cream/85">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E3B85C]" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sun-gold" aria-hidden="true" />
                 <span>{siteConfig.contact.address}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[#E3B85C]" aria-hidden="true" />
+                <Phone className="h-4 w-4 shrink-0 text-sun-gold" aria-hidden="true" />
                 <a
                   href={`tel:${siteConfig.contact.phoneDisplay.replace(/\s+/g, "")}`}
                   className="tabular-nums transition-colors hover:text-white"
@@ -183,7 +183,7 @@ export function Footer({
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[#E3B85C]" aria-hidden="true" />
+                <Mail className="h-4 w-4 shrink-0 text-sun-gold" aria-hidden="true" />
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
                   className="transition-colors hover:text-white"
@@ -192,7 +192,7 @@ export function Footer({
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#E3B85C]" aria-hidden="true" />
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-sun-gold" aria-hidden="true" />
                 <span>{siteConfig.contact.hours}</span>
               </li>
             </ul>
@@ -200,15 +200,15 @@ export function Footer({
         </div>
 
         {/* Legal Notice + Compliance Strip */}
-        <div className="mt-12 rounded-2xl border border-[#F7F5E9]/15 bg-[#072B21]/75 p-4 text-[13px] leading-relaxed text-[#F7F5E9]/85 backdrop-blur-xs">
+        <div className="mt-12 rounded-2xl border border-cream/15 bg-forest-deep/75 p-4 text-caption leading-relaxed text-cream/85 backdrop-blur-xs">
           <div className="flex items-start gap-2.5">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#E3B85C]" aria-hidden="true" />
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-sun-gold" aria-hidden="true" />
             <p>{siteConfig.legal.visaDisclaimer}</p>
           </div>
         </div>
 
         {/* Bottom Legal Links */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-[#F7F5E9]/15 pt-8 text-[13px] text-[#F7F5E9]/75 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-cream/15 pt-8 text-caption text-cream/75 sm:flex-row">
           <p>© {year} {siteConfig.brandName}</p>
           <div className="flex flex-wrap items-center gap-4">
             <Link

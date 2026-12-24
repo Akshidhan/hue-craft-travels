@@ -100,7 +100,7 @@ export default async function RootLayout({
           fetchPriority="high"
         />
       </head>
-      <body className="min-h-screen overflow-x-clip bg-[#F7F5E9] font-sans text-[17px] text-[#14231C] antialiased selection:bg-[#C6923C]/25 selection:text-[#0B3B2E]">
+      <body className="min-h-screen overflow-x-clip bg-cream font-sans text-body text-ink antialiased selection:bg-gold/25 selection:text-forest">
         <TravelAgencyJsonLd />
         <WebSiteJsonLd />
         <Analytics />

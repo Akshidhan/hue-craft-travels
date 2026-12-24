@@ -23,7 +23,7 @@ interface VehicleRentalPreviewProps {
 
 export function VehicleRentalPreview({ vehicles }: VehicleRentalPreviewProps) {
   return (
-    <section className="border-t border-[#C9D6CE] bg-[#DCE6DF] py-20 lg:py-24">
+    <section className="border-t border-sage-border bg-sage py-20 lg:py-24">
       <div className="section-container">
         <SectionHeading
           title={
@@ -37,7 +37,7 @@ export function VehicleRentalPreview({ vehicles }: VehicleRentalPreviewProps) {
         />
 
         {vehicles.length === 0 ? (
-          <p className="mt-10 text-[15px] text-[#14231C]/75">
+          <p className="mt-10 text-body-sm text-ink/75">
             Fleet rates are currently being updated. Contact our desk for
             chauffeur-driven quotes.
           </p>
@@ -51,9 +51,9 @@ export function VehicleRentalPreview({ vehicles }: VehicleRentalPreviewProps) {
               return (
                 <article
                   key={vehicle.slug}
-                  className="hover-card-subtle group flex flex-col overflow-hidden rounded-2xl border border-[#C9D6CE] bg-white transition-colors hover:border-[#0B3B2E]"
+                  className="hover-card-subtle group flex flex-col overflow-hidden rounded-2xl border border-sage-border bg-white transition-colors hover:border-forest"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#0B3B2E]">
+                  <div className="relative aspect-16/10 overflow-hidden bg-forest">
                     <Image
                       src={vehicle.images[0] || "/images/vehicle-fleet.jpg"}
                       alt={`${vehicle.name} — chauffeur-driven Sri Lanka rental vehicle`}
@@ -61,21 +61,21 @@ export function VehicleRentalPreview({ vehicles }: VehicleRentalPreviewProps) {
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                       className="hover-zoom-img object-cover"
                     />
-                    <span className="absolute left-3 top-3 rounded-full bg-[#0B3B2E]/90 px-3 py-1 text-xs font-medium text-[#F7F5E9]">
+                    <span className="absolute left-3 top-3 rounded-full bg-forest/90 px-3 py-1 text-xs font-medium text-cream">
                       {CATEGORY_LABELS[vehicle.category] ||
                         vehicle.category.replace("_", " ")}
                     </span>
                   </div>
 
                   <div className="flex flex-1 flex-col p-5">
-                    <h3 className="font-sans text-[22px] font-bold leading-snug text-[#0B3B2E]">
+                    <h3 className="font-sans text-card font-bold leading-snug text-forest">
                       {vehicle.name}
                     </h3>
 
-                    <div className="mt-2 flex items-center gap-3 text-[14px] text-[#14231C]/75">
+                    <div className="mt-2 flex items-center gap-3 text-sm text-ink/75">
                       <span className="tabular-nums inline-flex items-center gap-1.5">
                         <Users
-                          className="h-4 w-4 text-[#0B3B2E]"
+                          className="h-4 w-4 text-forest"
                           aria-hidden="true"
                         />
                         Up to {vehicle.seating_capacity} seats
@@ -84,7 +84,7 @@ export function VehicleRentalPreview({ vehicles }: VehicleRentalPreviewProps) {
 
                     <div className="mt-3">
                       {avail.showLiveAvailableBadge ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0B3B2E]/20 bg-[#DCE6DF] px-3 py-1 text-xs font-medium text-[#0B3B2E]">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-forest/20 bg-sage px-3 py-1 text-xs font-medium text-forest">
                           <CheckCircle2
                             className="h-3.5 w-3.5 shrink-0"
                             aria-hidden="true"
@@ -92,9 +92,9 @@ export function VehicleRentalPreview({ vehicles }: VehicleRentalPreviewProps) {
                           {avail.label}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9D6CE] bg-[#F7F5E9] px-3 py-1 text-xs font-medium text-[#14231C]/80">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-sage-border bg-cream px-3 py-1 text-xs font-medium text-ink/80">
                           <Clock
-                            className="h-3.5 w-3.5 shrink-0 text-[#0B3B2E]"
+                            className="h-3.5 w-3.5 shrink-0 text-forest"
                             aria-hidden="true"
                           />
                           {avail.label}
@@ -102,21 +102,21 @@ export function VehicleRentalPreview({ vehicles }: VehicleRentalPreviewProps) {
                       )}
                     </div>
 
-                    <div className="mt-auto flex items-end justify-between border-t border-[#DCE6DF] pt-4">
+                    <div className="mt-auto flex items-end justify-between border-t border-sage pt-4">
                       <div>
                         <PriceDisplay
                           amount={vehicle.daily_rate_lkr}
                           baseCurrency="LKR"
                           fixed
-                          className="block font-sans text-[20px] font-bold text-[#0B3B2E]"
+                          className="block font-sans text-xl font-bold text-forest"
                         />
-                        <span className="text-[14px] text-[#14231C]/70">
+                        <span className="text-sm text-ink/70">
                           {isAirportTransfer ? "per trip" : "per day"}
                         </span>
                       </div>
                       <Link
                         href="/vehicles"
-                        className="inline-flex min-h-11 items-center text-[14px] font-semibold text-[#0B3B2E] underline-offset-4 hover:underline"
+                        className="inline-flex min-h-11 items-center text-sm font-semibold text-forest underline-offset-4 hover:underline"
                       >
                         Check availability
                       </Link>

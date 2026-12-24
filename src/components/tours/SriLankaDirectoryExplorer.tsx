@@ -108,19 +108,19 @@ export function SriLankaDirectoryExplorer({
   return (
     <section
       id="sri-lanka-directory"
-      className="border-t border-[#C9D6CE] bg-[#DCE6DF] py-20"
+      className="border-t border-sage-border bg-sage py-20"
     >
       <div className="section-container">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="text-[14px] font-medium text-[#0B3B2E]">
+            <p className="text-sm font-medium text-forest">
               Complete island guide · {destinations.length} places across 9
               provinces &amp; {categories.length} travel themes
             </p>
-            <h2 className="mt-1.5 font-display text-[34px] font-normal leading-[1.08] text-[#0B3B2E] sm:text-[44px] lg:text-[52px]">
+            <h2 className="mt-1.5 font-display text-heading font-normal leading-heading text-forest sm:text-display-sm lg:text-display-md">
               Explore Sri Lanka by <em className="italic">theme</em> or province
             </h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-[#14231C]/80">
+            <p className="mt-2 text-body-sm leading-relaxed text-ink/80">
               Browse our curated island catalogue — ranked with the top picks
               first — and add any destination straight into your custom trip
               plan.
@@ -132,7 +132,7 @@ export function SriLankaDirectoryExplorer({
             <div
               role="tablist"
               aria-label="Browse Sri Lanka places by category or province"
-              className="inline-flex rounded-full border border-[#C9D6CE] bg-white p-1"
+              className="inline-flex rounded-full border border-sage-border bg-white p-1"
             >
               <button
                 type="button"
@@ -140,10 +140,10 @@ export function SriLankaDirectoryExplorer({
                 aria-selected={mode === "categories"}
                 onClick={() => setMode("categories")}
                 className={cn(
-                  "press-feedback min-h-10 rounded-full px-4 py-2 text-[14px] font-semibold",
+                  "press-feedback min-h-10 rounded-full px-4 py-2 text-sm font-semibold",
                   mode === "categories"
-                    ? "bg-[#0B3B2E] text-[#F7F5E9]"
-                    : "text-[#14231C]/80 hover:text-[#0B3B2E]"
+                    ? "bg-forest text-cream"
+                    : "text-ink/80 hover:text-forest"
                 )}
               >
                 {categories.length} Categories
@@ -154,19 +154,19 @@ export function SriLankaDirectoryExplorer({
                 aria-selected={mode === "provinces"}
                 onClick={() => setMode("provinces")}
                 className={cn(
-                  "press-feedback min-h-10 rounded-full px-4 py-2 text-[14px] font-semibold",
+                  "press-feedback min-h-10 rounded-full px-4 py-2 text-sm font-semibold",
                   mode === "provinces"
-                    ? "bg-[#0B3B2E] text-[#F7F5E9]"
-                    : "text-[#14231C]/80 hover:text-[#0B3B2E]"
+                    ? "bg-forest text-cream"
+                    : "text-ink/80 hover:text-forest"
                 )}
               >
                 9 Provinces
               </button>
             </div>
 
-            <div className="relative min-w-[230px]">
+            <div className="relative min-w-58">
               <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0B3B2E]/60"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-forest/60"
                 aria-hidden="true"
               />
               <input
@@ -175,7 +175,7 @@ export function SriLankaDirectoryExplorer({
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search a place, park, or beach..."
                 aria-label="Search Sri Lanka places"
-                className="min-h-11 w-full rounded-full border border-[#C9D6CE] bg-white py-2 pl-10 pr-4 text-[14px] text-[#14231C] outline-none focus:border-[#0B3B2E]"
+                className="min-h-11 w-full rounded-full border border-sage-border bg-white py-2 pl-10 pr-4 text-sm text-ink outline-none focus:border-forest"
               />
             </div>
           </div>
@@ -190,7 +190,7 @@ export function SriLankaDirectoryExplorer({
                 <div className="sm:hidden">
                   <label
                     htmlFor="sl-category-select"
-                    className="block text-[13px] font-semibold text-[#0B3B2E]"
+                    className="block text-caption font-semibold text-forest"
                   >
                     Choose a category
                   </label>
@@ -198,7 +198,7 @@ export function SriLankaDirectoryExplorer({
                     id="sl-category-select"
                     value={activeCategory?.slug ?? ""}
                     onChange={(e) => setSelectedCategorySlug(e.target.value)}
-                    className="mt-1.5 min-h-11 w-full rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-[15px] font-semibold text-[#0B3B2E]"
+                    className="mt-1.5 min-h-11 w-full rounded-xl border border-sage-border bg-white px-3.5 py-2.5 text-body-sm font-semibold text-forest"
                   >
                     {categories.map((cat) => (
                       <option key={cat.slug} value={cat.slug}>
@@ -218,10 +218,10 @@ export function SriLankaDirectoryExplorer({
                         type="button"
                         onClick={() => setSelectedCategorySlug(cat.slug)}
                         className={cn(
-                          "press-feedback min-h-10 rounded-full px-4 py-2 text-[13px] font-medium",
+                          "press-feedback min-h-10 rounded-full px-4 py-2 text-caption font-medium",
                           active
-                            ? "bg-[#0B3B2E] text-[#F7F5E9]"
-                            : "border border-[#C9D6CE] bg-white text-[#14231C] hover:border-[#0B3B2E] hover:text-[#0B3B2E]"
+                            ? "bg-forest text-cream"
+                            : "border border-sage-border bg-white text-ink hover:border-forest hover:text-forest"
                         )}
                       >
                         {cat.name}
@@ -233,15 +233,15 @@ export function SriLankaDirectoryExplorer({
             )}
 
             {/* Selected Category Panel */}
-            <div className="overflow-hidden rounded-3xl border border-[#C9D6CE] bg-white shadow-xs">
-              <div className="flex flex-col justify-between gap-4 border-b border-[#DCE6DF] bg-[#F7F5E9]/70 px-6 py-5 sm:flex-row sm:items-center">
+            <div className="overflow-hidden rounded-3xl border border-sage-border bg-white shadow-xs">
+              <div className="flex flex-col justify-between gap-4 border-b border-sage bg-cream/70 px-6 py-5 sm:flex-row sm:items-center">
                 <div>
-                  <h3 className="font-sans text-[22px] font-bold text-[#0B3B2E]">
+                  <h3 className="font-sans text-card font-bold text-forest">
                     {normalizedQuery
                       ? `Search results for "${search.trim()}"`
                       : activeCategory?.name}
                   </h3>
-                  <p className="mt-0.5 text-[14px] text-[#14231C]/75">
+                  <p className="mt-0.5 text-sm text-ink/75">
                     {normalizedQuery
                       ? `${visibleCategoryEntries.length} matching places across all ${categories.length} themes`
                       : `${visibleCategoryEntries.length} recommended ${
@@ -258,10 +258,10 @@ export function SriLankaDirectoryExplorer({
                     href={`/customise-trip?scope=sri-lanka&category=${encodeURIComponent(
                       activeCategory.name
                     )}`}
-                    className="btn-main shrink-0 !px-5 !py-2.5 text-[14px]"
+                    className="btn-main shrink-0 !px-5 !py-2.5 text-sm"
                   >
                     <Compass
-                      className="h-4 w-4 text-[#E3B85C]"
+                      className="h-4 w-4 text-sun-gold"
                       aria-hidden="true"
                     />
                     Plan a {activeCategory.name.split(" ")[0]} trip
@@ -270,9 +270,9 @@ export function SriLankaDirectoryExplorer({
               </div>
 
               {!normalizedQuery && activeCategory?.advisory_note && (
-                <div className="flex items-start gap-3 border-b border-[#C9D6CE] bg-[#DCE6DF]/60 px-6 py-4 text-[14px] leading-relaxed text-[#0B3B2E]">
+                <div className="flex items-start gap-3 border-b border-sage-border bg-sage/60 px-6 py-4 text-sm leading-relaxed text-forest">
                   <Info
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#0B3B2E]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-forest"
                     aria-hidden="true"
                   />
                   <p>{activeCategory.advisory_note}</p>
@@ -280,45 +280,45 @@ export function SriLankaDirectoryExplorer({
               )}
 
               {visibleCategoryEntries.length === 0 ? (
-                <div className="px-6 py-10 text-center text-[15px] text-[#14231C]/75">
+                <div className="px-6 py-10 text-center text-body-sm text-ink/75">
                   No places matched &ldquo;{search.trim()}&rdquo;. Try another
                   town, park, or beach name.
                 </div>
               ) : (
-                <div className="divide-y divide-[#DCE6DF]">
+                <div className="divide-y divide-sage">
                   {visibleCategoryEntries.map((entry) => (
                     <div
                       key={`${entry.category_slug}-${entry.place_name}`}
                       className={cn(
-                        "flex flex-col justify-between gap-3 px-6 py-4 transition-colors hover:bg-[#F7F5E9]/60 sm:flex-row sm:items-center",
-                        !entry.is_available && "bg-[#F7F5E9]/80"
+                        "flex flex-col justify-between gap-3 px-6 py-4 transition-colors hover:bg-cream/60 sm:flex-row sm:items-center",
+                        !entry.is_available && "bg-cream/80"
                       )}
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h4 className="font-sans text-[17px] font-bold text-[#0B3B2E]">
+                          <h4 className="font-sans text-body font-bold text-forest">
                             {entry.place_name}
                           </h4>
                           {normalizedQuery && (
-                            <span className="rounded-full bg-[#DCE6DF] px-2.5 py-0.5 text-[12px] font-medium text-[#0B3B2E]">
+                            <span className="rounded-full bg-sage px-2.5 py-0.5 text-xs font-medium text-forest">
                               {categoryNameBySlug.get(entry.category_slug) ??
                                 entry.category_slug}
                             </span>
                           )}
                           {!entry.is_available && (
-                            <span className="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[12px] font-semibold text-amber-900">
+                            <span className="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-900">
                               Temporarily unavailable
                             </span>
                           )}
                         </div>
-                        <p className="mt-0.5 text-[14px] leading-relaxed text-[#14231C]/80">
+                        <p className="mt-0.5 text-sm leading-relaxed text-ink/80">
                           {entry.highlights}
                         </p>
                       </div>
 
                       <div className="flex shrink-0 flex-wrap items-center gap-3">
                         {hasBestMonthsColumn && entry.best_months && (
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCE6DF] px-3 py-1 text-[12px] font-semibold text-[#0B3B2E]">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-sage px-3 py-1 text-xs font-semibold text-forest">
                             <Calendar
                               className="h-3.5 w-3.5"
                               aria-hidden="true"
@@ -334,7 +334,7 @@ export function SriLankaDirectoryExplorer({
                             )}&category=${encodeURIComponent(
                               categoryNameBySlug.get(entry.category_slug) ?? ""
                             )}`}
-                            className="inline-flex min-h-9 items-center gap-1 text-[13px] font-semibold text-[#0B3B2E] underline-offset-4 hover:underline"
+                            className="inline-flex min-h-9 items-center gap-1 text-caption font-semibold text-forest underline-offset-4 hover:underline"
                           >
                             Plan with this
                             <ArrowRight
@@ -360,7 +360,7 @@ export function SriLankaDirectoryExplorer({
                 <div className="sm:hidden">
                   <label
                     htmlFor="sl-province-select"
-                    className="block text-[13px] font-semibold text-[#0B3B2E]"
+                    className="block text-caption font-semibold text-forest"
                   >
                     Choose a province
                   </label>
@@ -372,7 +372,7 @@ export function SriLankaDirectoryExplorer({
                         e.target.value as SriLankaProvince | "all"
                       )
                     }
-                    className="mt-1.5 min-h-11 w-full rounded-xl border border-[#C9D6CE] bg-white px-3.5 py-2.5 text-[15px] font-semibold text-[#0B3B2E]"
+                    className="mt-1.5 min-h-11 w-full rounded-xl border border-sage-border bg-white px-3.5 py-2.5 text-body-sm font-semibold text-forest"
                   >
                     <option value="all">
                       All 9 Provinces ({destinations.length} places)
@@ -390,10 +390,10 @@ export function SriLankaDirectoryExplorer({
                     type="button"
                     onClick={() => setSelectedProvince("all")}
                     className={cn(
-                      "press-feedback min-h-10 rounded-full px-4 py-2 text-[13px] font-medium",
+                      "press-feedback min-h-10 rounded-full px-4 py-2 text-caption font-medium",
                       selectedProvince === "all"
-                        ? "bg-[#0B3B2E] text-[#F7F5E9]"
-                        : "border border-[#C9D6CE] bg-white text-[#14231C] hover:border-[#0B3B2E]"
+                        ? "bg-forest text-cream"
+                        : "border border-sage-border bg-white text-ink hover:border-forest"
                     )}
                   >
                     All 9 Provinces ({destinations.length})
@@ -404,10 +404,10 @@ export function SriLankaDirectoryExplorer({
                       type="button"
                       onClick={() => setSelectedProvince(prov)}
                       className={cn(
-                        "press-feedback min-h-10 rounded-full px-4 py-2 text-[13px] font-medium",
+                        "press-feedback min-h-10 rounded-full px-4 py-2 text-caption font-medium",
                         selectedProvince === prov
-                          ? "bg-[#0B3B2E] text-[#F7F5E9]"
-                          : "border border-[#C9D6CE] bg-white text-[#14231C] hover:border-[#0B3B2E]"
+                          ? "bg-forest text-cream"
+                          : "border border-sage-border bg-white text-ink hover:border-forest"
                       )}
                     >
                       {prov.replace(" Province", "")} (
@@ -419,7 +419,7 @@ export function SriLankaDirectoryExplorer({
             )}
 
             {visibleProvincePlaces.length === 0 ? (
-              <div className="rounded-3xl border border-[#C9D6CE] bg-white p-10 text-center text-[15px] text-[#14231C]/75">
+              <div className="rounded-3xl border border-sage-border bg-white p-10 text-center text-body-sm text-ink/75">
                 No Sri Lanka places matched &ldquo;{search.trim()}&rdquo;.
               </div>
             ) : (
@@ -427,12 +427,12 @@ export function SriLankaDirectoryExplorer({
                 {visibleProvincePlaces.map((dest) => (
                   <div
                     key={dest.slug}
-                    className="flex flex-col justify-between rounded-2xl border border-[#C9D6CE] bg-white p-5 transition-colors hover:border-[#0B3B2E]"
+                    className="flex flex-col justify-between rounded-2xl border border-sage-border bg-white p-5 transition-colors hover:border-forest"
                   >
                     <div>
-                      <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#0B3B2E]/80">
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-forest/80">
                         <MapPin
-                          className="h-3.5 w-3.5 text-[#0B3B2E]"
+                          className="h-3.5 w-3.5 text-forest"
                           aria-hidden="true"
                         />
                         {dest.province}
@@ -440,22 +440,22 @@ export function SriLankaDirectoryExplorer({
                           ? ` · ${dest.secondary_province.replace(" Province", "")}`
                           : ""}
                       </span>
-                      <h3 className="mt-1.5 font-sans text-[19px] font-bold text-[#0B3B2E]">
+                      <h3 className="mt-1.5 font-sans text-lead font-bold text-forest">
                         {dest.name}
                       </h3>
                       {dest.highlight && (
-                        <p className="mt-1 text-[14px] leading-relaxed text-[#14231C]/75">
+                        <p className="mt-1 text-sm leading-relaxed text-ink/75">
                           {dest.highlight}
                         </p>
                       )}
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-[#DCE6DF]">
+                    <div className="mt-4 pt-3 border-t border-sage">
                       <Link
                         href={`/customise-trip?scope=sri-lanka&dest=${encodeURIComponent(
                           dest.name
                         )}`}
-                        className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0B3B2E] underline-offset-4 hover:underline"
+                        className="inline-flex items-center gap-1 text-caption font-semibold text-forest underline-offset-4 hover:underline"
                       >
                         Add to trip plan
                         <ArrowRight

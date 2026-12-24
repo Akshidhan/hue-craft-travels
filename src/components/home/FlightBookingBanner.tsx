@@ -23,24 +23,24 @@ export function FlightBookingBanner() {
   }
 
   return (
-    <section className="bg-[#0B3B2E] py-16 text-[#F7F5E9] lg:py-20">
+    <section className="bg-forest py-16 text-cream lg:py-20">
       <div className="section-container">
-        <ScrollReveal className="rounded-3xl border border-[#F7F5E9]/15 bg-[#072B21] p-6 shadow-xl sm:p-10">
+        <ScrollReveal className="rounded-3xl border border-cream/15 bg-forest-deep p-6 shadow-xl sm:p-10">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="inline-flex items-center gap-2 text-sm font-medium text-[#E3B85C]">
+              <p className="inline-flex items-center gap-2 text-sm font-medium text-sun-gold">
                 <PlaneTakeoff className="h-4 w-4" aria-hidden="true" />
                 International flight desk
               </p>
-              <h2 className="mt-1.5 font-display text-[34px] font-normal leading-[1.08] text-[#F7F5E9] sm:text-[44px] lg:text-[52px]">
-                Airfares with <em className="italic text-[#E3B85C]">human</em>{" "}
+              <h2 className="mt-1.5 font-display text-heading font-normal leading-heading text-cream sm:text-display-sm lg:text-display-md">
+                Airfares with <em className="italic text-sun-gold">human</em>{" "}
                 support
               </h2>
             </div>
             <div
               role="group"
               aria-label="Flight trip type"
-              className="inline-flex rounded-full border border-[#F7F5E9]/20 bg-[#0B3B2E] p-1 text-sm"
+              className="inline-flex rounded-full border border-cream/20 bg-forest p-1 text-sm"
             >
               <button
                 type="button"
@@ -48,8 +48,8 @@ export function FlightBookingBanner() {
                 onClick={() => setTripType("return")}
                 className={`press-feedback min-h-11 rounded-full px-5 py-2 font-semibold ${
                   tripType === "return"
-                    ? "bg-[#C6923C] text-[#14231C]"
-                    : "text-[#F7F5E9]/85 hover:text-white"
+                    ? "bg-gold text-ink"
+                    : "text-cream/85 hover:text-white"
                 }`}
               >
                 Return
@@ -60,8 +60,8 @@ export function FlightBookingBanner() {
                 onClick={() => setTripType("one-way")}
                 className={`press-feedback min-h-11 rounded-full px-5 py-2 font-semibold ${
                   tripType === "one-way"
-                    ? "bg-[#C6923C] text-[#14231C]"
-                    : "text-[#F7F5E9]/85 hover:text-white"
+                    ? "bg-gold text-ink"
+                    : "text-cream/85 hover:text-white"
                 }`}
               >
                 One-way
@@ -76,7 +76,7 @@ export function FlightBookingBanner() {
             <div>
               <label
                 htmlFor="fb-from"
-                className="mb-1.5 block text-[14px] font-medium text-[#F7F5E9]/85"
+                className="mb-1.5 block text-sm font-medium text-cream/85"
               >
                 Departure city
               </label>
@@ -87,13 +87,13 @@ export function FlightBookingBanner() {
                 value={from}
                 onChange={(e) => setFrom(e.target.value)}
                 placeholder="Colombo (CMB)"
-                className="w-full rounded-xl border border-[#F7F5E9]/25 bg-[#0B3B2E] px-4 py-3 text-base text-[#F7F5E9] placeholder:text-[#F7F5E9]/55 focus:border-[#E3B85C]"
+                className="w-full rounded-xl border border-cream/25 bg-forest px-4 py-3 text-base text-cream placeholder:text-cream/55 focus:border-sun-gold"
               />
             </div>
             <div>
               <label
                 htmlFor="fb-to"
-                className="mb-1.5 block text-[14px] font-medium text-[#F7F5E9]/85"
+                className="mb-1.5 block text-sm font-medium text-cream/85"
               >
                 Destination city
               </label>
@@ -104,13 +104,13 @@ export function FlightBookingBanner() {
                 value={to}
                 onChange={(e) => setTo(e.target.value)}
                 placeholder="e.g., Tokyo, London"
-                className="w-full rounded-xl border border-[#F7F5E9]/25 bg-[#0B3B2E] px-4 py-3 text-base text-[#F7F5E9] placeholder:text-[#F7F5E9]/55 focus:border-[#E3B85C]"
+                className="w-full rounded-xl border border-cream/25 bg-forest px-4 py-3 text-base text-cream placeholder:text-cream/55 focus:border-sun-gold"
               />
             </div>
             <div>
               <label
                 htmlFor="fb-date"
-                className="mb-1.5 block text-[14px] font-medium text-[#F7F5E9]/85"
+                className="mb-1.5 block text-sm font-medium text-cream/85"
               >
                 Departure date
               </label>
@@ -120,13 +120,13 @@ export function FlightBookingBanner() {
                 type="date"
                 value={departureDate}
                 onChange={(e) => setDepartureDate(e.target.value)}
-                className="w-full rounded-xl border border-[#F7F5E9]/30 bg-[#0B3B2E] px-4 py-3 text-base text-[#F7F5E9] [color-scheme:dark] focus:border-[#E3B85C]"
+                className="w-full rounded-xl border border-cream/30 bg-forest px-4 py-3 text-base text-cream scheme-dark focus:border-sun-gold"
               />
             </div>
             <div>
               <label
                 htmlFor="fb-class"
-                className="mb-1.5 block text-[14px] font-medium text-[#F7F5E9]/85"
+                className="mb-1.5 block text-sm font-medium text-cream/85"
               >
                 Cabin class
               </label>
@@ -135,7 +135,7 @@ export function FlightBookingBanner() {
                 name="travelClass"
                 value={travelClass}
                 onChange={(e) => setTravelClass(e.target.value)}
-                className="w-full rounded-xl border border-[#F7F5E9]/30 bg-[#0B3B2E] px-4 py-3 text-base text-[#F7F5E9] [color-scheme:dark] focus:border-[#E3B85C]"
+                className="w-full rounded-xl border border-cream/30 bg-forest px-4 py-3 text-base text-cream scheme-dark focus:border-sun-gold"
               >
                 <option value="Economy">Economy Class</option>
                 <option value="Premium Economy">Premium Economy</option>

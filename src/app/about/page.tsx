@@ -32,7 +32,7 @@ export default function AboutPage() {
   return (
     <SiteShell>
       <HeroChoreography>
-        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#F7F5E9]">
+        <section className="relative overflow-hidden bg-forest py-20 text-cream">
           <div data-hero-bg className="absolute inset-0">
             <Image
               src="/images/sri-lanka-culture.jpg"
@@ -52,19 +52,19 @@ export default function AboutPage() {
             />
             <p
               data-hero-support
-              className="text-[15px] font-medium text-[#E3B85C]"
+              className="text-body-sm font-medium text-sun-gold"
             >
               Our story &amp; craft
             </p>
             <h1
               data-hero-lead
-              className="mt-2 font-display text-[44px] font-normal leading-[1.04] sm:text-[64px] lg:text-[76px]"
+              className="mt-2 font-display text-display-sm font-normal leading-display sm:text-display-xl lg:text-display-hero"
             >
               {siteConfig.brandName}
             </h1>
             <p
               data-hero-support
-              className="mt-3 font-display text-2xl font-normal italic text-[#E3B85C] sm:text-3xl"
+              className="mt-3 font-display text-2xl font-normal italic text-sun-gold sm:text-3xl"
             >
               &ldquo;{siteConfig.tagline}&rdquo;
             </p>
@@ -75,24 +75,24 @@ export default function AboutPage() {
       <section className="section-container space-y-16 py-20">
         <ScrollReveal className="grid items-center gap-12 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-6">
-            <p className="text-[14px] font-medium text-[#0B3B2E]">Who we are</p>
-            <h2 className="font-display text-[34px] font-normal leading-[1.08] text-[#0B3B2E] sm:text-[44px] lg:text-[52px]">
+            <p className="text-sm font-medium text-forest">Who we are</p>
+            <h2 className="font-display text-heading font-normal leading-heading text-forest sm:text-display-sm lg:text-display-md">
               One Colombo team for journeys{" "}
               <em className="italic">everywhere</em>
             </h2>
-            <p className="text-[17px] leading-relaxed text-[#14231C]/85">
+            <p className="text-body leading-relaxed text-ink/85">
               Founded in Sri Lanka, <strong>{siteConfig.brandName}</strong>{" "}
               brings together international travel standards with genuine Sri
               Lankan warmth, clear pricing, and local insider access.
             </p>
-            <p className="text-[17px] leading-relaxed text-[#14231C]/85">
+            <p className="text-body leading-relaxed text-ink/85">
               We guide Sri Lankan travellers across global destinations — with
               visa checklists, flight ticketing, and curated holidays — while
               welcoming visitors from around the world to meet the real Sri
               Lanka.
             </p>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-[#C9D6CE] bg-[#0B3B2E] shadow-lg lg:col-span-6">
+          <div className="relative aspect-4/3 overflow-hidden rounded-3xl border border-sage-border bg-forest shadow-lg lg:col-span-6">
             <Image
               src="/images/sri-lanka-tea.jpg"
               alt="Misty emerald Ceylon tea estates in Sri Lanka's central highlands"
@@ -130,13 +130,13 @@ export default function AboutPage() {
             return (
               <div
                 key={item.title}
-                className="rounded-2xl border border-[#C9D6CE] bg-white p-6"
+                className="rounded-2xl border border-sage-border bg-white p-6"
               >
-                <Icon className="h-6 w-6 text-[#0B3B2E]" aria-hidden="true" />
-                <h3 className="mt-4 font-sans text-[22px] font-bold text-[#0B3B2E]">
+                <Icon className="h-6 w-6 text-forest" aria-hidden="true" />
+                <h3 className="mt-4 font-sans text-card font-bold text-forest">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#14231C]/80">
+                <p className="mt-2 text-body-sm leading-relaxed text-ink/80">
                   {item.text}
                 </p>
               </div>
@@ -144,12 +144,12 @@ export default function AboutPage() {
           })}
         </StaggerGrid>
 
-        <ScrollReveal className="flex flex-col items-center justify-between gap-6 rounded-3xl bg-[#0B3B2E] p-8 text-[#F7F5E9] sm:flex-row sm:p-12">
+        <ScrollReveal className="flex flex-col items-center justify-between gap-6 rounded-3xl bg-forest p-8 text-cream sm:flex-row sm:p-12">
           <div>
-            <h2 className="font-display text-[34px] font-normal leading-[1.08] sm:text-[44px]">
-              So, <em className="italic text-[#E3B85C]">where else?</em>
+            <h2 className="font-display text-heading font-normal leading-heading sm:text-display-sm">
+              So, <em className="italic text-sun-gold">where else?</em>
             </h2>
-            <p className="mt-2 text-[17px] text-[#F7F5E9]/85">
+            <p className="mt-2 text-body text-cream/85">
               Tell us your idea and our Colombo team will plan the rest.
             </p>
           </div>

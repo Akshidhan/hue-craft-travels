@@ -25,7 +25,7 @@ export default async function ExperiencesPage() {
   return (
     <SiteShell>
       <HeroChoreography>
-        <section className="relative overflow-hidden bg-[#0B3B2E] py-20 text-[#F7F5E9]">
+        <section className="relative overflow-hidden bg-forest py-20 text-cream">
           <div data-hero-bg className="absolute inset-0">
             <Image
               src="/images/real/exp-cooking.jpg"
@@ -45,19 +45,19 @@ export default async function ExperiencesPage() {
             />
             <p
               data-hero-support
-              className="text-[15px] font-medium text-[#E3B85C]"
+              className="text-body-sm font-medium text-sun-gold"
             >
               Small, local community experiences
             </p>
             <h1
               data-hero-lead
-              className="mt-2 font-display text-[44px] font-normal leading-[1.04] sm:text-[64px] lg:text-[76px]"
+              className="mt-2 font-display text-display-sm font-normal leading-display sm:text-display-xl lg:text-display-hero"
             >
-              Meet the <em className="italic text-[#E3B85C]">real</em> Sri Lanka
+              Meet the <em className="italic text-sun-gold">real</em> Sri Lanka
             </h1>
             <p
               data-hero-support
-              className="mt-4 text-[17px] leading-relaxed text-[#F7F5E9]/88"
+              className="mt-4 text-body leading-relaxed text-cream/88"
             >
               Meaningful encounters with Sri Lanka&apos;s living traditions —
               supporting village families, spice artisans, tea pluckers, local

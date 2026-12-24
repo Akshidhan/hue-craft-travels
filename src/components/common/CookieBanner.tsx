@@ -82,22 +82,22 @@ export function CookieBanner() {
     <aside
       role="region"
       aria-label="Cookie and data protection notice"
-      className="banner-enter fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-2xl rounded-2xl border border-[#C9D6CE] bg-white p-4 shadow-xl sm:left-6 sm:right-auto sm:p-5"
+      className="banner-enter fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-2xl rounded-2xl border border-sage-border bg-white p-4 shadow-xl sm:left-6 sm:right-auto sm:p-5"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
           <Cookie
-            className="mt-0.5 h-5 w-5 shrink-0 text-[#0B3B2E]"
+            className="mt-0.5 h-5 w-5 shrink-0 text-forest"
             aria-hidden="true"
           />
-          <p className="text-[14px] leading-relaxed text-[#14231C]/80">
+          <p className="text-sm leading-relaxed text-ink/80">
             {HAS_ANALYTICS
               ? "We use essential cookies for travel enquiries and optional analytics cookies with your permission."
               : "We use essential cookies for travel enquiries. Optional analytics are only enabled when configured and accepted."}{" "}
             Read our{" "}
             <Link
               href="/legal/cookie-policy"
-              className="font-semibold text-[#0B3B2E] underline"
+              className="font-semibold text-forest underline"
             >
               Cookie &amp; Data Protection Notice
             </Link>
@@ -108,14 +108,14 @@ export function CookieBanner() {
           <button
             type="button"
             onClick={() => respond("essential")}
-            className="press-feedback min-h-11 rounded-full border border-[#0B3B2E] px-4 py-2 text-[14px] font-semibold text-[#0B3B2E] hover:bg-[#DCE6DF]"
+            className="press-feedback min-h-11 rounded-full border border-forest px-4 py-2 text-sm font-semibold text-forest hover:bg-sage"
           >
             Essential only
           </button>
           <button
             type="button"
             onClick={() => respond("accepted")}
-            className="press-feedback min-h-11 rounded-full bg-[#0B3B2E] px-4 py-2 text-[14px] font-semibold text-[#F7F5E9] hover:bg-[#0e4a3a]"
+            className="press-feedback min-h-11 rounded-full bg-forest px-4 py-2 text-sm font-semibold text-cream hover:bg-forest-hover"
           >
             Accept all
           </button>
