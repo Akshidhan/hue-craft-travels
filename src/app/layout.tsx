@@ -4,6 +4,7 @@ import { QueryProvider } from "@/components/providers/QueryProvider";
 import { CurrencyProvider } from "@/components/providers/CurrencyProvider";
 import { TravelAgencyJsonLd, WebSiteJsonLd } from "@/components/seo/JsonLd";
 import { Analytics } from "@/components/common/Analytics";
+import { AppLoader } from "@/components/common/AppLoader";
 import { siteConfig } from "@/i18n/en";
 import { getLiveExchangeRate } from "@/lib/exchange-rate";
 import { getSiteUrl } from "@/lib/seo";
@@ -90,13 +91,22 @@ export default async function RootLayout({
       className={`${instrumentSerif.variable} ${figtree.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/brand/loader-cream.webp"
+          type="image/webp"
+          fetchPriority="high"
+        />
+      </head>
       <body className="min-h-screen overflow-x-clip bg-[#F7F5E9] font-sans text-[17px] text-[#14231C] antialiased selection:bg-[#C6923C]/25 selection:text-[#0B3B2E]">
         <TravelAgencyJsonLd />
         <WebSiteJsonLd />
         <Analytics />
         <QueryProvider>
           <CurrencyProvider initialRate={initialRate}>
-            {children}
+            <AppLoader>{children}</AppLoader>
           </CurrencyProvider>
         </QueryProvider>
       </body>

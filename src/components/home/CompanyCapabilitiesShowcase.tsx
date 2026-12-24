@@ -391,18 +391,6 @@ export function CompanyCapabilitiesShowcase({
           })}
         </div>
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-6 z-30 flex items-end justify-between px-6 sm:bottom-8 sm:px-10">
-          <div
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-full border border-[#F7F5E9]/25 bg-[#0B3B2E]/65 px-4 py-1.5 text-xs font-medium text-[#F7F5E9]/90 backdrop-blur-xs transition-opacity duration-200",
-              showScrollHint ? "opacity-100" : "opacity-0"
-            )}
-          >
-            <span>Scroll to explore</span>
-            <ChevronDown className="h-3.5 w-3.5 text-[#E3B85C]" aria-hidden="true" />
-          </div>
-        </div>
-
         <nav
           aria-label="Jump to elsewhere service"
           className="absolute right-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-3 sm:right-7 sm:flex"

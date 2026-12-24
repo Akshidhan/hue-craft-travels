@@ -167,5 +167,7 @@ describe("elsewhere Requirements Catalog Integrity", () => {
         expect(existsSync(path.join(publicDir, exp.image_url))).toBe(true);
       }
     }
+    expect(existsSync(path.join(publicDir, "/brand/loader-cream.webp"))).toBe(true);
+    expect(existsSync(path.join(publicDir, "/brand/icon-cream.svg"))).toBe(true);
   });
 });
