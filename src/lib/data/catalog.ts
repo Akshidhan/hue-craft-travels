@@ -3,6 +3,12 @@ import { SEED_TOURS } from "@/data/tours";
 import { SEED_VISA_COUNTRIES } from "@/data/visa-countries";
 import { SEED_FEATURED_DESTINATIONS } from "@/data/featured-destinations";
 import {
+  SEED_INTERNATIONAL_DESTINATIONS,
+  SEED_SRI_LANKA_CATEGORIES,
+  SEED_SRI_LANKA_CATEGORY_PLACES,
+  SEED_SRI_LANKA_DESTINATIONS,
+} from "@/data/destinations-catalogue";
+import {
   SEED_EXPERIENCES,
   SEED_FAQS,
   SEED_TESTIMONIALS,
@@ -11,7 +17,11 @@ import {
 import type {
   Experience,
   FeaturedDestination,
+  InternationalDestinationRecord,
   SiteFaq,
+  SriLankaCategoryPlaceRecord,
+  SriLankaCategoryRecord,
+  SriLankaDestinationRecord,
   Testimonial,
   TourPackage,
   TourType,
@@ -41,6 +51,19 @@ const PUBLIC_FAQ_COLUMNS =
 
 const PUBLIC_FEATURED_DESTINATION_COLUMNS =
   "id, slug, name, region, highlight, href, bg_image_url, subject_image_url, is_large, sort_order, is_published";
+
+const PUBLIC_INTERNATIONAL_DESTINATION_COLUMNS =
+  "id, slug, country_name, continent, sort_order, is_published";
+
+const PUBLIC_SRI_LANKA_DESTINATION_COLUMNS =
+  "id, slug, name, province, secondary_province, highlight, sort_order, is_published";
+
+const PUBLIC_SRI_LANKA_CATEGORY_COLUMNS =
+  "id, slug, name, place_column_label, detail_column_label, advisory_note, sort_order, is_published";
+
+// Explicit public projection — NEVER selects private staff_note
+const PUBLIC_SRI_LANKA_CATEGORY_PLACE_COLUMNS =
+  "id, category_slug, place_name, highlights, best_months, is_available, sort_order, is_published";
 
 export interface TourFilters {
   tourType?: TourType | string;
@@ -323,4 +346,98 @@ export async function fetchFeaturedDestinations(): Promise<
     }
   }
   return SEED_FEATURED_DESTINATIONS;
+}
+
+export async function fetchInternationalDestinations(): Promise<
+  InternationalDestinationRecord[]
+> {
+  if (isSupabaseServerConfigured()) {
+    try {
+      const supabase = await createClient();
+      const { data, error } = await supabase
+        .from("international_destinations")
+        .select(PUBLIC_INTERNATIONAL_DESTINATION_COLUMNS)
+        .eq("is_published", true)
+        .order("sort_order", { ascending: true })
+        .order("country_name", { ascending: true });
+
+      if (!error && data && data.length > 0) {
+        return data as unknown as InternationalDestinationRecord[];
+      }
+    } catch {
+      // Fallback below
+    }
+  }
+  return SEED_INTERNATIONAL_DESTINATIONS;
+}
+
+export async function fetchSriLankaDestinations(): Promise<
+  SriLankaDestinationRecord[]
+> {
+  if (isSupabaseServerConfigured()) {
+    try {
+      const supabase = await createClient();
+      const { data, error } = await supabase
+        .from("sri_lanka_destinations")
+        .select(PUBLIC_SRI_LANKA_DESTINATION_COLUMNS)
+        .eq("is_published", true)
+        .order("sort_order", { ascending: true })
+        .order("name", { ascending: true });
+
+      if (!error && data && data.length > 0) {
+        return data as unknown as SriLankaDestinationRecord[];
+      }
+    } catch {
+      // Fallback below
+    }
+  }
+  return SEED_SRI_LANKA_DESTINATIONS;
+}
+
+export async function fetchSriLankaCategories(): Promise<
+  SriLankaCategoryRecord[]
+> {
+  if (isSupabaseServerConfigured()) {
+    try {
+      const supabase = await createClient();
+      const { data, error } = await supabase
+        .from("sri_lanka_categories")
+        .select(PUBLIC_SRI_LANKA_CATEGORY_COLUMNS)
+        .eq("is_published", true)
+        .order("sort_order", { ascending: true })
+        .order("id", { ascending: true });
+
+      if (!error && data && data.length > 0) {
+        return data as unknown as SriLankaCategoryRecord[];
+      }
+    } catch {
+      // Fallback below
+    }
+  }
+  return SEED_SRI_LANKA_CATEGORIES;
+}
+
+export async function fetchSriLankaCategoryPlaces(): Promise<
+  SriLankaCategoryPlaceRecord[]
+> {
+  if (isSupabaseServerConfigured()) {
+    try {
+      const supabase = await createClient();
+      const { data, error } = await supabase
+        .from("sri_lanka_category_places")
+        .select(PUBLIC_SRI_LANKA_CATEGORY_PLACE_COLUMNS)
+        .eq("is_published", true)
+        .order("sort_order", { ascending: true })
+        .order("id", { ascending: true });
+
+      if (!error && data && data.length > 0) {
+        return data as unknown as SriLankaCategoryPlaceRecord[];
+      }
+    } catch {
+      // Fallback below
+    }
+  }
+  return SEED_SRI_LANKA_CATEGORY_PLACES.map(
+    ({ staff_note: _privateNote, ...publicFields }) => publicFields
+  );
 }

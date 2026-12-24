@@ -257,3 +257,65 @@ export interface AdminUserRecord {
   created_at: string;
   is_current_user: boolean;
 }
+
+export type ContinentName =
+  | "Asia"
+  | "Africa"
+  | "Europe"
+  | "North America & Caribbean"
+  | "South America"
+  | "Australia & Oceania";
+
+export type SriLankaProvince =
+  | "Western Province"
+  | "Central Province"
+  | "Southern Province"
+  | "Northern Province"
+  | "Eastern Province"
+  | "North Central Province"
+  | "North Western Province"
+  | "Uva Province"
+  | "Sabaragamuwa Province";
+
+export interface InternationalDestinationRecord {
+  id: number;
+  slug: string;
+  country_name: string;
+  continent: ContinentName;
+  sort_order: number;
+  is_published: boolean;
+}
+
+export interface SriLankaDestinationRecord {
+  id: number;
+  slug: string;
+  name: string;
+  province: SriLankaProvince;
+  secondary_province?: SriLankaProvince | null;
+  highlight: string;
+  sort_order: number;
+  is_published: boolean;
+}
+
+export interface SriLankaCategoryRecord {
+  id: number;
+  slug: string;
+  name: string;
+  place_column_label: string;
+  detail_column_label: string;
+  advisory_note: string;
+  sort_order: number;
+  is_published: boolean;
+}
+
+export interface SriLankaCategoryPlaceRecord {
+  id: number;
+  category_slug: string;
+  place_name: string;
+  highlights: string;
+  best_months: string;
+  is_available: boolean;
+  staff_note?: string;
+  sort_order: number;
+  is_published: boolean;
+}

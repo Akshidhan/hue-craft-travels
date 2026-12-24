@@ -6,6 +6,11 @@ import { RelatedServicesStrip } from "@/components/common/RelatedServicesStrip";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { HeroChoreography } from "@/components/motion/MotionPrimitives";
 import { CustomiseTripClient } from "@/components/customise/CustomiseTripClient";
+import {
+  fetchInternationalDestinations,
+  fetchSriLankaCategories,
+  fetchSriLankaDestinations,
+} from "@/lib/data/catalog";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -17,7 +22,16 @@ export const metadata: Metadata = buildPageMetadata({
   imageAlt: "Plan your custom Sri Lanka or global trip with elsewhere Travels & Tours",
 });
 
-export default function CustomiseTripPage() {
+export const revalidate = 60;
+
+export default async function CustomiseTripPage() {
+  const [internationalDestinations, sriLankaDestinations, sriLankaCategories] =
+    await Promise.all([
+      fetchInternationalDestinations(),
+      fetchSriLankaDestinations(),
+      fetchSriLankaCategories(),
+    ]);
+
   return (
     <SiteShell>
       <HeroChoreography>
@@ -69,7 +83,11 @@ export default function CustomiseTripPage() {
           </div>
         }
       >
-        <CustomiseTripClient />
+        <CustomiseTripClient
+          internationalDestinations={internationalDestinations}
+          sriLankaDestinations={sriLankaDestinations}
+          sriLankaCategories={sriLankaCategories}
+        />
       </Suspense>
 
       <RelatedServicesStrip

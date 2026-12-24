@@ -421,6 +421,95 @@ const faqCreateSchema = faqBaseSchema.extend({
   is_published: z.boolean().default(true),
 });
 
+const CONTINENT_VALUES = [
+  "Asia",
+  "Africa",
+  "Europe",
+  "North America & Caribbean",
+  "South America",
+  "Australia & Oceania",
+] as const;
+
+const SRI_LANKA_PROVINCE_VALUES = [
+  "Western Province",
+  "Central Province",
+  "Southern Province",
+  "Northern Province",
+  "Eastern Province",
+  "North Central Province",
+  "North Western Province",
+  "Uva Province",
+  "Sabaragamuwa Province",
+] as const;
+
+const internationalDestinationBaseSchema = z.object({
+  slug: slugSchema,
+  country_name: z.string().trim().min(2).max(120),
+  continent: z.enum(CONTINENT_VALUES),
+  sort_order: z.coerce.number().int().min(0).max(1000),
+  is_published: z.boolean(),
+});
+
+const internationalDestinationCreateSchema =
+  internationalDestinationBaseSchema.extend({
+    sort_order: z.coerce.number().int().min(0).max(1000).default(0),
+    is_published: z.boolean().default(true),
+  });
+
+const sriLankaDestinationBaseSchema = z.object({
+  slug: slugSchema,
+  name: z.string().trim().min(2).max(140),
+  province: z.enum(SRI_LANKA_PROVINCE_VALUES),
+  secondary_province: z.enum(SRI_LANKA_PROVINCE_VALUES).nullable().optional(),
+  highlight: z.string().trim().max(300),
+  sort_order: z.coerce.number().int().min(0).max(1000),
+  is_published: z.boolean(),
+});
+
+const sriLankaDestinationCreateSchema = sriLankaDestinationBaseSchema.extend({
+  highlight: z.string().trim().max(300).default(""),
+  sort_order: z.coerce.number().int().min(0).max(1000).default(0),
+  is_published: z.boolean().default(true),
+});
+
+const sriLankaCategoryBaseSchema = z.object({
+  slug: slugSchema,
+  name: z.string().trim().min(2).max(140),
+  place_column_label: z.string().trim().min(2).max(60),
+  detail_column_label: z.string().trim().min(2).max(60),
+  advisory_note: z.string().trim().max(1000),
+  sort_order: z.coerce.number().int().min(0).max(1000),
+  is_published: z.boolean(),
+});
+
+const sriLankaCategoryCreateSchema = sriLankaCategoryBaseSchema.extend({
+  place_column_label: z.string().trim().min(2).max(60).default("Place"),
+  detail_column_label: z.string().trim().min(2).max(60).default("What for"),
+  advisory_note: z.string().trim().max(1000).default(""),
+  sort_order: z.coerce.number().int().min(0).max(1000).default(0),
+  is_published: z.boolean().default(true),
+});
+
+const sriLankaCategoryPlaceBaseSchema = z.object({
+  category_slug: slugSchema,
+  place_name: z.string().trim().min(2).max(160),
+  highlights: z.string().trim().min(2).max(500),
+  best_months: z.string().trim().max(120),
+  is_available: z.boolean(),
+  staff_note: z.string().trim().max(1000),
+  sort_order: z.coerce.number().int().min(0).max(1000),
+  is_published: z.boolean(),
+});
+
+const sriLankaCategoryPlaceCreateSchema =
+  sriLankaCategoryPlaceBaseSchema.extend({
+    best_months: z.string().trim().max(120).default(""),
+    is_available: z.boolean().default(true),
+    staff_note: z.string().trim().max(1000).default(""),
+    sort_order: z.coerce.number().int().min(0).max(1000).default(0),
+    is_published: z.boolean().default(true),
+  });
+
 export const CONTENT_CREATE_SCHEMAS = {
   featured_destinations: featuredDestinationCreateSchema,
   visa_countries: visaCountryCreateSchema,
@@ -429,6 +518,10 @@ export const CONTENT_CREATE_SCHEMAS = {
   experiences: experienceCreateSchema,
   testimonials: testimonialCreateSchema,
   faqs: faqCreateSchema,
+  international_destinations: internationalDestinationCreateSchema,
+  sri_lanka_destinations: sriLankaDestinationCreateSchema,
+  sri_lanka_categories: sriLankaCategoryCreateSchema,
+  sri_lanka_category_places: sriLankaCategoryPlaceCreateSchema,
 } as const;
 
 export const CONTENT_PATCH_SCHEMAS = {
@@ -439,6 +532,10 @@ export const CONTENT_PATCH_SCHEMAS = {
   experiences: experienceBaseSchema.partial(),
   testimonials: testimonialBaseSchema.partial(),
   faqs: faqBaseSchema.partial(),
+  international_destinations: internationalDestinationBaseSchema.partial(),
+  sri_lanka_destinations: sriLankaDestinationBaseSchema.partial(),
+  sri_lanka_categories: sriLankaCategoryBaseSchema.partial(),
+  sri_lanka_category_places: sriLankaCategoryPlaceBaseSchema.partial(),
 } as const;
 
 export type AllowedContentTable = keyof typeof CONTENT_CREATE_SCHEMAS;

@@ -12,7 +12,7 @@ export const siteConfig = {
     phoneDisplay: "+94 75 018 9329",
     whatsappDisplay: "+94 75 018 9329",
     whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "94750189329",
-    address: "No. 42, Galle Road, Colombo 03, Sri Lanka",
+    address: "No. 11, Charlemont Road, Colombo 06, Sri Lanka",
     hours: "Mon – Sat: 8:30 AM – 6:30 PM (Sri Lanka time) · 24/7 WhatsApp Travel Desk",
   },
   social: {

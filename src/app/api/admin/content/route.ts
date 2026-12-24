@@ -24,6 +24,16 @@ function revalidateCatalogPaths(table: string) {
     revalidatePath("/vehicles");
   } else if (table === "experiences") {
     revalidatePath("/experiences");
+  } else if (table === "international_destinations") {
+    revalidatePath("/international-tours");
+    revalidatePath("/customise-trip");
+  } else if (
+    table === "sri_lanka_destinations" ||
+    table === "sri_lanka_categories" ||
+    table === "sri_lanka_category_places"
+  ) {
+    revalidatePath("/sri-lanka-tours");
+    revalidatePath("/customise-trip");
   }
 }
 

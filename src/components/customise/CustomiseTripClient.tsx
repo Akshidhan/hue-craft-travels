@@ -1,13 +1,14 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   Check,
   CheckCircle2,
   Compass,
   MessageCircle,
+  Search,
   Send,
 } from "lucide-react";
 import {
@@ -15,9 +16,23 @@ import {
   SettleIn,
 } from "@/components/motion/MotionPrimitives";
 import { useCurrency } from "@/components/providers/CurrencyProvider";
+import {
+  CONTINENTS,
+  SEED_INTERNATIONAL_DESTINATIONS,
+  SEED_SRI_LANKA_CATEGORIES,
+  SEED_SRI_LANKA_DESTINATIONS,
+  SRI_LANKA_PROVINCES,
+} from "@/data/destinations-catalogue";
 import { useSubmitEnquiryMutation } from "@/hooks/queries/use-catalog";
 import { siteConfig } from "@/i18n/en";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
+import type {
+  ContinentName,
+  InternationalDestinationRecord,
+  SriLankaCategoryRecord,
+  SriLankaDestinationRecord,
+  SriLankaProvince,
+} from "@/types/domain";
 
 const STEPS = [
   "Route & Dates",
@@ -45,25 +60,46 @@ const TRANSPORT_OPTIONS = [
   "International Flights + Rail Passes",
 ];
 
-const ACTIVITY_OPTIONS = [
-  "Cultural & UNESCO Heritage",
-  "Wildlife & Leopard Safaris",
-  "Beaches & Whale Watching",
-  "Tea Plantations & Highlands",
-  "Village Life & Cooking Classes",
-  "Cinnamon & Spice Estates",
-  "Ayurveda & Holistic Wellness",
-  "Hiking, Trekking & Adventure",
-  "Wildlife & Nature Photography",
-  "Honeymoon & Candlelit Dining",
-  "City Shopping & Theme Parks",
-  "Family & Kid-Friendly Fun",
+const INTERNATIONAL_ACTIVITY_OPTIONS = [
+  "Cultural & Heritage Sightseeing",
+  "City Breaks & Shopping",
+  "Beaches & Island Resorts",
+  "Honeymoon & Luxury Retreats",
+  "Family & Theme Parks",
+  "Scenic Rail & Nature",
+  "Food & Culinary Discovery",
+  "Wildlife & Safari",
+  "Adventure & Outdoor",
+  "Wellness & Spa",
 ];
 
-export function CustomiseTripClient() {
+interface CustomiseTripClientProps {
+  internationalDestinations?: InternationalDestinationRecord[];
+  sriLankaDestinations?: SriLankaDestinationRecord[];
+  sriLankaCategories?: SriLankaCategoryRecord[];
+}
+
+export function CustomiseTripClient({
+  internationalDestinations = SEED_INTERNATIONAL_DESTINATIONS,
+  sriLankaDestinations = SEED_SRI_LANKA_DESTINATIONS,
+  sriLankaCategories = SEED_SRI_LANKA_CATEGORIES,
+}: CustomiseTripClientProps) {
   const searchParams = useSearchParams();
   const refPackage = searchParams.get("ref") || "";
+  const queryScope = searchParams.get("scope") || "";
+  const queryDest = searchParams.get("dest") || "";
+  const queryCategory = searchParams.get("category") || "";
   const { currency: activeCurrency } = useCurrency();
+
+  const initialScope:
+    | "Sri Lanka tour"
+    | "Trip abroad"
+    | "Local Sri Lanka break" =
+    queryScope === "abroad"
+      ? "Trip abroad"
+      : queryScope === "local"
+        ? "Local Sri Lanka break"
+        : "Sri Lanka tour";
 
   const [step, setStep] = useState(0);
   const [stepDirection, setStepDirection] = useState<1 | -1>(1);
@@ -76,23 +112,34 @@ export function CustomiseTripClient() {
   }>({});
   const [tripScope, setTripScope] = useState<
     "Sri Lanka tour" | "Trip abroad" | "Local Sri Lanka break"
-  >("Sri Lanka tour");
+  >(initialScope);
   const [destination, setDestination] = useState(
-    refPackage ? `Inspired by: ${refPackage}` : ""
+    queryDest || (refPackage ? `Inspired by: ${refPackage}` : "")
   );
+  const [pickerRegion, setPickerRegion] = useState<string>("all");
+  const [pickerSearch, setPickerSearch] = useState("");
   const [startingLocation, setStartingLocation] = useState("");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [travellers, setTravellers] = useState("2");
-  const [currency, setCurrency] = useState<"USD" | "LKR">(activeCurrency);
-  const [currencyManuallyPicked, setCurrencyManuallyPicked] = useState(false);
+  const [currency, setCurrency] = useState<"USD" | "LKR">(
+    initialScope === "Local Sri Lanka break" ? "LKR" : activeCurrency
+  );
+  const [currencyManuallyPicked, setCurrencyManuallyPicked] = useState(
+    initialScope === "Local Sri Lanka break"
+  );
   const [budget, setBudget] = useState("");
   const [accommodation, setAccommodation] = useState(ACCOMMODATION_OPTIONS[1]);
-  const [transport, setTransport] = useState(TRANSPORT_OPTIONS[2]);
-  const [activities, setActivities] = useState<string[]>([
-    "Cultural & UNESCO Heritage",
-    "Tea Plantations & Highlands",
-  ]);
+  const [transport, setTransport] = useState(
+    initialScope === "Trip abroad" ? TRANSPORT_OPTIONS[6] : TRANSPORT_OPTIONS[2]
+  );
+  const [activities, setActivities] = useState<string[]>(() => {
+    if (queryCategory) return [queryCategory];
+    if (initialScope === "Trip abroad") {
+      return ["Cultural & Heritage Sightseeing", "City Breaks & Shopping"];
+    }
+    return ["Historical", "Tea Plantation Experiences"];
+  });
   const [specialRequirements, setSpecialRequirements] = useState("");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -134,6 +181,8 @@ export function CustomiseTripClient() {
     next: "Sri Lanka tour" | "Trip abroad" | "Local Sri Lanka break"
   ) {
     setTripScope(next);
+    setPickerRegion("all");
+    setPickerSearch("");
     if (next === "Local Sri Lanka break") {
       setCurrency("LKR");
       setCurrencyManuallyPicked(true);
@@ -146,12 +195,91 @@ export function CustomiseTripClient() {
         setTransport(TRANSPORT_OPTIONS[6]);
       }
       setActivities((prev) =>
-        prev.filter((item) => item !== "Tea Plantations & Highlands")
+        prev.filter((item) => INTERNATIONAL_ACTIVITY_OPTIONS.includes(item))
       );
     } else if (transport === TRANSPORT_OPTIONS[6]) {
       setTransport(TRANSPORT_OPTIONS[2]);
     }
   }
+
+  const selectedDestinationList = useMemo(
+    () =>
+      destination
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean),
+    [destination]
+  );
+
+  function toggleDestinationPick(name: string) {
+    const exists = selectedDestinationList.some(
+      (item) => item.toLowerCase() === name.toLowerCase()
+    );
+    const updated = exists
+      ? selectedDestinationList.filter(
+          (item) => item.toLowerCase() !== name.toLowerCase()
+        )
+      : [...selectedDestinationList, name];
+    setDestination(updated.join(", "));
+    if (stepErrors.destination) {
+      setStepErrors((prev) => ({ ...prev, destination: undefined }));
+    }
+  }
+
+  const pickerChoices = useMemo(() => {
+    const q = pickerSearch.trim().toLowerCase();
+    if (tripScope === "Trip abroad") {
+      return internationalDestinations
+        .filter((d) => {
+          if (q) {
+            return (
+              d.country_name.toLowerCase().includes(q) ||
+              d.continent.toLowerCase().includes(q)
+            );
+          }
+          return pickerRegion === "all" || d.continent === (pickerRegion as ContinentName);
+        })
+        .map((d) => ({
+          id: d.slug,
+          label: d.country_name,
+          group: d.continent,
+        }));
+    }
+
+    return sriLankaDestinations
+      .filter((d) => {
+        if (q) {
+          return (
+            d.name.toLowerCase().includes(q) ||
+            d.province.toLowerCase().includes(q) ||
+            d.highlight.toLowerCase().includes(q)
+          );
+        }
+        if (pickerRegion === "all") return true;
+        return (
+          d.province === (pickerRegion as SriLankaProvince) ||
+          d.secondary_province === (pickerRegion as SriLankaProvince)
+        );
+      })
+      .map((d) => ({
+        id: d.slug,
+        label: d.name,
+        group: d.province.replace(" Province", ""),
+      }));
+  }, [
+    internationalDestinations,
+    pickerRegion,
+    pickerSearch,
+    sriLankaDestinations,
+    tripScope,
+  ]);
+
+  const activeActivityOptions = useMemo(() => {
+    if (tripScope === "Trip abroad") {
+      return INTERNATIONAL_ACTIVITY_OPTIONS;
+    }
+    return sriLankaCategories.map((c) => c.name);
+  }, [sriLankaCategories, tripScope]);
 
   function validateStepZero(): boolean {
     const errors: {
@@ -609,6 +737,103 @@ export function CustomiseTripClient() {
                             )}
                           </div>
                         </div>
+
+                        {/* Quick Destination Picker from Supabase Catalogue */}
+                        <div className="rounded-2xl border border-[#C9D6CE] bg-[#F7F5E9] p-4">
+                          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+                            <div>
+                              <p className="text-[13px] font-bold text-[#0B3B2E]">
+                                {tripScope === "Trip abroad"
+                                  ? `Tap to add countries (${internationalDestinations.length} destinations across 6 continents)`
+                                  : `Tap to add Sri Lanka places (${sriLankaDestinations.length} places across 9 provinces)`}
+                              </p>
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                              <select
+                                aria-label={
+                                  tripScope === "Trip abroad"
+                                    ? "Filter countries by continent"
+                                    : "Filter Sri Lanka places by province"
+                                }
+                                value={pickerRegion}
+                                onChange={(e) => setPickerRegion(e.target.value)}
+                                className="min-h-9 rounded-lg border border-[#C9D6CE] bg-white px-2.5 py-1.5 text-[12px] font-semibold text-[#0B3B2E]"
+                              >
+                                <option value="all">
+                                  {tripScope === "Trip abroad"
+                                    ? "All 6 continents"
+                                    : "All 9 provinces"}
+                                </option>
+                                {(tripScope === "Trip abroad"
+                                  ? CONTINENTS
+                                  : SRI_LANKA_PROVINCES
+                                ).map((region) => (
+                                  <option key={region} value={region}>
+                                    {region}
+                                  </option>
+                                ))}
+                              </select>
+                              <div className="relative">
+                                <Search
+                                  className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#0B3B2E]/60"
+                                  aria-hidden="true"
+                                />
+                                <input
+                                  type="search"
+                                  value={pickerSearch}
+                                  onChange={(e) =>
+                                    setPickerSearch(e.target.value)
+                                  }
+                                  placeholder="Filter places..."
+                                  aria-label="Filter destination choices"
+                                  className="min-h-9 w-36 rounded-lg border border-[#C9D6CE] bg-white py-1 pl-8 pr-2.5 text-[12px] text-[#14231C] outline-none focus:border-[#0B3B2E]"
+                                />
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="mt-3 flex max-h-40 flex-wrap gap-1.5 overflow-y-auto pr-1">
+                            {pickerChoices.slice(0, 36).map((choice) => {
+                              const picked = selectedDestinationList.some(
+                                (item) =>
+                                  item.toLowerCase() ===
+                                  choice.label.toLowerCase()
+                              );
+                              return (
+                                <button
+                                  key={choice.id}
+                                  type="button"
+                                  onClick={() =>
+                                    toggleDestinationPick(choice.label)
+                                  }
+                                  className={cn(
+                                    "press-feedback inline-flex min-h-8 items-center gap-1 rounded-full border px-3 py-1 text-[12px] font-medium",
+                                    picked
+                                      ? "border-[#0B3B2E] bg-[#0B3B2E] text-[#F7F5E9]"
+                                      : "border-[#C9D6CE] bg-white text-[#14231C] hover:border-[#0B3B2E]"
+                                  )}
+                                >
+                                  {picked && (
+                                    <Check
+                                      className="h-3 w-3 text-[#E3B85C]"
+                                      aria-hidden="true"
+                                    />
+                                  )}
+                                  {choice.label}
+                                </button>
+                              );
+                            })}
+                            {pickerChoices.length > 36 && (
+                              <span className="self-center px-2 text-[11px] text-[#14231C]/70">
+                                +{pickerChoices.length - 36} more — pick a{" "}
+                                {tripScope === "Trip abroad"
+                                  ? "continent"
+                                  : "province"}{" "}
+                                or search above
+                              </span>
+                            )}
+                          </div>
+                        </div>
                       </div>
                     )}
 
@@ -749,7 +974,7 @@ export function CustomiseTripClient() {
                           aria-label="Preferred activities"
                           className="flex flex-wrap gap-2"
                         >
-                          {ACTIVITY_OPTIONS.map((act) => {
+                          {activeActivityOptions.map((act) => {
                             const active = activities.includes(act);
                             return (
                               <button

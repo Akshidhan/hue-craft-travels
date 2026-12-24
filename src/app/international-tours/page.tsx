@@ -4,15 +4,19 @@ import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { RelatedServicesStrip } from "@/components/common/RelatedServicesStrip";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { HeroChoreography } from "@/components/motion/MotionPrimitives";
+import { InternationalDirectoryExplorer } from "@/components/tours/InternationalDirectoryExplorer";
 import { ToursCatalogView } from "@/components/tours/ToursCatalogView";
 import { INTERNATIONAL_DESTINATIONS } from "@/data/tours";
-import { fetchTours } from "@/lib/data/catalog";
+import {
+  fetchInternationalDestinations,
+  fetchTours,
+} from "@/lib/data/catalog";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Trips Abroad — International Holidays",
   description:
-    "Curated international holidays from Sri Lanka to Japan, Singapore, Malaysia, Thailand, India, Maldives, Dubai, Europe, and Australia.",
+    "Curated international holidays from Sri Lanka across 61 destinations in Asia, Africa, Europe, the Americas & Oceania — with flights, hotels, and visa help.",
   path: "/international-tours",
   image: "/images/intl-japan.jpg",
   imageAlt: "International holiday packages from Sri Lanka to Japan, Europe, Dubai and Maldives",
@@ -21,7 +25,10 @@ export const metadata: Metadata = buildPageMetadata({
 export const revalidate = 60;
 
 export default async function InternationalToursPage() {
-  const initialTours = await fetchTours({ tourType: "international" });
+  const [initialTours, internationalDestinations] = await Promise.all([
+    fetchTours({ tourType: "international" }),
+    fetchInternationalDestinations(),
+  ]);
 
   return (
     <SiteShell>
@@ -60,9 +67,10 @@ export default async function InternationalToursPage() {
               data-hero-support
               className="mt-4 text-[17px] leading-relaxed text-[#F7F5E9]/88"
             >
-              Thoughtfully planned holidays across Japan, Singapore, Malaysia,
-              Thailand, India, Maldives, Dubai, Europe, and Australia — with
-              flights, hotels, and visa help coordinated by one Colombo team.
+              Thoughtfully planned holidays across {internationalDestinations.length}{" "}
+              destinations in Asia, Africa, Europe, the Americas, and Oceania —
+              with flights, hotels, and visa help coordinated by one Colombo
+              team.
             </p>
           </div>
         </section>
@@ -78,6 +86,8 @@ export default async function InternationalToursPage() {
         customCtaTitle="Request a customised international holiday"
         customCtaSubtitle="Looking for a multi-country route, honeymoon upgrades, or specific Colombo flight dates? Tell us your idea and we will build your route."
       />
+
+      <InternationalDirectoryExplorer destinations={internationalDestinations} />
 
       <RelatedServicesStrip
         paths={["/visa-services", "/flights", "/hotels", "/customise-trip"]}

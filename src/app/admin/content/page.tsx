@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, Loader2, Sparkles, Trash2, Upload } from "lucide-react";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { DestinationCatalogueManager } from "@/components/admin/DestinationCatalogueManager";
 import { SubjectPopUploader } from "@/components/admin/SubjectPopUploader";
 import { PopOutDestinationCard } from "@/components/common/PopOutDestinationCard";
 import { useCurrency } from "@/components/providers/CurrencyProvider";
@@ -28,6 +29,7 @@ import type {
 
 type ContentTab =
   | "featured_destinations"
+  | "destination_catalogue"
   | "visa_countries"
   | "vehicles"
   | "tour_packages"
@@ -286,6 +288,7 @@ export default function AdminContentPage() {
           {(
             [
               ["featured_destinations", "Featured Destinations (3D Pop-Out)"],
+              ["destination_catalogue", "Destination Catalogue"],
               ["visa_countries", "Visa Destinations (3D Pop-Out)"],
               ["vehicles", "Vehicles (Fixed LKR)"],
               ["tour_packages", "Tour Packages & Rates"],
@@ -574,6 +577,14 @@ export default function AdminContentPage() {
             })}
           </div>
         </div>
+      )}
+
+      {/* TAB 1B: Full Destination & 18-Category Catalogue */}
+      {tab === "destination_catalogue" && (
+        <DestinationCatalogueManager
+          isAdmin={isAdmin}
+          onNotice={(msg) => setInlineNotice(msg)}
+        />
       )}
 
       {/* TAB 2: Visa Destinations with Automated Subject Pop-Out Extraction */}

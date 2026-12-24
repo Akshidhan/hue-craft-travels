@@ -29,7 +29,7 @@ export function TravelAgencyJsonLd() {
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "No. 42, Galle Road, Colombo 03",
+      streetAddress: "No. 11, Charlemont Road, Colombo 06",
       addressLocality: "Colombo",
       addressRegion: "Western Province",
       addressCountry: "LK",
