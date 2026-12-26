@@ -1,6 +1,6 @@
 -- =============================================================================
--- Hue Craft Travels & Tourism — Initial Database Schema, RLS & Storage Policies
--- Project: hue-craft (qdlhmbfxfzazlghpcind)
+-- Elsewhere Travels & Tourism — Initial Database Schema, RLS & Storage Policies
+-- Project: elsewhere-travels (qdlhmbfxfzazlghpcind)
 -- =============================================================================
 
 -- 1. Private helper schema (not exposed via PostgREST Data API)

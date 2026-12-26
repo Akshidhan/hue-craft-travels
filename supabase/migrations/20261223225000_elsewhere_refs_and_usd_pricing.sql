@@ -1,6 +1,6 @@
 -- =============================================================================
--- elsewhere Travels & Tours — EW-/EWQ- Reference Prefixes & Canonical USD Pricing
--- Project: hue-craft (qdlhmbfxfzazlghpcind)
+-- Elsewhere Travels & Tours — EW-/EWQ- Reference Prefixes & Canonical USD Pricing
+-- Project: elsewhere-travels (qdlhmbfxfzazlghpcind)
 -- =============================================================================
 
 -- 1. Update booking reference trigger function from HC- to EW-
